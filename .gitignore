@@ -1,0 +1,9 @@
+node_modules
+dist
+tsconfig.tsbuildinfo
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+.DS_Store
+# Instance-specific API documentation PDF — keep local, do not publish
+docs/

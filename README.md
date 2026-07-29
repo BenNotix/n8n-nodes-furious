@@ -1,0 +1,261 @@
+# n8n-nodes-furious
+
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-furious.svg)](https://www.npmjs.com/package/n8n-nodes-furious)
+[![npm downloads](https://img.shields.io/npm/dm/n8n-nodes-furious.svg)](https://www.npmjs.com/package/n8n-nodes-furious)
+[![License: MIT](https://img.shields.io/npm/l/n8n-nodes-furious.svg)](LICENSE.md)
+
+This is an n8n community node package for **[Furious Squad](https://www.furious-squad.com)** — the all-in-one ERP for agencies, studios and consulting firms (CRM, proposals, projects, time tracking, invoicing, purchasing, HR). It lets you automate your own Furious instance natively from your [n8n](https://n8n.io) workflows.
+
+It ships two nodes:
+
+- **Furious** — covers the whole Furious REST API v2: **87 resources** with Create / Get Many / Update / Delete operations (where the API supports them), plus a **Custom API Call** escape hatch for anything else
+- **Furious Trigger** — starts workflows on Furious webhook events, with optional shared-secret verification and automatic fetching of the full record behind the event
+
+> 🏢 Furious is instance-based: your credential points to **your** instance URL (e.g. `https://your-agency.furious-squad.com`). The exact modules and permissions available depend on your instance and on the API user you connect with.
+
+[Installation](#installation) · [Credentials](#credentials) · [Resources & operations](#resources--operations) · [Usage](#usage) · [Furious Trigger](#furious-trigger) · [Limitations](#known-limitations) · [Development](#development)
+
+## Installation
+
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+
+**Self-hosted n8n:** go to **Settings > Community Nodes > Install**, enter `n8n-nodes-furious` and confirm.
+
+**Requirements:** n8n **1.86.0** or newer (the node uses the `NodeConnectionTypes` API, which older versions do not provide). To use the node as a tool for AI Agents on self-hosted n8n, set the environment variable `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true`.
+
+## Credentials
+
+Create a **Furious API** credential with:
+
+| Field            | Description                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Instance URL** | The base URL of your Furious instance, e.g. `https://your-agency.furious-squad.com` |
+| **Username**     | The username of a Furious **API user**                                              |
+| **Password**     | The password of that API user                                                       |
+
+The node authenticates against `POST /api/v2/auth/` and sends the returned JWT in the `F-Auth-Token` header on every request. Tokens expire after 1 hour — n8n fetches and **renews them automatically**, you never handle tokens yourself.
+
+> 🔐 The permissions of the API user determine which modules the node can read and write. If a request fails with a permission error, review the API user's rights in Furious.
+
+Like every n8n credential, it can also be used with the generic **HTTP Request** node (predefined credential type) to call any Furious endpoint manually.
+
+## Resources & operations
+
+Operations map 1:1 to the Furious API v2 actions:
+
+- **Create** → `POST /api/v2/<module>/` with `{"action": "create", "data": {...}}`
+- **Get Many** → `GET /api/v2/<module>/?query={Entity(filter,limit,offset,order){fields}}`
+- **Update** → `PUT /api/v2/<module>/` with `{"action": "update", "data": {"id": ..., ...}}`
+- **Delete** → `DELETE /api/v2/<module>/` with `{"action": "delete", "data": {"id": ...}}`
+
+### CRM & Sales
+
+| Resource                    | Create | Get Many | Update | Delete |
+| --------------------------- | :----: | :------: | :----: | :----: |
+| CRM Cutoff Pipeline         |        |    ✓     |        |        |
+| CRM History                 |        |    ✓     |        |        |
+| CRM Interaction             |   ✓    |    ✓     |        |        |
+| Campaign                    |   ✓    |    ✓     |   ✓    |        |
+| Client (CRM)                |   ✓    |    ✓     |   ✓    |        |
+| Client Objective            |   ✓    |    ✓     |   ✓    |        |
+| Client Opportunity          |   ✓    |    ✓     |   ✓    |        |
+| Company                     |   ✓    |    ✓     |   ✓    |   ✓    |
+| Contract                    |   ✓    |    ✓     |        |        |
+| External Email              |        |    ✓     |        |        |
+| Opportunity Cutoff Pipeline |        |    ✓     |        |        |
+| Opportunity History         |        |    ✓     |        |        |
+| Opportunity Relation        |        |    ✓     |        |        |
+
+### Proposals (Devis)
+
+| Resource               | Create | Get Many | Update | Delete |
+| ---------------------- | :----: | :------: | :----: | :----: |
+| Proposal               |   ✓    |    ✓     |   ✓    |        |
+| Proposal Addon         |   ✓    |    ✓     |        |        |
+| Proposal History       |        |    ✓     |        |        |
+| Proposal PDF           |        |    ✓     |        |        |
+| Proposal Rate Card     |   ✓    |    ✓     |   ✓    |   ✓    |
+| Quotes Cutoff          |        |    ✓     |        |        |
+| Quotes Cutoff Pipeline |        |    ✓     |        |        |
+
+### Projects & Todos
+
+| Resource                  | Create | Get Many | Update | Delete |
+| ------------------------- | :----: | :------: | :----: | :----: |
+| Document                  |   ✓    |    ✓     |        |        |
+| Predefined Todo List      |   ✓    |          |        |        |
+| Project                   |   ✓    |    ✓     |   ✓    |        |
+| Project Advancement       |   ✓    |    ✓     |        |        |
+| Project Cutoff            |   ✓    |    ✓     |        |        |
+| Project Cutoff BU         |   ✓    |    ✓     |   ✓    |        |
+| Project Gantt Phase       |   ✓    |    ✓     |   ✓    |        |
+| Project KPI               |        |    ✓     |        |        |
+| Project Rate Card         |   ✓    |    ✓     |   ✓    |        |
+| Project Rate Card History |   ✓    |    ✓     |   ✓    |        |
+| Time Category             |   ✓    |    ✓     |   ✓    |        |
+| Todo                      |   ✓    |    ✓     |   ✓    |        |
+| Todo Category             |   ✓    |    ✓     |   ✓    |        |
+| Todo Comment              |   ✓    |    ✓     |   ✓    |        |
+| Todo Task                 |   ✓    |    ✓     |   ✓    |        |
+
+### Time Tracking
+
+| Resource            | Create | Get Many | Update | Delete |
+| ------------------- | :----: | :------: | :----: | :----: |
+| External Time Entry |        |    ✓     |        |        |
+| Time Entry          |   ✓    |    ✓     |   ✓    |   ✓    |
+
+### Invoicing & Purchasing
+
+| Resource          | Create | Get Many | Update | Delete |
+| ----------------- | :----: | :------: | :----: | :----: |
+| Accounting Split  |   ✓    |    ✓     |        |        |
+| Invoice           |   ✓    |    ✓     |   ✓    |        |
+| Invoice Milestone |   ✓    |          |   ✓    |   ✓    |
+| Invoice PDF       |        |    ✓     |        |        |
+| Partial Invoice   |   ✓    |    ✓     |        |   ✓    |
+| Partial Purchase  |   ✓    |    ✓     |   ✓    |        |
+| Purchase          |   ✓    |    ✓     |   ✓    |        |
+| Purchase History  |   ✓    |    ✓     |        |        |
+| Purchase PDF      |        |    ✓     |        |        |
+| Purchase Type     |        |    ✓     |        |        |
+
+### Finance & Accounting
+
+| Resource               | Create | Get Many | Update | Delete |
+| ---------------------- | :----: | :------: | :----: | :----: |
+| Accounting Export      |        |    ✓     |        |        |
+| Cash Planner           |        |    ✓     |        |        |
+| Currency Exchange Rate |        |    ✓     |        |        |
+| Cutoff AI              |        |    ✓     |        |        |
+| Cutoff BU Period       |        |    ✓     |        |        |
+| Cutoff Entity Period   |        |    ✓     |        |        |
+| Financial Flow         |        |    ✓     |        |        |
+| Tax                    |        |    ✓     |        |        |
+| Unpaid Invoices KPI    |        |    ✓     |        |        |
+
+### HR & People
+
+| Resource                   | Create | Get Many | Update | Delete |
+| -------------------------- | :----: | :------: | :----: | :----: |
+| Absence                    |   ✓    |    ✓     |   ✓    |        |
+| Absence Balance            |   ✓    |          |        |        |
+| Archived User              |        |    ✓     |   ✓    |        |
+| Availability KPI           |        |    ✓     |        |        |
+| CJM History                |        |    ✓     |        |        |
+| Cancelled Absence          |        |    ✓     |        |        |
+| Candidate Skill            |   ✓    |    ✓     |   ✓    |        |
+| Evaluation                 |        |    ✓     |        |        |
+| Public Holiday             |   ✓    |    ✓     |   ✓    |        |
+| Skill                      |   ✓    |    ✓     |   ✓    |        |
+| TJM History                |        |    ✓     |        |        |
+| Team                       |   ✓    |    ✓     |   ✓    |        |
+| User                       |   ✓    |    ✓     |   ✓    |        |
+| User Contract              |   ✓    |    ✓     |        |        |
+| User Daily Cost History    |   ✓    |    ✓     |   ✓    |   ✓    |
+| User Daily Hours History   |   ✓    |    ✓     |   ✓    |   ✓    |
+| User Diploma History       |   ✓    |    ✓     |        |        |
+| User Medical Visit History |   ✓    |    ✓     |        |        |
+| User Production KPI        |        |    ✓     |        |        |
+| User Salary History        |   ✓    |    ✓     |   ✓    |   ✓    |
+| User Skill                 |   ✓    |    ✓     |   ✓    |        |
+| User Tax History           |   ✓    |    ✓     |   ✓    |   ✓    |
+
+### Workspace & Organization
+
+| Resource               | Create | Get Many | Update | Delete |
+| ---------------------- | :----: | :------: | :----: | :----: |
+| Business Unit          |        |    ✓     |        |        |
+| Desk Booking           |        |    ✓     |        |        |
+| Entity                 |        |    ✓     |        |        |
+| Equipment Room         |        |    ✓     |        |        |
+| Equipment Room Booking |   ✓    |    ✓     |   ✓    |   ✓    |
+| Event                  |        |          |   ✓    |        |
+| Knowledge Base         |   ✓    |    ✓     |   ✓    |   ✓    |
+| Permission             |        |    ✓     |   ✓    |        |
+| Post-It                |   ✓    |    ✓     |   ✓    |   ✓    |
+
+## Usage
+
+### Get Many (search)
+
+- **Fields to Return** — pick the fields you need; leave empty to request all documented fields of the module.
+- **Filters** — add conditions on any filterable field. Conditions on different fields are combined with AND; two conditions on the same field are merged (e.g. `Greater Than or Equal` + `Less Than` = range). Operators map to the Furious query language: Equals `eq`, Not Equals `neq`, Contains `like`, Does Not Contain `nlike`, In `in`, Not In `nin`, Less Than `le`, Less Than or Equal `leq`, Greater Than `gt`, Greater Than or Equal `gte`, Is Null `null`.
+  - For **In / Not In**, enter a comma-separated list (`12,13,14`).
+  - For **Is Null**, enter `true` or `false`.
+- **Return All / Limit** — the node paginates automatically with `limit`/`offset` (250 items per request) until everything (or your limit) is fetched.
+- **Options > Sort** — order results by one or more fields. ⚠️ Furious requires sorted fields to be part of the returned fields.
+- **Options > Offset** — skip results from the start.
+
+### Create / Update
+
+- Required fields are top-level parameters; everything else is under **Additional Fields** (create) or **Update Fields** (update).
+- Date fields use the `YYYY-MM-DD` format.
+- Array fields (tags, assigned people, `*_by_entity`, `custom_fields`…) accept either a **comma-separated list** (`tag1,tag2`) or a **JSON array** (`[{"my_entity": 1}]`, `[{"name": "mtier", "value": "..."}]`). For `*_by_entity` fields, the object keys are the entity slugs of your instance.
+- **JSON Parameters** — flip this switch to provide the `data` payload as raw JSON instead of individual fields. You can pass a single object or an **array of objects (multi-batch)**: the Furious API accepts up to 10 elements per request, and the node automatically chunks larger arrays into successive requests of 10.
+- On update, only the fields you set are modified; `id` is always required (a few modules use a different key, such as `id_system` for invoice milestones — the node exposes the right one).
+
+### Delete
+
+Available on the modules that support it (Company, Time Entry, Invoice Milestone, Partial Invoice, Knowledge Base, Post-It, Equipment Room Booking, Proposal Rate Card, user history modules…). Provide the ID of the element to delete.
+
+### Custom API Call
+
+A raw escape hatch for anything not covered: choose the HTTP method, an endpoint relative to your instance (e.g. `/api/v2/crm/`), optional query parameters and body as JSON. Authentication is applied automatically. Example search query parameter:
+
+```json
+{ "query": "{Clients(filter:{lastname:{like:\"dupont\"}},limit:25){lastname,firstname,email}}" }
+```
+
+### Error handling
+
+Furious replies `200 OK` with `success: false` and a message when a write is rejected — the node turns this into a proper n8n error (and plays nicely with **Continue On Fail**). Multi-batch responses are returned as-is, one result item per element, each with its own `success` flag.
+
+## Furious Trigger
+
+Furious can call a webhook whenever one of its events fires (proposal created, invoice paid, absence requested…). Webhooks are configured **by hand in the Furious UI** — there is no registration API — so setting up the trigger takes three steps:
+
+1. In Furious, enable the webhook service: **Configuration > General configuration > Webhook configuration**.
+2. Open **Configuration > Messages & Automation > Events configuration**, edit the event you want, and select the **webhook** channel.
+3. Paste the **production webhook URL** shown on the Furious Trigger node, and pick the **variables** to send — they become the fields of the payload your workflow receives.
+
+Two options make the trigger more robust:
+
+- **Expected Token** — Furious does not sign its webhook calls. Add a webhook variable (default name `token`) with a secret value in the Furious event configuration and set the same value here: calls without it are rejected with a 401, and the token is stripped from the workflow data.
+- **Fetch Full Record** — Furious webhooks only carry the variables you selected, often just an ID. Turn this on (with a Furious API credential) and the trigger looks up the complete record (all documented fields) for the resource of your choice, delivered under `record` next to the raw payload. If the lookup fails, the event is still delivered, with an `enrichError` field explaining why.
+
+You can monitor and replay webhook deliveries in Furious under **Configuration > Logs > Webhook access**.
+
+## Known limitations
+
+- **Webhook registration is manual.** The Furious API has no endpoint to create webhooks, so the Furious Trigger cannot register itself — follow the three steps above. Deactivating the n8n workflow does not stop Furious from calling the (now dead) URL; disable the webhook channel in Furious too.
+- **Instance-specific values.** Some enum values shown in field descriptions (entity slugs shown as `my_entity`, custom field names, purchase types…) depend on your instance — check your own instance's API documentation (Furious > API doc) for your values.
+- Some modules are **read-only** (search only: KPIs, cutoffs, histories, PDFs…) and a few are **write-only** (e.g. Absence Balance, Predefined Todo List, Invoice Milestone) — the operation list of each resource reflects exactly what the API documents.
+- `Opportunity Relation` searches require a filter on `opportunity_id` (API constraint).
+
+## Development
+
+The per-resource descriptions are **generated** from [`scripts/api-spec.json`](scripts/api-spec.json), a machine-readable extraction of the official Furious API documentation (206 pages):
+
+```bash
+npm run generate   # regenerate nodes/Furious/descriptions/* and nodes/Furious/resources.ts
+npm run format
+npm run lint:fix
+npm run build
+```
+
+To update the node after a Furious API change: edit `scripts/api-spec.json` (or re-extract it from the updated PDF), then run the pipeline above.
+
+## Resources
+
+- [Furious Squad](https://www.furious-squad.com)
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
+- Your instance's API documentation: **Furious > Settings > API**
+
+## License
+
+[MIT](LICENSE.md) — © Picture Element / Ben Gosciniak
+
+## Disclaimer
+
+This is a community package, not an official Furious Squad product. Furious and the Furious logo are trademarks of their respective owners.
