@@ -32,6 +32,11 @@ jobs:
         env:
           # Harmless on an existing public package; keeps provenance happy.
           NPM_CONFIG_ACCESS: public
+          # Bootstrap auth for the first release(s). Once the package exists on
+          # npmjs.com, configure the Trusted Publisher (repo + publish.yml) in
+          # the package settings, then remove this line, delete the NPM_TOKEN
+          # repo secret and revoke the token — OIDC takes over.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # Create a GitHub Release from the pushed tag, with auto-generated notes.
       # Idempotent: skips if a release already exists (e.g. on a re-run).
       - name: Create GitHub Release
