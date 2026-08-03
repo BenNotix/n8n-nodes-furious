@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-furious",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "n8n community node for Furious Squad — CRM, companies, proposals, projects, invoices, purchases, timesheets, HR and more, on your own Furious instance",
 	"keywords": [
 		"n8n-community-node-package",
@@ -21,7 +21,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/BenNotix/n8n-nodes-furious.git"
+		"url": "git+https://github.com/BenNotix/n8n-nodes-furious.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",

@@ -32,7 +32,7 @@ export const kpiInvoiceNotPaidOverviewFields: INodeProperties[] = [
 		displayOptions: {
 			show: { resource: ['kpiInvoiceNotPaidOverview'], operation: ['search'] },
 		},
-		options: [{ name: 'Entity', value: 'entity', description: 'Entité' }],
+		options: [{ name: 'Entity', value: 'entity' }],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
 	},
@@ -57,7 +57,7 @@ export const kpiInvoiceNotPaidOverviewFields: INodeProperties[] = [
 						displayName: 'Field',
 						name: 'field',
 						type: 'options',
-						options: [{ name: 'Entity', value: 'entity', description: 'Entité' }],
+						options: [{ name: 'Entity', value: 'entity' }],
 						default: 'entity',
 					},
 					{

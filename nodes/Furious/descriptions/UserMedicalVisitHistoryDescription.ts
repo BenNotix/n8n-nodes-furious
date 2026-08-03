@@ -16,8 +16,8 @@ export const userMedicalVisitHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user medical visit history',
-				action: 'Create a user medical visit history',
+				description: 'Create an user medical visit history',
+				action: 'Create an user medical visit history',
 			},
 			{
 				name: 'Get Many',
@@ -37,7 +37,6 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userMedicalVisitHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -49,7 +48,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Statut ( accepté | refusé )',
+		description: 'Status (accepté | refusé)',
 		displayOptions: {
 			show: { resource: ['userMedicalVisitHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -84,7 +83,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 				name: 'file',
 				type: 'string',
 				default: '',
-				description: 'Contenu fichier Base64 PDF',
+				description: 'Base64-encoded PDF file content',
 			},
 		],
 	},
@@ -98,8 +97,8 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		options: [
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Status', value: 'status', description: 'Statut' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+			{ name: 'Status', value: 'status' },
+			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -128,8 +127,8 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 						options: [
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Status', value: 'status', description: 'Statut' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+							{ name: 'Status', value: 'status' },
+							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'date',
 					},

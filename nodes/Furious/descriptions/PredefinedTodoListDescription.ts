@@ -31,7 +31,6 @@ export const predefinedTodoListFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Titre',
 		displayOptions: {
 			show: { resource: ['predefinedTodoList'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -53,14 +52,13 @@ export const predefinedTodoListFields: INodeProperties[] = [
 				name: 'author',
 				type: 'string',
 				default: '',
-				description: 'Auteur',
 			},
 			{
 				displayName: 'Predefined Todos',
 				name: 'predefined_todos',
 				type: 'string',
 				default: '',
-				description: 'Tâches Prédéfinies. JSON array of todo objects.',
+				description: 'JSON array of todo objects',
 			},
 		],
 	},

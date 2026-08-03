@@ -33,12 +33,12 @@ export const standAloneInvoicePdfFields: INodeProperties[] = [
 			show: { resource: ['standAloneInvoicePdf'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'ID', value: 'id', description: 'ID facture' },
+			{ name: 'ID', value: 'id', description: 'Invoice ID' },
 			{
 				name: 'PDF Base64',
 				value: 'pdf_base64',
 				description:
-					"Contenu du PDF encodé en base 64. La facture doit avoir un log. C'est à dire, avoir été téléchargée ou envoyée par mail depuis l'interface.",
+					'PDF content encoded in Base64. The invoice must have a log, i.e. have been downloaded or sent by email from the interface.',
 			},
 		],
 		default: [],
@@ -66,12 +66,12 @@ export const standAloneInvoicePdfFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'ID', value: 'id', description: 'ID facture' },
+							{ name: 'ID', value: 'id', description: 'Invoice ID' },
 							{
 								name: 'PDF Base64',
 								value: 'pdf_base64',
 								description:
-									"Contenu du PDF encodé en base 64. La facture doit avoir un log. C'est à dire, avoir été téléchargée ou envoyée par mail depuis l'interface.",
+									'PDF content encoded in Base64. The invoice must have a log, i.e. have been downloaded or sent by email from the interface.',
 							},
 						],
 						default: 'id',

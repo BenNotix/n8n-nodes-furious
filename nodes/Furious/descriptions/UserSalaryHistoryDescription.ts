@@ -16,14 +16,14 @@ export const userSalaryHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user salary history',
-				action: 'Create a user salary history',
+				description: 'Create an user salary history',
+				action: 'Create an user salary history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete a user salary history',
-				action: 'Delete a user salary history',
+				description: 'Delete an user salary history',
+				action: 'Delete an user salary history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userSalaryHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update a user salary history',
-				action: 'Update a user salary history',
+				description: 'Update an user salary history',
+				action: 'Update an user salary history',
 			},
 		],
 		default: 'create',
@@ -49,7 +49,6 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userSalaryHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -61,7 +60,6 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Salaire',
 		displayOptions: {
 			show: { resource: ['userSalaryHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -96,7 +94,7 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 				name: 'convert_cjm',
 				type: 'number',
 				default: 0,
-				description: 'Convertir CJM ( 0 | 1 )',
+				description: 'Convert CJM ( 0 | 1 )',
 			},
 		],
 	},
@@ -106,7 +104,7 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['userSalaryHistory'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -136,7 +134,6 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 				name: 'salary',
 				type: 'number',
 				default: 0,
-				description: 'Salaire',
 			},
 		],
 	},
@@ -146,7 +143,7 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index à supprimer, obligatoire',
+		description: 'ID of the element to delete',
 		displayOptions: {
 			show: { resource: ['userSalaryHistory'], operation: ['delete'] },
 		},
@@ -161,8 +158,8 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		options: [
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Salary', value: 'salary', description: 'Salaire' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+			{ name: 'Salary', value: 'salary' },
+			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -191,8 +188,8 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 						options: [
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Salary', value: 'salary', description: 'Salaire' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+							{ name: 'Salary', value: 'salary' },
+							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'date',
 					},

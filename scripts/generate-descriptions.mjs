@@ -181,7 +181,14 @@ function pascalCase(kebab) {
 	return camel[0].toUpperCase() + camel.slice(1);
 }
 
+/** Field names whose direct Title Case rendering would stay French. */
+const FIELD_DISPLAY_OVERRIDES = {
+	type_achat: 'Purchase Type',
+};
+
 function fieldDisplayName(field) {
+	const override = FIELD_DISPLAY_OVERRIDES[field];
+	if (override !== undefined) return override;
 	return field
 		.split('_')
 		.map((word) => {
@@ -348,16 +355,21 @@ ${options.join(',\n')}
 }`;
 }
 
+/** "a client" but "an invoice" */
+function withArticle(noun) {
+	return `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`;
+}
+
 const OPERATION_META = {
 	create: (noun, verbNoun) => ({
 		name: 'Create',
-		description: `Create a ${noun}`,
-		action: `Create a ${verbNoun}`,
+		description: `Create ${withArticle(noun)}`,
+		action: `Create ${withArticle(verbNoun)}`,
 	}),
 	delete: (noun, verbNoun) => ({
 		name: 'Delete',
-		description: `Delete a ${noun}`,
-		action: `Delete a ${verbNoun}`,
+		description: `Delete ${withArticle(noun)}`,
+		action: `Delete ${withArticle(verbNoun)}`,
 	}),
 	search: (noun, verbNoun) => ({
 		name: 'Get Many',
@@ -366,8 +378,8 @@ const OPERATION_META = {
 	}),
 	update: (noun, verbNoun) => ({
 		name: 'Update',
-		description: `Update a ${noun}`,
-		action: `Update a ${verbNoun}`,
+		description: `Update ${withArticle(noun)}`,
+		action: `Update ${withArticle(verbNoun)}`,
 	}),
 };
 

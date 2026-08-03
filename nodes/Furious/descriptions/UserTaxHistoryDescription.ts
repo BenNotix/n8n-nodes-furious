@@ -16,14 +16,14 @@ export const userTaxHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user tax history',
-				action: 'Create a user tax history',
+				description: 'Create an user tax history',
+				action: 'Create an user tax history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete a user tax history',
-				action: 'Delete a user tax history',
+				description: 'Delete an user tax history',
+				action: 'Delete an user tax history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userTaxHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update a user tax history',
-				action: 'Update a user tax history',
+				description: 'Update an user tax history',
+				action: 'Update an user tax history',
 			},
 		],
 		default: 'create',
@@ -49,7 +49,6 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userTaxHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -61,7 +60,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: "Pourcentage d'impôt utilisateur",
+		description: 'User tax percentage',
 		displayOptions: {
 			show: { resource: ['userTaxHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -86,7 +85,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['userTaxHistory'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -116,7 +115,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 				name: 'user_tax',
 				type: 'number',
 				default: 0,
-				description: "Pourcentage d'impôt utilisateur",
+				description: 'User tax percentage',
 			},
 		],
 	},
@@ -126,7 +125,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index à supprimer, obligatoire',
+		description: 'ID of the element to delete',
 		displayOptions: {
 			show: { resource: ['userTaxHistory'], operation: ['delete'] },
 		},
@@ -141,9 +140,9 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		options: [
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Mis à jour à' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
-			{ name: 'User Tax', value: 'user_tax', description: "Pourcentage d'impôt utilisateur" },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+			{ name: 'User ID', value: 'user_id' },
+			{ name: 'User Tax', value: 'user_tax', description: 'User tax percentage' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -172,13 +171,9 @@ export const userTaxHistoryFields: INodeProperties[] = [
 						options: [
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Updated At', value: 'updated_at', description: 'Mis à jour à' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
-							{
-								name: 'User Tax',
-								value: 'user_tax',
-								description: "Pourcentage d'impôt utilisateur",
-							},
+							{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+							{ name: 'User ID', value: 'user_id' },
+							{ name: 'User Tax', value: 'user_tax', description: 'User tax percentage' },
 						],
 						default: 'date',
 					},

@@ -43,7 +43,7 @@ export const campaignFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Libellé',
+		description: 'Label',
 		displayOptions: {
 			show: { resource: ['campaign'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -55,7 +55,7 @@ export const campaignFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['campaign'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -77,7 +77,7 @@ export const campaignFields: INodeProperties[] = [
 				name: 'libelle',
 				type: 'string',
 				default: '',
-				description: 'Libellé',
+				description: 'Label',
 			},
 		],
 	},
@@ -89,8 +89,8 @@ export const campaignFields: INodeProperties[] = [
 			show: { resource: ['campaign'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'ID', value: 'id', description: 'ID Tag' },
-			{ name: 'Libelle', value: 'libelle', description: 'Libellé' },
+			{ name: 'ID', value: 'id', description: 'Tag ID' },
+			{ name: 'Libelle', value: 'libelle', description: 'Label' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -117,8 +117,8 @@ export const campaignFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'ID', value: 'id', description: 'ID Tag' },
-							{ name: 'Libelle', value: 'libelle', description: 'Libellé' },
+							{ name: 'ID', value: 'id', description: 'Tag ID' },
+							{ name: 'Libelle', value: 'libelle', description: 'Label' },
 						],
 						default: 'id',
 					},

@@ -33,11 +33,11 @@ Create a **Furious API** credential with:
 | **Username**     | The username of a Furious **API user**                                              |
 | **Password**     | The password of that API user                                                       |
 
-The node authenticates against `POST /api/v2/auth/` and sends the returned JWT in the `F-Auth-Token` header on every request. Tokens expire after 1 hour — n8n fetches and **renews them automatically**, you never handle tokens yourself.
+The node authenticates against `POST /api/v2/auth/` and sends the returned JWT in the `F-Auth-Token` header on every request. Tokens expire after 1 hour — n8n fetches and **renews them automatically**; you never handle tokens yourself.
 
 > 🔐 The permissions of the API user determine which modules the node can read and write. If a request fails with a permission error, review the API user's rights in Furious.
 
-Like every n8n credential, it can also be used with the generic **HTTP Request** node (predefined credential type) to call any Furious endpoint manually.
+The credential can also be used with n8n's generic **HTTP Request** node (predefined credential type) to call any Furious endpoint manually.
 
 ## Resources & operations
 
@@ -66,7 +66,7 @@ Operations map 1:1 to the Furious API v2 actions:
 | Opportunity History         |        |    ✓     |        |        |
 | Opportunity Relation        |        |    ✓     |        |        |
 
-### Proposals (Devis)
+### Proposals
 
 | Resource               | Create | Get Many | Update | Delete |
 | ---------------------- | :----: | :------: | :----: | :----: |
@@ -183,7 +183,7 @@ Operations map 1:1 to the Furious API v2 actions:
 - **Filters** — add conditions on any filterable field. Conditions on different fields are combined with AND; two conditions on the same field are merged (e.g. `Greater Than or Equal` + `Less Than` = range). Operators map to the Furious query language: Equals `eq`, Not Equals `neq`, Contains `like`, Does Not Contain `nlike`, In `in`, Not In `nin`, Less Than `le`, Less Than or Equal `leq`, Greater Than `gt`, Greater Than or Equal `gte`, Is Null `null`.
   - For **In / Not In**, enter a comma-separated list (`12,13,14`).
   - For **Is Null**, enter `true` or `false`.
-- **Return All / Limit** — the node paginates automatically with `limit`/`offset` (250 items per request) until everything (or your limit) is fetched.
+- **Return All / Limit** — the node paginates automatically with `limit`/`offset` (up to 250 items per request) until everything (or your limit) is fetched.
 - **Options > Sort** — order results by one or more fields. ⚠️ Furious requires sorted fields to be part of the returned fields.
 - **Options > Offset** — skip results from the start.
 
@@ -209,7 +209,7 @@ A raw escape hatch for anything not covered: choose the HTTP method, an endpoint
 
 ### Error handling
 
-Furious replies `200 OK` with `success: false` and a message when a write is rejected — the node turns this into a proper n8n error (and plays nicely with **Continue On Fail**). Multi-batch responses are returned as-is, one result item per element, each with its own `success` flag.
+Furious replies `200 OK` with `success: false` and a message when a write is rejected — the node turns this into a proper n8n error (and plays nicely with **Continue On Fail**). Multi-batch responses are returned as-is, one result item per element, each with its own `success` flag; if every element of a batch fails, the node throws instead.
 
 ## Furious Trigger
 
@@ -221,7 +221,7 @@ Furious can call a webhook whenever one of its events fires (proposal created, i
 
 Two options make the trigger more robust:
 
-- **Expected Token** — Furious does not sign its webhook calls. Add a webhook variable (default name `token`) with a secret value in the Furious event configuration and set the same value here: calls without it are rejected with a 401, and the token is stripped from the workflow data.
+- **Expected Token** — Furious does not sign its webhook calls. Add a webhook variable (default name `token`) with a secret value in the Furious event configuration and set the same value here: calls that do not carry the correct value are rejected with a 401, and the token is stripped from the workflow data.
 - **Fetch Full Record** — Furious webhooks only carry the variables you selected, often just an ID. Turn this on (with a Furious API credential) and the trigger looks up the complete record (all documented fields) for the resource of your choice, delivered under `record` next to the raw payload. If the lookup fails, the event is still delivered, with an `enrichError` field explaining why.
 
 You can monitor and replay webhook deliveries in Furious under **Configuration > Logs > Webhook access**.
@@ -229,7 +229,7 @@ You can monitor and replay webhook deliveries in Furious under **Configuration >
 ## Known limitations
 
 - **Webhook registration is manual.** The Furious API has no endpoint to create webhooks, so the Furious Trigger cannot register itself — follow the three steps above. Deactivating the n8n workflow does not stop Furious from calling the (now dead) URL; disable the webhook channel in Furious too.
-- **Instance-specific values.** Some enum values shown in field descriptions (entity slugs shown as `my_entity`, custom field names, purchase types…) depend on your instance — check your own instance's API documentation (Furious > API doc) for your values.
+- **Instance-specific values.** Some enum values shown in field descriptions (entity slugs shown as `my_entity`, custom field names, purchase types…) depend on your instance — check your own instance's API documentation (**Furious > Configuration > API**) for your values.
 - Some modules are **read-only** (search only: KPIs, cutoffs, histories, PDFs…) and a few are **write-only** (e.g. Absence Balance, Predefined Todo List, Invoice Milestone) — the operation list of each resource reflects exactly what the API documents.
 - `Opportunity Relation` searches require a filter on `opportunity_id` (API constraint).
 
@@ -250,7 +250,7 @@ To update the node after a Furious API change: edit `scripts/api-spec.json` (or 
 
 - [Furious Squad](https://www.furious-squad.com)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- Your instance's API documentation: **Furious > Settings > API**
+- Your instance's API documentation: **Furious > Configuration > API**
 
 ## License
 

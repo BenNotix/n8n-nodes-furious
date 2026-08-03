@@ -36,13 +36,14 @@ export const cutoffBuPeriodFields: INodeProperties[] = [
 			{
 				name: 'Amount',
 				value: 'amount',
-				description: 'Montant du cutoff pour le type demandé (CA ou marge, produit ou facturé)',
+				description:
+					'Cutoff amount for the requested type (turnover or margin, produced or invoiced)',
 			},
 			{ name: 'BU ID', value: 'bu_id' },
-			{ name: 'Entity', value: 'entity', description: 'Entité' },
-			{ name: 'From Date', value: 'from_date', description: 'A partir de la date' },
-			{ name: 'Project ID', value: 'project_id', description: 'ID projet' },
-			{ name: 'To Date', value: 'to_date', description: "Jusqu'à date" },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'From Date', value: 'from_date' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'To Date', value: 'to_date' },
 			{
 				name: 'Type',
 				value: 'type',
@@ -76,10 +77,10 @@ export const cutoffBuPeriodFields: INodeProperties[] = [
 						type: 'options',
 						options: [
 							{ name: 'BU ID', value: 'bu_id' },
-							{ name: 'Entity', value: 'entity', description: 'Entité' },
-							{ name: 'From Date', value: 'from_date', description: 'A partir de la date' },
-							{ name: 'Project ID', value: 'project_id', description: 'ID projet' },
-							{ name: 'To Date', value: 'to_date', description: "Jusqu'à date" },
+							{ name: 'Entity', value: 'entity' },
+							{ name: 'From Date', value: 'from_date' },
+							{ name: 'Project ID', value: 'project_id' },
+							{ name: 'To Date', value: 'to_date' },
 							{
 								name: 'Type',
 								value: 'type',

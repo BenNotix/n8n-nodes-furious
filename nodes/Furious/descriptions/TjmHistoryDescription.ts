@@ -34,8 +34,8 @@ export const tjmHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{ name: 'BU ID', value: 'bu_id' },
-			{ name: 'BU Name', value: 'bu_name', description: 'Nom business unit' },
-			{ name: 'Daily Rate', value: 'daily_rate', description: 'Taux journalier' },
+			{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
+			{ name: 'Daily Rate', value: 'daily_rate' },
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
 		],
@@ -65,8 +65,8 @@ export const tjmHistoryFields: INodeProperties[] = [
 						type: 'options',
 						options: [
 							{ name: 'BU ID', value: 'bu_id' },
-							{ name: 'BU Name', value: 'bu_name', description: 'Nom business unit' },
-							{ name: 'Daily Rate', value: 'daily_rate', description: 'Taux journalier' },
+							{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
+							{ name: 'Daily Rate', value: 'daily_rate' },
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
 						],

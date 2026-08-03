@@ -37,26 +37,26 @@ export const accountingExportFields: INodeProperties[] = [
 				name: 'Account',
 				value: 'account',
 				description:
-					'Identifiant unique de compte. (doit être fourni avec "year" et "month" et optionnellement "day").',
+					'Unique account ID (must be provided with "year" and "month", and optionally "day")',
 			},
-			{ name: 'Day', value: 'day', description: 'Jour (doit être fourni avec "year" et "month")' },
-			{ name: 'Entity', value: 'entity', description: 'Entité' },
+			{ name: 'Day', value: 'day', description: 'Day (must be provided with "year" and "month")' },
+			{ name: 'Entity', value: 'entity' },
 			{
 				name: 'ID',
 				value: 'id',
 				description:
-					'Identifiant unique de document. Mutuellement exclusif avec "month" et "year": fournissez soit "ID", soit le couple ("month" ET "year"). Sémantique selon "type": pour "invoice" et "invoice_payment", il s\'agit d\'un ID de facture ; pour "purchase" et "purchase_payment", il s\'agit d\'un ID de bon de commande.',
+					'Unique document ID. Mutually exclusive with "month" and "year": provide either "ID" or the pair ("month" AND "year"). Meaning depends on "type": for "invoice" and "invoice_payment" it is an invoice ID; for "purchase" and "purchase_payment" it is a purchase order ID.',
 			},
 			{
 				name: 'Month',
 				value: 'month',
 				description:
-					'Mois (mutuellement exclusif avec "ID" — doit être fourni avec "year" lorsque "ID" est absent)',
+					'Month (mutually exclusive with "ID" — must be provided with "year" when "ID" is absent)',
 			},
 			{
 				name: 'PDF',
 				value: 'pdf',
-				description: 'PDF Base 64 (1 ou 0, 0 par défaut. Facture uniquement.).',
+				description: 'Return the PDF as Base64 (1 or 0, default 0; invoices only)',
 			},
 			{
 				name: 'Type',
@@ -67,7 +67,7 @@ export const accountingExportFields: INodeProperties[] = [
 				name: 'Year',
 				value: 'year',
 				description:
-					'Année (mutuellement exclusif avec "ID" — doit être fourni avec "month" lorsque "ID" est absent)',
+					'Year (mutually exclusive with "ID" — must be provided with "month" when "ID" is absent)',
 			},
 		],
 		default: [],
@@ -99,30 +99,30 @@ export const accountingExportFields: INodeProperties[] = [
 								name: 'Account',
 								value: 'account',
 								description:
-									'Identifiant unique de compte. (doit être fourni avec "year" et "month" et optionnellement "day").',
+									'Unique account ID (must be provided with "year" and "month", and optionally "day")',
 							},
 							{
 								name: 'Day',
 								value: 'day',
-								description: 'Jour (doit être fourni avec "year" et "month")',
+								description: 'Day (must be provided with "year" and "month")',
 							},
-							{ name: 'Entity', value: 'entity', description: 'Entité' },
+							{ name: 'Entity', value: 'entity' },
 							{
 								name: 'ID',
 								value: 'id',
 								description:
-									'Identifiant unique de document. Mutuellement exclusif avec "month" et "year": fournissez soit "ID", soit le couple ("month" ET "year"). Sémantique selon "type": pour "invoice" et "invoice_payment", il s\'agit d\'un ID de facture ; pour "purchase" et "purchase_payment", il s\'agit d\'un ID de bon de commande.',
+									'Unique document ID. Mutually exclusive with "month" and "year": provide either "ID" or the pair ("month" AND "year"). Meaning depends on "type": for "invoice" and "invoice_payment" it is an invoice ID; for "purchase" and "purchase_payment" it is a purchase order ID.',
 							},
 							{
 								name: 'Month',
 								value: 'month',
 								description:
-									'Mois (mutuellement exclusif avec "ID" — doit être fourni avec "year" lorsque "ID" est absent)',
+									'Month (mutually exclusive with "ID" — must be provided with "year" when "ID" is absent)',
 							},
 							{
 								name: 'PDF',
 								value: 'pdf',
-								description: 'PDF Base 64 (1 ou 0, 0 par défaut. Facture uniquement.).',
+								description: 'Return the PDF as Base64 (1 or 0, default 0; invoices only)',
 							},
 							{
 								name: 'Type',
@@ -133,7 +133,7 @@ export const accountingExportFields: INodeProperties[] = [
 								name: 'Year',
 								value: 'year',
 								description:
-									'Année (mutuellement exclusif avec "ID" — doit être fourni avec "month" lorsque "ID" est absent)',
+									'Year (mutually exclusive with "ID" — must be provided with "month" when "ID" is absent)',
 							},
 						],
 						default: 'account',

@@ -36,10 +36,10 @@ export const purchasePdfFields: INodeProperties[] = [
 			{
 				name: 'Attachments',
 				value: 'attachments',
-				description: 'Tableau de pièces jointes en base64, à reconvertir',
+				description: 'Array of Base64-encoded attachments, to be converted back',
 			},
 			{ name: 'ID', value: 'id' },
-			{ name: 'PDF Base64', value: 'pdf_base64', description: 'Contenu du PDF encodé en base 64' },
+			{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -69,13 +69,13 @@ export const purchasePdfFields: INodeProperties[] = [
 							{
 								name: 'Attachments',
 								value: 'attachments',
-								description: 'Tableau de pièces jointes en base64, à reconvertir',
+								description: 'Array of Base64-encoded attachments, to be converted back',
 							},
 							{ name: 'ID', value: 'id' },
 							{
 								name: 'PDF Base64',
 								value: 'pdf_base64',
-								description: 'Contenu du PDF encodé en base 64',
+								description: 'PDF content encoded in Base64',
 							},
 						],
 						default: 'attachments',

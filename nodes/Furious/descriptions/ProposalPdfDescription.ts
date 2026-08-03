@@ -33,8 +33,8 @@ export const proposalPdfFields: INodeProperties[] = [
 			show: { resource: ['proposalPdf'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'ID', value: 'id', description: 'ID devis' },
-			{ name: 'PDF Base64', value: 'pdf_base64', description: 'Contenu du PDF encodé en base 64' },
+			{ name: 'ID', value: 'id', description: 'Proposal ID' },
+			{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -61,11 +61,11 @@ export const proposalPdfFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'ID', value: 'id', description: 'ID devis' },
+							{ name: 'ID', value: 'id', description: 'Proposal ID' },
 							{
 								name: 'PDF Base64',
 								value: 'pdf_base64',
-								description: 'Contenu du PDF encodé en base 64',
+								description: 'PDF content encoded in Base64',
 							},
 						],
 						default: 'id',

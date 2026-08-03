@@ -37,7 +37,7 @@ export const permissionsFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['permissions'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -60,7 +60,7 @@ export const permissionsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Autorisations disponibles (Liste des codes d'autorisations si permission_type = 'levels'. Choix possibles : admin | direction | back_office | business | project | team). Comma-separated list or JSON array.",
+					"Available authorizations (list of authorization codes if permission_type = 'levels'. Possible values: admin | direction | back_office | business | project | team). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Available Users',
@@ -68,7 +68,7 @@ export const permissionsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Utilisateurs disponibles (Liste des pseudos d'utilisateurs si permission_type = 'users'). Comma-separated list or JSON array.",
+					"Available users (list of usernames if permission_type = 'users'). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Excluded Users',
@@ -76,7 +76,7 @@ export const permissionsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Utilisateurs exclus (Liste des pseudos d'utilisateurs exclus). Comma-separated list or JSON array.",
+					'Excluded users (list of excluded usernames). Comma-separated list or JSON array.',
 			},
 			{
 				displayName: 'Included Users',
@@ -84,7 +84,7 @@ export const permissionsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Utilisateurs inclus (Liste des pseudos d'utilisateurs également autorisés). Comma-separated list or JSON array.",
+					'Included users (list of usernames of additionally authorized users). Comma-separated list or JSON array.',
 			},
 			{
 				displayName: 'Permission Type',
@@ -92,7 +92,7 @@ export const permissionsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Type d'autorisation (everyone | levels | users | concerned_user | manager | no_one)",
+					'Permission type (everyone | levels | users | concerned_user | manager | no_one)',
 			},
 		],
 	},
@@ -104,22 +104,14 @@ export const permissionsFields: INodeProperties[] = [
 			show: { resource: ['permissions'], operation: ['search'] },
 		},
 		options: [
-			{
-				name: 'Available Authorizations',
-				value: 'available_authorizations',
-				description: 'Autorisations disponibles',
-			},
-			{
-				name: 'Available Users',
-				value: 'available_users',
-				description: 'Utilisateurs disponibles',
-			},
+			{ name: 'Available Authorizations', value: 'available_authorizations' },
+			{ name: 'Available Users', value: 'available_users' },
 			{ name: 'Code', value: 'code' },
-			{ name: 'Excluded Users', value: 'excluded_users', description: 'Utilisateurs exclus' },
+			{ name: 'Excluded Users', value: 'excluded_users' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Included Users', value: 'included_users', description: 'Utilisateurs inclus' },
-			{ name: 'Permission Type', value: 'permission_type', description: "Type d'autorisation" },
-			{ name: 'Updated At', value: 'updated_at', description: 'Mis à jour à' },
+			{ name: 'Included Users', value: 'included_users' },
+			{ name: 'Permission Type', value: 'permission_type' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -146,34 +138,14 @@ export const permissionsFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{
-								name: 'Available Authorizations',
-								value: 'available_authorizations',
-								description: 'Autorisations disponibles',
-							},
-							{
-								name: 'Available Users',
-								value: 'available_users',
-								description: 'Utilisateurs disponibles',
-							},
+							{ name: 'Available Authorizations', value: 'available_authorizations' },
+							{ name: 'Available Users', value: 'available_users' },
 							{ name: 'Code', value: 'code' },
-							{
-								name: 'Excluded Users',
-								value: 'excluded_users',
-								description: 'Utilisateurs exclus',
-							},
+							{ name: 'Excluded Users', value: 'excluded_users' },
 							{ name: 'ID', value: 'id' },
-							{
-								name: 'Included Users',
-								value: 'included_users',
-								description: 'Utilisateurs inclus',
-							},
-							{
-								name: 'Permission Type',
-								value: 'permission_type',
-								description: "Type d'autorisation",
-							},
-							{ name: 'Updated At', value: 'updated_at', description: 'Mis à jour à' },
+							{ name: 'Included Users', value: 'included_users' },
+							{ name: 'Permission Type', value: 'permission_type' },
+							{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 						],
 						default: 'available_authorizations',
 					},

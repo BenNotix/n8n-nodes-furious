@@ -16,8 +16,8 @@ export const userDiplomaHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user diploma history',
-				action: 'Create a user diploma history',
+				description: 'Create an user diploma history',
+				action: 'Create an user diploma history',
 			},
 			{
 				name: 'Get Many',
@@ -37,7 +37,6 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userDiplomaHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -49,7 +48,6 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Titre',
 		displayOptions: {
 			show: { resource: ['userDiplomaHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -84,7 +82,7 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 				name: 'file',
 				type: 'string',
 				default: '',
-				description: 'Contenu fichier Base64 PDF',
+				description: 'Base64-encoded PDF file content',
 			},
 		],
 	},
@@ -98,8 +96,8 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 		options: [
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Title', value: 'title', description: 'Titre' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+			{ name: 'Title', value: 'title' },
+			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -128,8 +126,8 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 						options: [
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Title', value: 'title', description: 'Titre' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+							{ name: 'Title', value: 'title' },
+							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'date',
 					},

@@ -16,14 +16,14 @@ export const userDailyCostHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user daily cost history',
-				action: 'Create a user daily cost history',
+				description: 'Create an user daily cost history',
+				action: 'Create an user daily cost history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete a user daily cost history',
-				action: 'Delete a user daily cost history',
+				description: 'Delete an user daily cost history',
+				action: 'Delete an user daily cost history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userDailyCostHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update a user daily cost history',
-				action: 'Update a user daily cost history',
+				description: 'Update an user daily cost history',
+				action: 'Update an user daily cost history',
 			},
 		],
 		default: 'create',
@@ -49,7 +49,6 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userDailyCostHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -61,7 +60,6 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Coût journalier',
 		displayOptions: {
 			show: { resource: ['userDailyCostHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -86,7 +84,7 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['userDailyCostHistory'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -108,7 +106,6 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 				name: 'daily_cost',
 				type: 'number',
 				default: 0,
-				description: 'Coût journalier',
 			},
 			{
 				displayName: 'Date',
@@ -126,7 +123,7 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index à supprimer, obligatoire',
+		description: 'ID of the element to delete',
 		displayOptions: {
 			show: { resource: ['userDailyCostHistory'], operation: ['delete'] },
 		},
@@ -139,10 +136,10 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 			show: { resource: ['userDailyCostHistory'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'Daily Cost', value: 'daily_cost', description: 'Coût journalier' },
+			{ name: 'Daily Cost', value: 'daily_cost' },
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -169,10 +166,10 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'Daily Cost', value: 'daily_cost', description: 'Coût journalier' },
+							{ name: 'Daily Cost', value: 'daily_cost' },
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'daily_cost',
 					},

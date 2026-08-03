@@ -37,7 +37,6 @@ export const projectAdvancementFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID projet',
 		displayOptions: {
 			show: { resource: ['projectAdvancement'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -49,7 +48,7 @@ export const projectAdvancementFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Avancement',
+		description: 'Progress',
 		displayOptions: {
 			show: { resource: ['projectAdvancement'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -75,10 +74,10 @@ export const projectAdvancementFields: INodeProperties[] = [
 			show: { resource: ['projectAdvancement'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'Advancement', value: 'advancement', description: 'Avancement' },
+			{ name: 'Advancement', value: 'advancement', description: 'Progress' },
 			{ name: 'Date', value: 'date' },
-			{ name: 'Project ID', value: 'project_id', description: 'ID projet' },
-			{ name: 'Project Status', value: 'project_status', description: '0 = fermé, 1 = ouvert' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Project Status', value: 'project_status', description: '0 = closed, 1 = open' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -106,11 +105,11 @@ export const projectAdvancementFields: INodeProperties[] = [
 						type: 'options',
 						options: [
 							{ name: 'Date', value: 'date' },
-							{ name: 'Project ID', value: 'project_id', description: 'ID projet' },
+							{ name: 'Project ID', value: 'project_id' },
 							{
 								name: 'Project Status',
 								value: 'project_status',
-								description: '0 = fermé, 1 = ouvert',
+								description: '0 = closed, 1 = open',
 							},
 						],
 						default: 'date',

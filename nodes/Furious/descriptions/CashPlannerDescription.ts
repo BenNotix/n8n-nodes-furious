@@ -33,14 +33,14 @@ export const cashPlannerFields: INodeProperties[] = [
 			show: { resource: ['cashPlanner'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'Entity', value: 'entity', description: 'Entité' },
-			{ name: 'From Date', value: 'from_date', description: 'A partir de la date' },
-			{ name: 'Predictive', value: 'predictive', description: 'Prédictif (0|1)' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'From Date', value: 'from_date' },
+			{ name: 'Predictive', value: 'predictive', description: 'Predictive (0|1)' },
 			{
 				name: 'Type',
 				value: 'type',
 				description:
-					"Type : masse_salariale_en_débit (Débits la masse salariale chargée) | paiement_tardif (Paiements achats en attente) | facture_de_vente (Factures de vente en attente de paiement dont l'échéance est dépassée)",
+					'Type: masse_salariale_en_débit (debits the loaded payroll) | paiement_tardif (pending purchase payments) | facture_de_vente (sales invoices awaiting payment past their due date)',
 			},
 		],
 		default: [],
@@ -68,14 +68,14 @@ export const cashPlannerFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'Entity', value: 'entity', description: 'Entité' },
-							{ name: 'From Date', value: 'from_date', description: 'A partir de la date' },
-							{ name: 'Predictive', value: 'predictive', description: 'Prédictif (0|1)' },
+							{ name: 'Entity', value: 'entity' },
+							{ name: 'From Date', value: 'from_date' },
+							{ name: 'Predictive', value: 'predictive', description: 'Predictive (0|1)' },
 							{
 								name: 'Type',
 								value: 'type',
 								description:
-									"Type : masse_salariale_en_débit (Débits la masse salariale chargée) | paiement_tardif (Paiements achats en attente) | facture_de_vente (Factures de vente en attente de paiement dont l'échéance est dépassée)",
+									'Type: masse_salariale_en_débit (debits the loaded payroll) | paiement_tardif (pending purchase payments) | facture_de_vente (sales invoices awaiting payment past their due date)',
 							},
 						],
 						default: 'entity',

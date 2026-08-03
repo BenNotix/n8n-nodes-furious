@@ -16,8 +16,8 @@ export const eventsOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update a event',
-				action: 'Update a event',
+				description: 'Update an event',
+				action: 'Update an event',
 			},
 		],
 		default: 'update',
@@ -31,7 +31,7 @@ export const eventsFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['events'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -53,7 +53,7 @@ export const eventsFields: INodeProperties[] = [
 				name: 'active',
 				type: 'number',
 				default: 0,
-				description: 'Actif ( 0 | 1 )',
+				description: 'Active (0 | 1)',
 			},
 			{
 				displayName: 'Available Authorizations',
@@ -61,7 +61,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Autorisations disponibles (Liste des codes d'autorisations si recipients = 'levels'. Choix possibles : admin | direction | back_office | business | project | team). Comma-separated list or JSON array.",
+					"Available authorizations (list of authorization codes if recipients = 'levels'. Possible values: admin | direction | back_office | business | project | team). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Available Bus',
@@ -69,7 +69,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"BUs disponibles (Liste des codes de BUs si recipients = 'bu'). Comma-separated list or JSON array.",
+					"Available BUs (list of BU codes if recipients = 'bu'). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Available Clients',
@@ -77,7 +77,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Clients disponibles (Liste des IDs contacts si recipients = 'external'). Comma-separated list or JSON array.",
+					"Available clients (list of contact IDs if recipients = 'external'). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Available Users',
@@ -85,7 +85,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Utilisateurs disponibles (Liste des pseudos d'utilisateurs si recipients = 'users'). Comma-separated list or JSON array.",
+					"Available users (list of user usernames if recipients = 'users'). Comma-separated list or JSON array.",
 			},
 			{
 				displayName: 'Channels',
@@ -93,22 +93,21 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Canaux (email | chat | furious_notification | furious_webhook). Comma-separated list or JSON array.',
+					'Channels (email | chat | furious_notification | furious_webhook). Comma-separated list or JSON array.',
 			},
 			{
 				displayName: 'Entity',
 				name: 'entity',
 				type: 'string',
 				default: '',
-				description: 'Entité (the entity slugs of your instance)',
+				description: 'Entity (the entity slugs of your instance)',
 			},
 			{
 				displayName: 'Excluded Users',
 				name: 'excluded_users',
 				type: 'string',
 				default: '',
-				description:
-					"Utilisateurs exclus (Liste des pseudos d'utilisateurs). Comma-separated list or JSON array.",
+				description: 'Excluded users (list of user usernames). Comma-separated list or JSON array.',
 			},
 			{
 				displayName: 'Recipients',
@@ -116,21 +115,20 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Destinataires (all | levels | manager | owner_manager | users | bu | bu_manager | external | related_external | owner)',
+					'Recipients (all | levels | manager | owner_manager | users | bu | bu_manager | external | related_external | owner)',
 			},
 			{
 				displayName: 'Subject',
 				name: 'subject',
 				type: 'string',
 				default: '',
-				description: 'Sujet',
 			},
 			{
 				displayName: 'Template',
 				name: 'template',
 				type: 'string',
 				default: '',
-				description: 'Modèle ( normal | error | none )',
+				description: 'Template (normal | error | none)',
 			},
 			{
 				displayName: 'Trigger At',
@@ -139,7 +137,7 @@ export const eventsFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'YYYY-MM-DD',
 				description:
-					"Déclencher à (Uniquement si l'événement est une campagne), Prioritaire sur trigger_period si saisi",
+					'Trigger at (only if the event is a campaign), takes priority over trigger_period if set',
 			},
 			{
 				displayName: 'Trigger Day',
@@ -147,7 +145,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'number',
 				default: 0,
 				description:
-					'Jour de déclenchement (Uniquement si l\'événement est une campagne et if trigger_period is "weekly") : Dimanche : 0 | Lundi : 1 | Mardi : 2 | Mercredi : 3 | Jeudi : 4 | Vendredi : 5 | Samedi : 6',
+					'Trigger day (only if the event is a campaign and if trigger_period is "weekly"): Sunday: 0 | Monday: 1 | Tuesday: 2 | Wednesday: 3 | Thursday: 4 | Friday: 5 | Saturday: 6',
 			},
 			{
 				displayName: 'Trigger Period',
@@ -155,7 +153,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Période de déclenchement (Uniquement si l'événement est une campagne) : morning | evening | weekly | end_of_month",
+					'Trigger period (only if the event is a campaign): morning | evening | weekly | end_of_month',
 			},
 			{
 				displayName: 'Webhook URL',
@@ -169,7 +167,7 @@ export const eventsFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Webhook variables (Liste des variables souhaitées). Comma-separated list or JSON array.',
+					'Webhook variables (list of the desired variables). Comma-separated list or JSON array.',
 			},
 		],
 	},

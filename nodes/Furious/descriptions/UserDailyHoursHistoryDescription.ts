@@ -16,14 +16,14 @@ export const userDailyHoursHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create a user daily hours history',
-				action: 'Create a user daily hours history',
+				description: 'Create an user daily hours history',
+				action: 'Create an user daily hours history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete a user daily hours history',
-				action: 'Delete a user daily hours history',
+				description: 'Delete an user daily hours history',
+				action: 'Delete an user daily hours history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userDailyHoursHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update a user daily hours history',
-				action: 'Update a user daily hours history',
+				description: 'Update an user daily hours history',
+				action: 'Update an user daily hours history',
 			},
 		],
 		default: 'create',
@@ -49,7 +49,6 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'ID utilisateur',
 		displayOptions: {
 			show: { resource: ['userDailyHoursHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -61,7 +60,6 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Horaires journalières',
 		displayOptions: {
 			show: { resource: ['userDailyHoursHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -86,7 +84,7 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index pour la mise à jour, requis',
+		description: 'ID of the element to update',
 		displayOptions: {
 			show: { resource: ['userDailyHoursHistory'], operation: ['update'] },
 			hide: { jsonParameters: [true] },
@@ -108,7 +106,6 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 				name: 'daily_hours',
 				type: 'number',
 				default: 0,
-				description: 'Horaires journalières',
 			},
 			{
 				displayName: 'Date',
@@ -126,7 +123,7 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Index à supprimer, obligatoire',
+		description: 'ID of the element to delete',
 		displayOptions: {
 			show: { resource: ['userDailyHoursHistory'], operation: ['delete'] },
 		},
@@ -139,10 +136,10 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 			show: { resource: ['userDailyHoursHistory'], operation: ['search'] },
 		},
 		options: [
-			{ name: 'Daily Hours', value: 'daily_hours', description: 'Horaires journalières' },
+			{ name: 'Daily Hours', value: 'daily_hours' },
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
 		description: 'Fields to include in the results. Leave empty to return all documented fields.',
@@ -169,10 +166,10 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 						name: 'field',
 						type: 'options',
 						options: [
-							{ name: 'Daily Hours', value: 'daily_hours', description: 'Horaires journalières' },
+							{ name: 'Daily Hours', value: 'daily_hours' },
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'User ID', value: 'user_id', description: 'ID utilisateur' },
+							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'daily_hours',
 					},
