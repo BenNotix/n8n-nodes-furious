@@ -134,7 +134,8 @@ export const crmFields: INodeProperties[] = [
 				name: 'category',
 				type: 'string',
 				default: '',
-				description: 'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
+				description:
+					'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
 			},
 			{
 				displayName: 'City',
@@ -346,7 +347,8 @@ export const crmFields: INodeProperties[] = [
 				name: 'sector',
 				type: 'string',
 				default: '',
-				description: 'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description:
+					'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN',
@@ -509,7 +511,8 @@ export const crmFields: INodeProperties[] = [
 				name: 'category',
 				type: 'string',
 				default: '',
-				description: 'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
+				description:
+					'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
 			},
 			{
 				displayName: 'City',
@@ -733,7 +736,8 @@ export const crmFields: INodeProperties[] = [
 				name: 'sector',
 				type: 'string',
 				default: '',
-				description: 'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description:
+					'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN Suffixe',

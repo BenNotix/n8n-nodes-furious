@@ -93,7 +93,8 @@ export const absenceFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
+		description:
+			'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
 		displayOptions: {
 			show: { resource: ['absence'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -236,7 +237,8 @@ export const absenceFields: INodeProperties[] = [
 				name: 'type',
 				type: 'string',
 				default: '',
-				description: 'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
+				description:
+					'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
 			},
 		],
 	},

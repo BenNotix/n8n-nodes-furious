@@ -35,7 +35,8 @@ export class FuriousTrigger implements INodeType {
 		icon: { light: 'file:../../icons/furious.svg', dark: 'file:../../icons/furious.dark.svg' },
 		group: ['trigger'],
 		version: 1,
-		subtitle: '={{$parameter["enrich"] ? "Webhook + full record" : "Webhook"}}',
+		subtitle:
+			'={{$parameter["onlyEvents"] || ($parameter["enrich"] ? "Webhook + full record" : "Webhook")}}',
 		description: 'Starts a workflow when a Furious webhook event arrives',
 		defaults: {
 			name: 'Furious Trigger',
@@ -59,7 +60,7 @@ export class FuriousTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					"Furious does not register webhooks automatically. In Furious, enable the webhook service (Configuration > General configuration > Webhook configuration), then open Configuration > Messages & Automation > Events configuration, edit the event you want, select the webhook channel and paste this node's production webhook URL. The variables you pick there become the fields of the payload received here.",
+					"Furious does not register webhooks automatically. In Furious, enable the webhook service (Configuration > General configuration > Webhook configuration), then open Configuration > Messages & Automation > Events configuration, edit the event you want, select the webhook channel and paste this node's production webhook URL. The variables you pick there become the fields of the payload received here. Tip: add an 'event' variable identifying each event — it lets this node filter with Only Events, and lets a single hub workflow route several event types to sub-workflows (see the README).",
 				name: 'notice',
 				type: 'notice',
 				default: '',
@@ -85,6 +86,28 @@ export class FuriousTrigger implements INodeType {
 				displayOptions: {
 					hide: {
 						expectedToken: [''],
+					},
+				},
+			},
+			{
+				displayName: 'Only Events',
+				name: 'onlyEvents',
+				type: 'string',
+				default: '',
+				placeholder: 'proposal_created, invoice_paid',
+				description:
+					'Comma-separated list of accepted values for the event field. Calls whose event does not match are acknowledged with a 200 but do not start the workflow. Leave empty to accept every call.',
+			},
+			{
+				displayName: 'Event Field',
+				name: 'eventField',
+				type: 'string',
+				default: 'event',
+				description:
+					'Name of the payload field that identifies the event. Add it as a webhook variable in the Furious event configuration.',
+				displayOptions: {
+					hide: {
+						onlyEvents: [''],
 					},
 				},
 			},
@@ -160,6 +183,23 @@ export class FuriousTrigger implements INodeType {
 			}
 			// The secret has done its job — keep it out of the workflow data
 			delete body[tokenField];
+		}
+
+		const onlyEvents = this.getNodeParameter('onlyEvents') as string;
+		if (onlyEvents.trim() !== '') {
+			const eventField = this.getNodeParameter('eventField') as string;
+			const accepted = onlyEvents
+				.split(',')
+				.map((event) => event.trim())
+				.filter((event) => event.length > 0);
+			const received = String(body[eventField] ?? '');
+			if (!accepted.includes(received)) {
+				// Not an error: another workflow handles this event. Acknowledge
+				// with a 200 so the Furious webhook log stays green.
+				const response = this.getResponseObject();
+				response.status(200).json({ success: true, ignored: true });
+				return { noWebhookResponse: true };
+			}
 		}
 
 		let output: IDataObject = body;

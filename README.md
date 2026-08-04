@@ -219,12 +219,23 @@ Furious can call a webhook whenever one of its events fires (proposal created, i
 2. Open **Configuration > Messages & Automation > Events configuration**, edit the event you want, and select the **webhook** channel.
 3. Paste the **production webhook URL** shown on the Furious Trigger node, and pick the **variables** to send — they become the fields of the payload your workflow receives.
 
-Two options make the trigger more robust:
+Three options make the trigger more robust:
 
 - **Expected Token** — Furious does not sign its webhook calls. Add a webhook variable (default name `token`) with a secret value in the Furious event configuration and set the same value here: calls that do not carry the correct value are rejected with a 401, and the token is stripped from the workflow data.
+- **Only Events** — a comma-separated list of accepted values for the event field (default field name `event`, configurable). Calls whose event does not match are acknowledged with a 200 but do not start the workflow. Add an `event` variable identifying each event in the Furious event configuration to use this.
 - **Fetch Full Record** — Furious webhooks only carry the variables you selected, often just an ID. Turn this on (with a Furious API credential) and the trigger looks up the complete record (all documented fields) for the resource of your choice, delivered under `record` next to the raw payload. If the lookup fails, the event is still delivered, with an `enrichError` field explaining why.
 
 You can monitor and replay webhook deliveries in Furious under **Configuration > Logs > Webhook access**.
+
+### One webhook URL, many workflows (hub pattern)
+
+Furious sends all webhook events to a **single URL**, and in n8n a webhook URL belongs to a single active workflow — two workflows cannot listen on the same URL (this is an n8n platform constraint, common to all integrations limited to one webhook destination). To drive several workflows from Furious events, use a **hub**:
+
+1. In each Furious event configuration, add an `event` variable identifying the event (e.g. `proposal_created`, `invoice_paid`) next to the variables you need.
+2. Create one **hub workflow**: a Furious Trigger (its URL is the one — and only — URL you paste in Furious), followed by a **Switch** node routing on `{{ $json.event }}`.
+3. Behind each Switch branch, call the target workflow with **Execute Sub-workflow**. The sub-workflows start with the core **When Executed by Another Workflow** trigger and receive the full payload (including `record` if the hub enriches).
+
+The URL registered in Furious never changes again: you can add, remove or rework sub-workflows freely without touching the Furious configuration. For simple setups with a single workflow, skip the hub and use **Only Events** directly on the trigger.
 
 ## Known limitations
 

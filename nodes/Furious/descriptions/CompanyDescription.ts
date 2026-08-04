@@ -282,7 +282,8 @@ export const companyFields: INodeProperties[] = [
 				name: 'secteur_activite',
 				type: 'string',
 				default: '',
-				description: 'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description:
+					'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN',
@@ -573,7 +574,8 @@ export const companyFields: INodeProperties[] = [
 				name: 'secteur_activite',
 				type: 'string',
 				default: '',
-				description: 'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description:
+					'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN',
