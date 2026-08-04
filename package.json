@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-furious",
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"description": "n8n community node for Furious Squad — CRM, companies, proposals, projects, invoices, purchases, timesheets, HR and more, on your own Furious instance",
 	"keywords": [
 		"n8n-community-node-package",
@@ -45,6 +45,7 @@
 		],
 		"nodes": [
 			"dist/nodes/Furious/Furious.node.js",
+			"dist/nodes/FuriousPollingTrigger/FuriousPollingTrigger.node.js",
 			"dist/nodes/FuriousTrigger/FuriousTrigger.node.js"
 		]
 	},

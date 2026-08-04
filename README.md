@@ -6,14 +6,15 @@
 
 This is an n8n community node package for **[Furious Squad](https://www.furious-squad.com)** — the all-in-one ERP for agencies, studios and consulting firms (CRM, proposals, projects, time tracking, invoicing, purchasing, HR). It lets you automate your own Furious instance natively from your [n8n](https://n8n.io) workflows.
 
-It ships two nodes:
+It ships three nodes:
 
 - **Furious** — covers the whole Furious REST API v2: **87 resources** with Create / Get Many / Update / Delete operations (where the API supports them), plus a **Custom API Call** escape hatch for anything else
-- **Furious Trigger** — starts workflows on Furious webhook events, with optional shared-secret verification and automatic fetching of the full record behind the event
+- **Furious Trigger** — starts workflows on Furious webhook events (real time), with optional shared-secret verification, event filtering and automatic fetching of the full record behind the event
+- **Furious Polling Trigger** — starts workflows when records are created or updated in any searchable Furious resource, with no webhook configuration at all; every workflow can have its own polling trigger
 
 > 🏢 Furious is instance-based: your credential points to **your** instance URL (e.g. `https://your-agency.furious-squad.com`). The exact modules and permissions available depend on your instance and on the API user you connect with.
 
-[Installation](#installation) · [Credentials](#credentials) · [Resources & operations](#resources--operations) · [Usage](#usage) · [Furious Trigger](#furious-trigger) · [Limitations](#known-limitations) · [Development](#development)
+[Installation](#installation) · [Credentials](#credentials) · [Resources & operations](#resources--operations) · [Usage](#usage) · [Furious Trigger](#furious-trigger) · [Polling Trigger](#furious-polling-trigger) · [Limitations](#known-limitations) · [Development](#development)
 
 ## Installation
 
@@ -236,6 +237,27 @@ Furious sends all webhook events to a **single URL**, and in n8n a webhook URL b
 3. Behind each Switch branch, call the target workflow with **Execute Sub-workflow**. The sub-workflows start with the core **When Executed by Another Workflow** trigger and receive the full payload (including `record` if the hub enriches).
 
 The URL registered in Furious never changes again: you can add, remove or rework sub-workflows freely without touching the Furious configuration. For simple setups with a single workflow, skip the hub and use **Only Events** directly on the trigger.
+
+## Furious Polling Trigger
+
+The polling alternative to webhooks: it checks the Furious search API on a schedule (n8n's standard **Poll Times** parameter, down to every minute) and emits only what changed since the previous run. Nothing to configure in Furious, and — unlike webhooks, which are limited to one URL per instance — **every workflow can have its own polling trigger**.
+
+Pick an **Event** and a **Resource**:
+
+- **New Item** — fires once per newly created record, tracked by a strictly increasing ID watermark (any searchable resource with an `id` field — 62 of them). No duplicates; no gaps unless the API exposes IDs out of creation order (concurrent writes committing late).
+- **Updated Item** — fires when a record's update date moves forward, tracked by an `updated_at` / `last_update_at` / `last_updated_at` watermark (only resources exposing such a field are offered). ⚠️ On most modules Furious documents these fields with **day precision** (`Y-m-d`): a record then fires at most once per day it is updated, and repeated same-day edits are coalesced. Modules with datetime precision (Company, Client Opportunity…) track to the second.
+
+Behavior details:
+
+- On first activation the trigger initializes its watermark from the current data **without backfilling** — only records created/updated after activation fire.
+- Executing the node manually in the editor returns the 10 most recent records as samples, without touching the watermark.
+- Records are delivered with **all documented fields** of the resource.
+- **Options > Max Items** (default and maximum 250, the API page size) caps how many records one poll run fetches; any backlog is drained by the following runs, including days where more than 250 records change.
+- Changing the watched resource or event resets the watermark automatically.
+- Delivery is **at-least-once**: rare edge cases (or reactivating a workflow after a pause) can re-emit a record — deduplicate downstream on `id` if your workflow is not idempotent. Malformed or far-future update dates are ignored by the watermark so a single bad record cannot stall the trigger.
+- n8n persists trigger state together with executions: restarting n8n between the trigger's activation and its first emission may re-initialize the watermark (records from that short window are skipped). This is standard n8n polling behavior.
+
+Webhook trigger vs polling trigger: webhooks are real time and event-shaped (use them, with the hub pattern, when latency matters); polling adds up to one poll interval of latency but needs zero Furious configuration and scales to any number of independent workflows.
 
 ## Known limitations
 
