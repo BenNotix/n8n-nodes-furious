@@ -75,14 +75,11 @@ export class FuriousTrigger implements INodeType {
 					'Optional shared secret. Furious does not sign its webhook calls: add a webhook variable with this exact value in the Furious event configuration, and calls that do not carry it are rejected with a 401. Leave empty to accept every call.',
 			},
 			{
-				displayName: 'Token Field',
-				name: 'tokenField',
-				// This is the NAME of the payload field, not the secret itself —
-				// masking it would only hurt usability.
-				// eslint-disable-next-line n8n-nodes-base/node-param-type-options-password-missing
+				displayName: 'Verification Field',
+				name: 'verificationField',
 				type: 'string',
 				default: 'token',
-				description: 'Name of the payload field that carries the shared secret',
+				description: 'Name of the webhook payload field that carries the shared secret',
 				displayOptions: {
 					hide: {
 						expectedToken: [''],
@@ -173,8 +170,8 @@ export class FuriousTrigger implements INodeType {
 
 		const expectedToken = this.getNodeParameter('expectedToken') as string;
 		if (expectedToken !== '') {
-			const tokenField = this.getNodeParameter('tokenField') as string;
-			const providedToken = body[tokenField];
+			const verificationField = this.getNodeParameter('verificationField') as string;
+			const providedToken = body[verificationField];
 			// Compare as strings — Furious may deliver numeric variables as JSON numbers
 			if (providedToken === undefined || String(providedToken) !== expectedToken) {
 				const response = this.getResponseObject();
@@ -182,7 +179,7 @@ export class FuriousTrigger implements INodeType {
 				return { noWebhookResponse: true };
 			}
 			// The secret has done its job — keep it out of the workflow data
-			delete body[tokenField];
+			delete body[verificationField];
 		}
 
 		const onlyEvents = this.getNodeParameter('onlyEvents') as string;

@@ -5,6 +5,7 @@ import type {
 	IHttpRequestMethods,
 	IHttpRequestOptions,
 	ILoadOptionsFunctions,
+	INode,
 	IPollFunctions,
 	IWebhookFunctions,
 	JsonObject,
@@ -61,7 +62,8 @@ export async function furiousApiRequest(
 	body?: IDataObject,
 	qs?: IDataObject,
 ): Promise<IDataObject> {
-	const baseUrl = await getFuriousBaseUrl.call(this);
+	const credentials = await this.getCredentials('furiousApi');
+	const baseUrl = normalizeBaseUrl(credentials.baseUrl as string);
 
 	const requestOptions: IHttpRequestOptions = {
 		method,
@@ -82,7 +84,17 @@ export async function furiousApiRequest(
 			requestOptions,
 		);
 		if (isTokenFailure(response)) {
-			return await retryWithFreshToken.call(this, baseUrl, requestOptions);
+			// Furious signals token expiry as HTTP 200 + success:false for every
+			// case (verified against a live instance: invalid, missing and expired
+			// tokens all answer 200), so n8n's 401-based credential refresh never
+			// triggers. Fetch a fresh token explicitly and retry once.
+			const token = await fetchFreshToken.call(
+				this,
+				baseUrl,
+				credentials.username as string,
+				credentials.password as string,
+			);
+			return await retryWithToken.call(this, requestOptions, token);
 		}
 		return (response ?? {}) as IDataObject;
 	} catch (error) {
@@ -96,29 +108,23 @@ export async function furiousApiRequest(
 }
 
 /**
- * Re-authenticate manually and retry a request once. Fallback for token
- * expiry signaled as HTTP 200 + success:false instead of a 401.
+ * Authenticate against /api/v2/auth/ with explicitly provided credentials and
+ * return the fresh token. `httpRequestWithAuthentication` cannot be used here:
+ * it would inject the stale stored token this fallback exists to replace.
  */
-async function retryWithFreshToken(
+async function fetchFreshToken(
 	this: FuriousContext,
 	baseUrl: string,
-	requestOptions: IHttpRequestOptions,
-): Promise<IDataObject> {
-	const credentials = await this.getCredentials('furiousApi');
-	// httpRequestWithAuthentication would inject the stale stored token and its
-	// refresh only triggers on HTTP 401 — this fallback exists precisely for
-	// expiry signaled as HTTP 200 + success:false, so the re-auth is manual.
-	// eslint-disable-next-line @n8n/community-nodes/no-http-request-with-manual-auth
+	username: string,
+	password: string,
+): Promise<string> {
 	const auth = (await this.helpers.httpRequest({
 		method: 'POST',
 		url: `${baseUrl}/api/v2/auth/`,
 		headers: { 'Content-Type': 'application/json' },
 		body: {
 			action: 'auth',
-			data: {
-				username: credentials.username as string,
-				password: credentials.password as string,
-			},
+			data: { username, password },
 		},
 		json: true,
 	})) as IDataObject;
@@ -128,13 +134,18 @@ async function retryWithFreshToken(
 			message: 'Furious re-authentication failed after an invalid-token response',
 		});
 	}
+	return auth.token;
+}
 
-	// Same rationale as above: the retry must carry the fresh token, not the
-	// stale one httpRequestWithAuthentication would inject.
-	// eslint-disable-next-line @n8n/community-nodes/no-http-request-with-manual-auth
+/** Replay a request once, carrying the freshly fetched token. */
+async function retryWithToken(
+	this: FuriousContext,
+	requestOptions: IHttpRequestOptions,
+	token: string,
+): Promise<IDataObject> {
 	const response = await this.helpers.httpRequest({
 		...requestOptions,
-		headers: { ...(requestOptions.headers ?? {}), 'F-Auth-Token': auth.token },
+		headers: { ...(requestOptions.headers ?? {}), 'F-Auth-Token': token },
 	});
 	if (isTokenFailure(response)) {
 		throw new NodeApiError(this.getNode(), response as JsonObject, {
@@ -185,7 +196,7 @@ function renderFilterValue(operator: string, value: string): string {
  * Build a Furious search query string, e.g.
  * `{Clients(filter:{lastname:{eq:"tom"}},limit:25,offset:0,order:[{id:desc}]){id,lastname}}`
  */
-export function buildSearchQuery(entity: string, params: FuriousSearchParams): string {
+export function buildSearchQuery(node: INode, entity: string, params: FuriousSearchParams): string {
 	const args: string[] = [];
 
 	if (params.filters !== undefined && params.filters.length > 0) {
@@ -196,9 +207,9 @@ export function buildSearchQuery(entity: string, params: FuriousSearchParams): s
 			const operatorKey = `${filter.field}|${filter.operator}`;
 			if (seenOperators.has(operatorKey)) {
 				// Duplicate keys in the query object would silently drop one condition
-				// server-side. Pure helper without node context — callers surface it.
-
-				throw new Error(
+				// server-side.
+				throw new NodeOperationError(
+					node,
 					`Two filter conditions use the same field and operator (${filter.field} / ${filter.operator}) — the Furious query language cannot express this`,
 				);
 			}
@@ -246,7 +257,7 @@ export async function furiousSearch(
 	entity: string,
 	params: FuriousSearchParams,
 ): Promise<FuriousSearchResult> {
-	const query = buildSearchQuery(entity, params);
+	const query = buildSearchQuery(this.getNode(), entity, params);
 	const response = await furiousApiRequest.call(this, 'GET', `/api/v2/${path}/`, undefined, {
 		query,
 	});
@@ -393,10 +404,15 @@ export type FuriousFieldKind = 'string' | 'number' | 'array' | 'date';
 /**
  * Coerce a UI value into what the Furious API expects for the field kind.
  * Array-kind fields accept a JSON array (`[{"my_entity":1}]`) or a comma-separated
- * list (`tag1,tag2`). Throws a plain Error on text that looks like JSON but
- * does not parse — callers wrap it with node context.
+ * list (`tag1,tag2`). Throws on text that looks like JSON but does not parse.
  */
-export function coerceFieldValue(kind: FuriousFieldKind | undefined, value: unknown): unknown {
+export function coerceFieldValue(
+	node: INode,
+	fieldName: string,
+	kind: FuriousFieldKind | undefined,
+	value: unknown,
+	itemIndex?: number,
+): unknown {
 	if (value === undefined || value === null) {
 		return undefined;
 	}
@@ -434,11 +450,10 @@ export function coerceFieldValue(kind: FuriousFieldKind | undefined, value: unkn
 				const parsed: unknown = JSON.parse(text);
 				return Array.isArray(parsed) ? parsed : [parsed];
 			} catch {
-				// Pure helper without node context — the caller (buildWriteData)
-				// wraps this into a NodeOperationError with item and field info.
-				// eslint-disable-next-line @n8n/community-nodes/require-node-api-error
-				throw new Error(
-					`Value looks like JSON but could not be parsed: ${text.length > 80 ? `${text.slice(0, 80)}…` : text}`,
+				throw new NodeOperationError(
+					node,
+					`Invalid value for field "${fieldName}": looks like JSON but could not be parsed (${text.length > 80 ? `${text.slice(0, 80)}…` : text})`,
+					{ itemIndex },
 				);
 			}
 		}

@@ -291,17 +291,8 @@ function buildWriteData(
 ): IDataObject {
 	const data: IDataObject = {};
 
-	const coerce = (name: string, value: unknown): unknown => {
-		try {
-			return coerceFieldValue(opMeta.kinds[name], value);
-		} catch (error) {
-			throw new NodeOperationError(
-				this.getNode(),
-				`Invalid value for field "${name}": ${(error as Error).message}`,
-				{ itemIndex },
-			);
-		}
-	};
+	const coerce = (name: string, value: unknown): unknown =>
+		coerceFieldValue(this.getNode(), name, opMeta.kinds[name], value, itemIndex);
 
 	for (const name of opMeta.required) {
 		const value = this.getNodeParameter(name, itemIndex);

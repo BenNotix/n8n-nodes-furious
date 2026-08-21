@@ -14,7 +14,7 @@ It ships three nodes:
 
 > 🏢 Furious is instance-based: your credential points to **your** instance URL (e.g. `https://your-agency.furious-squad.com`). The exact modules and permissions available depend on your instance and on the API user you connect with.
 
-[Installation](#installation) · [Credentials](#credentials) · [Resources & operations](#resources--operations) · [Usage](#usage) · [Furious Trigger](#furious-trigger) · [Polling Trigger](#furious-polling-trigger) · [Limitations](#known-limitations) · [Development](#development)
+[Installation](#installation) · [Compatibility](#compatibility) · [Credentials](#credentials) · [Resources & operations](#resources--operations) · [Usage](#usage) · [Furious Trigger](#furious-trigger) · [Polling Trigger](#furious-polling-trigger) · [Limitations](#known-limitations) · [Development](#development) · [Version history](#version-history)
 
 ## Installation
 
@@ -22,7 +22,11 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 **Self-hosted n8n:** go to **Settings > Community Nodes > Install**, enter `n8n-nodes-furious` and confirm.
 
-**Requirements:** n8n **1.86.0** or newer (the node uses the `NodeConnectionTypes` API, which older versions do not provide). To use the node as a tool for AI Agents on self-hosted n8n, set the environment variable `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true`.
+## Compatibility
+
+- Minimum n8n version: **1.86.0** (the nodes use the `NodeConnectionTypes` API, which older versions do not provide). Developed and tested against n8n 1.x releases of 2026.
+- The package has **no runtime dependencies** and only talks to the Furious instance configured in the credential.
+- To use the Furious node as a tool for AI Agents on self-hosted n8n, set the environment variable `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true`.
 
 ## Credentials
 
@@ -284,6 +288,14 @@ To update the node after a Furious API change: edit `scripts/api-spec.json` (or 
 - [Furious Squad](https://www.furious-squad.com)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
 - Your instance's API documentation: **Furious > Configuration > API**
+
+## Version history
+
+- **1.2.0** — n8n Cloud verification readiness: passes `@n8n/scan-community-package` with zero findings; the token-expiry re-authentication was restructured (Furious signals expiry as HTTP 200, so the node refreshes the token itself and retries once); all errors are now proper n8n error types. ⚠️ The webhook trigger's _Token Field_ parameter was renamed to **Verification Field** — re-select your field name there if you had changed it from the default `token`.
+- **1.1.0** — new **Furious Polling Trigger** node (New Item / Updated Item watermarks, no webhook configuration needed).
+- **1.0.2** — webhook trigger: **Only Events** filter and hub-pattern documentation for running many workflows behind the single Furious webhook URL.
+- **1.0.1** — full English wording pass; instance-specific values genericized.
+- **1.0.0** — initial release: Furious node (87 resources), Furious Trigger (webhook), credential with automatic token renewal.
 
 ## License
 
