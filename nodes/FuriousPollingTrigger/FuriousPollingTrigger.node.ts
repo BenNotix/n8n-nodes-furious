@@ -70,7 +70,7 @@ function maxNumericId(items: IDataObject[], fallback: number): number {
 
 // Trigger nodes cannot be used as AI tools and `usableAsTool` only accepts `true`,
 // so the property is intentionally absent here.
-// eslint-disable-next-line @n8n/community-nodes/node-usable-as-tool
+
 export class FuriousPollingTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Furious Polling Trigger',

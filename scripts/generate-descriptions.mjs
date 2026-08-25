@@ -646,7 +646,7 @@ default: 'asc',
 	const operationsExport = `${resource}Operations`;
 	const fieldsExport = `${resource}Fields`;
 	const banner = `// This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
-// Source: official Furious API documentation (${cleanDescription(module.title) ?? path}).
+// Source: official Furious API documentation (${displayName} module).
 // Do not edit by hand — update the spec and re-run \`npm run generate\`.`;
 	const content = `${banner}
 import type { INodeProperties } from 'n8n-workflow';

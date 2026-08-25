@@ -1,5 +1,5 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
-// Source: official Furious API documentation (TEMPS API).
+// Source: official Furious API documentation (Time Entry module).
 // Do not edit by hand — update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
