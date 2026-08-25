@@ -37,7 +37,7 @@ export const userOfficeBookingFields: INodeProperties[] = [
 			{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
 			{ name: 'Date End', value: 'date_end', description: 'End date' },
 			{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-			{ name: 'Entite', value: 'entite', description: 'Entity' },
+			{ name: 'Entity', value: 'entite' },
 			{
 				name: 'Half Day',
 				value: 'half_day',
@@ -80,7 +80,7 @@ export const userOfficeBookingFields: INodeProperties[] = [
 							{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
 							{ name: 'Date End', value: 'date_end', description: 'End date' },
 							{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-							{ name: 'Entite', value: 'entite', description: 'Entity' },
+							{ name: 'Entity', value: 'entite' },
 							{
 								name: 'Half Day',
 								value: 'half_day',
@@ -188,7 +188,7 @@ export const userOfficeBookingFields: INodeProperties[] = [
 									{ name: 'Created By', value: 'created_by' },
 									{ name: 'Date End', value: 'date_end' },
 									{ name: 'Date Start', value: 'date_start' },
-									{ name: 'Entite', value: 'entite' },
+									{ name: 'Entity', value: 'entite' },
 									{ name: 'Half Day', value: 'half_day' },
 									{ name: 'ID', value: 'id' },
 									{ name: 'Office', value: 'office' },

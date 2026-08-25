@@ -16,14 +16,14 @@ export const userDailyCostHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user daily cost history',
-				action: 'Create an user daily cost history',
+				description: 'Create a user daily cost history',
+				action: 'Create a user daily cost history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete an user daily cost history',
-				action: 'Delete an user daily cost history',
+				description: 'Delete a user daily cost history',
+				action: 'Delete a user daily cost history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userDailyCostHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update an user daily cost history',
-				action: 'Update an user daily cost history',
+				description: 'Update a user daily cost history',
+				action: 'Update a user daily cost history',
 			},
 		],
 		default: 'create',
@@ -71,7 +71,7 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userDailyCostHistory'], operation: ['create'] },
@@ -112,7 +112,7 @@ export const userDailyCostHistoryFields: INodeProperties[] = [
 				name: 'date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Date. Format: 2026-07-29.',
 			},
 		],

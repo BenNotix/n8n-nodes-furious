@@ -16,8 +16,8 @@ export const userDiplomaHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user diploma history',
-				action: 'Create an user diploma history',
+				description: 'Create a user diploma history',
+				action: 'Create a user diploma history',
 			},
 			{
 				name: 'Get Many',
@@ -59,7 +59,7 @@ export const userDiplomaHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userDiplomaHistory'], operation: ['create'] },

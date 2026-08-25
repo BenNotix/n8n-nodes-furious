@@ -16,14 +16,14 @@ export const userSalaryHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user salary history',
-				action: 'Create an user salary history',
+				description: 'Create a user salary history',
+				action: 'Create a user salary history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete an user salary history',
-				action: 'Delete an user salary history',
+				description: 'Delete a user salary history',
+				action: 'Delete a user salary history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userSalaryHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update an user salary history',
-				action: 'Update an user salary history',
+				description: 'Update a user salary history',
+				action: 'Update a user salary history',
 			},
 		],
 		default: 'create',
@@ -71,7 +71,7 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userSalaryHistory'], operation: ['create'] },
@@ -126,7 +126,7 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 				name: 'date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Date. Format: 2026-07-29.',
 			},
 			{

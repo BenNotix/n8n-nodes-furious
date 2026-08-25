@@ -80,7 +80,7 @@ export const documentFields: INodeProperties[] = [
 				name: 'end_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'File',
@@ -94,7 +94,7 @@ export const documentFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Tags',

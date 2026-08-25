@@ -65,7 +65,7 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		displayOptions: {
 			show: { resource: ['projectGanttPhases'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -77,7 +77,7 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		displayOptions: {
 			show: { resource: ['projectGanttPhases'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -148,7 +148,7 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 				name: 'end_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Name',
@@ -167,7 +167,7 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 		],
 	},

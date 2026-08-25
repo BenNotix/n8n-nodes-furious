@@ -80,7 +80,7 @@ export class FuriousPollingTrigger implements INodeType {
 		version: 1,
 		polling: true,
 		subtitle:
-			'={{($parameter["event"] === "updatedItem" ? "Updated: " : "New: ") + $parameter["resource"]}}',
+			'={{($parameter["event"] === "updatedItem" ? "Updated: " : "New: ") + $parameter["watchResource"]}}',
 		description:
 			'Starts a workflow when records are created or updated in Furious, by polling the search API',
 		defaults: {
@@ -123,7 +123,7 @@ export class FuriousPollingTrigger implements INodeType {
 			},
 			{
 				displayName: 'Resource',
-				name: 'resource',
+				name: 'watchResource',
 				type: 'options',
 				noDataExpression: true,
 				options: newItemResourceOptions,
@@ -135,7 +135,7 @@ export class FuriousPollingTrigger implements INodeType {
 			},
 			{
 				displayName: 'Resource',
-				name: 'resource',
+				name: 'watchResource',
 				type: 'options',
 				noDataExpression: true,
 				options: updatedItemResourceOptions,
@@ -169,7 +169,7 @@ export class FuriousPollingTrigger implements INodeType {
 
 	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
 		const event = this.getNodeParameter('event') as string;
-		const resource = this.getNodeParameter('resource') as string;
+		const resource = this.getNodeParameter('watchResource') as string;
 		const options = this.getNodeParameter('options', {}) as { maxItems?: number };
 		const maxItems = Math.min(Math.max(options.maxItems ?? POLL_PAGE_MAX, 1), POLL_PAGE_MAX);
 

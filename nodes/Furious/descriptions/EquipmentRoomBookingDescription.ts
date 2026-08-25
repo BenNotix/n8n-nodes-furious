@@ -72,7 +72,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Start date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['equipmentRoomBooking'], operation: ['create'] },
@@ -85,7 +85,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'End date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['equipmentRoomBooking'], operation: ['create'] },
@@ -121,7 +121,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'end_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'End time',
 			},
 			{
@@ -149,7 +149,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'start_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'Start time',
 			},
 		],
@@ -195,7 +195,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'end_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'End date. Format: 2026-07-29.',
 			},
 			{
@@ -203,7 +203,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'end_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'End time',
 			},
 			{
@@ -238,7 +238,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Start date. Format: 2026-07-29.',
 			},
 			{
@@ -246,7 +246,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 				name: 'start_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'Start time',
 			},
 			{

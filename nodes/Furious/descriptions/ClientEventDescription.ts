@@ -87,7 +87,7 @@ export const clientEventFields: INodeProperties[] = [
 				name: 'created_at',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date. Format: 2026-07-29.',
 			},
 			{

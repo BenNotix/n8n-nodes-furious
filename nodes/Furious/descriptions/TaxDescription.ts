@@ -43,7 +43,7 @@ export const taxFields: INodeProperties[] = [
 				description: 'Reverse-charge VAT',
 			},
 			{ name: 'Name', value: 'name' },
-			{ name: 'Taux', value: 'taux', description: 'Rate' },
+			{ name: 'Rate', value: 'taux' },
 			{ name: 'Type', value: 'type' },
 			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 			{
@@ -102,7 +102,7 @@ export const taxFields: INodeProperties[] = [
 								description: 'Reverse-charge VAT',
 							},
 							{ name: 'Name', value: 'name' },
-							{ name: 'Taux', value: 'taux', description: 'Rate' },
+							{ name: 'Rate', value: 'taux' },
 							{ name: 'Type', value: 'type' },
 							{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 							{
@@ -222,7 +222,7 @@ export const taxFields: INodeProperties[] = [
 									{ name: 'Is Default', value: 'is_default' },
 									{ name: 'Is VAT Reverse Charge', value: 'is_vat_reverse_charge' },
 									{ name: 'Name', value: 'name' },
-									{ name: 'Taux', value: 'taux' },
+									{ name: 'Rate', value: 'taux' },
 									{ name: 'Type', value: 'type' },
 									{ name: 'Updated At', value: 'updated_at' },
 									{ name: 'VAT Reverse Charge Code', value: 'vat_reverse_charge_code' },

@@ -70,7 +70,7 @@ export const purchaseHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		displayOptions: {
 			show: { resource: ['purchaseHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -120,7 +120,7 @@ export const purchaseHistoryFields: INodeProperties[] = [
 				name: 'hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 			},
 		],
 	},

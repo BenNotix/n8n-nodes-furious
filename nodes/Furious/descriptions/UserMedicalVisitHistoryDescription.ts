@@ -16,8 +16,8 @@ export const userMedicalVisitHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user medical visit history',
-				action: 'Create an user medical visit history',
+				description: 'Create a user medical visit history',
+				action: 'Create a user medical visit history',
 			},
 			{
 				name: 'Get Many',
@@ -48,7 +48,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Status (accepté | refusé)',
+		description: 'Status (accepté (accepted) | refusé (refused))',
 		displayOptions: {
 			show: { resource: ['userMedicalVisitHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -60,7 +60,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userMedicalVisitHistory'], operation: ['create'] },

@@ -68,7 +68,11 @@ export const purchaseTypeFields: INodeProperties[] = [
 				value: 'disable',
 				description: 'Disable from the purchase creation list?',
 			},
-			{ name: 'Disable Ndf', value: 'disable_ndf', description: 'Disable for expense reports?' },
+			{
+				name: 'Disable Expense Reports',
+				value: 'disable_ndf',
+				description: 'Disable for expense reports?',
+			},
 			{ name: 'Entity', value: 'entity', description: 'Legal entity' },
 			{
 				name: 'Exclude From Exports',
@@ -145,7 +149,7 @@ export const purchaseTypeFields: INodeProperties[] = [
 								description: 'Disable from the purchase creation list?',
 							},
 							{
-								name: 'Disable Ndf',
+								name: 'Disable Expense Reports',
 								value: 'disable_ndf',
 								description: 'Disable for expense reports?',
 							},
@@ -263,7 +267,7 @@ export const purchaseTypeFields: INodeProperties[] = [
 									{ name: 'Charge Rate', value: 'charge_rate' },
 									{ name: 'Code', value: 'code' },
 									{ name: 'Disable', value: 'disable' },
-									{ name: 'Disable Ndf', value: 'disable_ndf' },
+									{ name: 'Disable Expense Reports', value: 'disable_ndf' },
 									{ name: 'Entity', value: 'entity' },
 									{ name: 'Exclude From Exports', value: 'exclude_from_exports' },
 									{ name: 'Name', value: 'name' },

@@ -118,7 +118,7 @@ export const todoFields: INodeProperties[] = [
 				name: 'due_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Estimated Time',
@@ -164,7 +164,7 @@ export const todoFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Tag IDS',
@@ -259,7 +259,7 @@ export const todoFields: INodeProperties[] = [
 				name: 'due_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Estimated Time',
@@ -311,7 +311,7 @@ export const todoFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Status',

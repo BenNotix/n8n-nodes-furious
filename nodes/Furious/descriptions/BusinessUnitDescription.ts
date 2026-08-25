@@ -34,7 +34,11 @@ export const businessUnitFields: INodeProperties[] = [
 		},
 		options: [
 			{ name: 'Account BU Code', value: 'account_bu_code' },
-			{ name: 'Add Mb On BU', value: 'add_mb_on_bu', description: 'Add a gross margin to the BU' },
+			{
+				name: 'Add Gross Margin On BU',
+				value: 'add_mb_on_bu',
+				description: 'Add a gross margin to the BU',
+			},
 			{ name: 'Description', value: 'description' },
 			{ name: 'Display Order', value: 'display_order' },
 			{ name: 'ID', value: 'id' },
@@ -72,7 +76,7 @@ export const businessUnitFields: INodeProperties[] = [
 						options: [
 							{ name: 'Account BU Code', value: 'account_bu_code' },
 							{
-								name: 'Add Mb On BU',
+								name: 'Add Gross Margin On BU',
 								value: 'add_mb_on_bu',
 								description: 'Add a gross margin to the BU',
 							},
@@ -177,7 +181,7 @@ export const businessUnitFields: INodeProperties[] = [
 								type: 'options',
 								options: [
 									{ name: 'Account BU Code', value: 'account_bu_code' },
-									{ name: 'Add Mb On BU', value: 'add_mb_on_bu' },
+									{ name: 'Add Gross Margin On BU', value: 'add_mb_on_bu' },
 									{ name: 'Description', value: 'description' },
 									{ name: 'Display Order', value: 'display_order' },
 									{ name: 'ID', value: 'id' },

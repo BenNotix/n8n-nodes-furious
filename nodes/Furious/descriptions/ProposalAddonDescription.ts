@@ -82,7 +82,7 @@ export const proposalAddonFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['proposalAddon'], operation: ['create'] },

@@ -291,6 +291,8 @@ To update the node after a Furious API change: edit `scripts/api-spec.json` (or 
 
 ## Version history
 
+- **1.2.2** — verification polish: every remaining French or franglais parameter label is now proper English (Label, Payment Term, Paid Leave Balance, VAT… — parameter _names_ are unchanged, so payloads and expressions keep working); delete operations return `[{ "deleted": true }]` per the n8n UX guidelines; date placeholders show examples (`e.g. 2026-01-31`); the Custom API Call entry no longer appears twice in the resource list. ⚠️ The trigger nodes' internal _Resource_ parameter was renamed (`watchResource` on the polling trigger, `enrichResource` on the webhook trigger) — re-select the resource in existing trigger nodes.
+- **1.2.1** — all source-code comments are English-only (generated file banners now reference the English module names).
 - **1.2.0** — n8n Cloud verification readiness: passes `@n8n/scan-community-package` with zero findings; the token-expiry re-authentication was restructured (Furious signals expiry as HTTP 200, so the node refreshes the token itself and retries once); all errors are now proper n8n error types. ⚠️ The webhook trigger's _Token Field_ parameter was renamed to **Verification Field** — re-select your field name there if you had changed it from the default `token`.
 - **1.1.0** — new **Furious Polling Trigger** node (New Item / Updated Item watermarks, no webhook configuration needed).
 - **1.0.2** — webhook trigger: **Only Events** filter and hub-pattern documentation for running many workflows behind the single Furious webhook URL.

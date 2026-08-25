@@ -129,7 +129,7 @@ export const clientOpportunityFields: INodeProperties[] = [
 				name: 'created_at',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date',
 			},
 			{
@@ -151,7 +151,7 @@ export const clientOpportunityFields: INodeProperties[] = [
 				name: 'due_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Importance',
@@ -237,7 +237,7 @@ export const clientOpportunityFields: INodeProperties[] = [
 				name: 'created_at',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date',
 			},
 			{
@@ -266,7 +266,7 @@ export const clientOpportunityFields: INodeProperties[] = [
 				name: 'due_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Importance',

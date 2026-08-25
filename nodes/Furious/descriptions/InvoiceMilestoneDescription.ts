@@ -111,7 +111,7 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'invoice_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Mode',
@@ -125,14 +125,14 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'payment_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Period End',
 				name: 'period_end',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Covered period end',
 			},
 			{
@@ -140,7 +140,7 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'period_start',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Covered period start',
 			},
 		],
@@ -179,7 +179,7 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'invoice_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 			},
 			{
 				displayName: 'Invoice Rows',
@@ -193,7 +193,7 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'period_end',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Covered period end',
 			},
 			{
@@ -201,7 +201,7 @@ export const invoiceMilestoneFields: INodeProperties[] = [
 				name: 'period_start',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Covered period start',
 			},
 			{

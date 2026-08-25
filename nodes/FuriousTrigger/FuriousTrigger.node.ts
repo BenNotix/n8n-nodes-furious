@@ -91,7 +91,7 @@ export class FuriousTrigger implements INodeType {
 				name: 'onlyEvents',
 				type: 'string',
 				default: '',
-				placeholder: 'proposal_created, invoice_paid',
+				placeholder: 'e.g. proposal_created, invoice_paid',
 				description:
 					'Comma-separated list of accepted values for the event field. Calls whose event does not match are acknowledged with a 200 but do not start the workflow. Leave empty to accept every call.',
 			},
@@ -118,7 +118,7 @@ export class FuriousTrigger implements INodeType {
 			},
 			{
 				displayName: 'Resource',
-				name: 'resource',
+				name: 'enrichResource',
 				type: 'options',
 				noDataExpression: true,
 				options: enrichableResourceOptions,
@@ -202,7 +202,7 @@ export class FuriousTrigger implements INodeType {
 		let output: IDataObject = body;
 		if (this.getNodeParameter('enrich') as boolean) {
 			output = { ...body, record: null };
-			const resource = this.getNodeParameter('resource') as string;
+			const resource = this.getNodeParameter('enrichResource') as string;
 			const idField = this.getNodeParameter('idField') as string;
 			const meta = FURIOUS_RESOURCES[resource];
 			const idValue = body[idField];

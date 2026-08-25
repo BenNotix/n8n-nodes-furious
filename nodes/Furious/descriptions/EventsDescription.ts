@@ -135,7 +135,7 @@ export const eventsFields: INodeProperties[] = [
 				name: 'trigger_at',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description:
 					'Trigger at (only if the event is a campaign), takes priority over trigger_period if set',
 			},

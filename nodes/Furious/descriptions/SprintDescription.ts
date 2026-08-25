@@ -72,7 +72,7 @@ export const sprintFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Start date of the time entry',
 		displayOptions: {
 			show: { resource: ['sprint'], operation: ['create'] },
@@ -85,7 +85,7 @@ export const sprintFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'End date of the time entry',
 		displayOptions: {
 			show: { resource: ['sprint'], operation: ['create'] },
@@ -151,11 +151,11 @@ export const sprintFields: INodeProperties[] = [
 				name: 'end_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'End time of the time entry',
 			},
 			{
-				displayName: 'Invoice System ID Interco',
+				displayName: 'Invoice System ID Intercompany',
 				name: 'invoice_system_id_interco',
 				type: 'number',
 				default: 0,
@@ -193,7 +193,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'start_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'Start time of the time entry',
 			},
 			{
@@ -260,7 +260,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'creation_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD HH:MM:SS',
+				placeholder: 'e.g. 2026-01-31 17:30:00',
 				description: 'Creation date of the time entry',
 			},
 			{
@@ -274,7 +274,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'end_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'End date of the time entry',
 			},
 			{
@@ -282,7 +282,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'end_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'End time of the time entry',
 			},
 			{
@@ -343,7 +343,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Start date of the time entry',
 			},
 			{
@@ -351,7 +351,7 @@ export const sprintFields: INodeProperties[] = [
 				name: 'start_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'Start time of the time entry',
 			},
 			{

@@ -38,12 +38,11 @@ export const daysOffOperations: INodeProperties[] = [
 
 export const daysOffFields: INodeProperties[] = [
 	{
-		displayName: 'Libelle',
+		displayName: 'Label',
 		name: 'libelle',
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Label',
 		displayOptions: {
 			show: { resource: ['daysOff'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -130,11 +129,10 @@ export const daysOffFields: INodeProperties[] = [
 				default: 0,
 			},
 			{
-				displayName: 'Libelle',
+				displayName: 'Label',
 				name: 'libelle',
 				type: 'string',
 				default: '',
-				description: 'Label',
 			},
 			{
 				displayName: 'Month',
@@ -162,7 +160,7 @@ export const daysOffFields: INodeProperties[] = [
 			{ name: 'Day', value: 'day' },
 			{ name: 'Entity ID', value: 'entity_id' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Libelle', value: 'libelle', description: 'Label' },
+			{ name: 'Label', value: 'libelle' },
 			{ name: 'Month', value: 'month' },
 			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 			{ name: 'Year', value: 'year' },
@@ -195,7 +193,7 @@ export const daysOffFields: INodeProperties[] = [
 							{ name: 'Day', value: 'day' },
 							{ name: 'Entity ID', value: 'entity_id' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Libelle', value: 'libelle', description: 'Label' },
+							{ name: 'Label', value: 'libelle' },
 							{ name: 'Month', value: 'month' },
 							{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 							{ name: 'Year', value: 'year' },
@@ -293,7 +291,7 @@ export const daysOffFields: INodeProperties[] = [
 									{ name: 'Day', value: 'day' },
 									{ name: 'Entity ID', value: 'entity_id' },
 									{ name: 'ID', value: 'id' },
-									{ name: 'Libelle', value: 'libelle' },
+									{ name: 'Label', value: 'libelle' },
 									{ name: 'Month', value: 'month' },
 									{ name: 'Updated At', value: 'updated_at' },
 									{ name: 'Year', value: 'year' },

@@ -67,7 +67,7 @@ export const absenceFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Start date of the absence, format: 2026-07-29',
 		displayOptions: {
 			show: { resource: ['absence'], operation: ['create'] },
@@ -80,7 +80,7 @@ export const absenceFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'End date of the absence, format: 2026-07-29',
 		displayOptions: {
 			show: { resource: ['absence'], operation: ['create'] },
@@ -93,8 +93,7 @@ export const absenceFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		description:
-			'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
+		description: 'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
 		displayOptions: {
 			show: { resource: ['absence'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -194,7 +193,7 @@ export const absenceFields: INodeProperties[] = [
 				name: 'end_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'End date of the absence, format: 2026-07-29',
 			},
 			{
@@ -222,7 +221,7 @@ export const absenceFields: INodeProperties[] = [
 				name: 'start_date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Start date of the absence, format: 2026-07-29',
 			},
 			{
@@ -237,8 +236,7 @@ export const absenceFields: INodeProperties[] = [
 				name: 'type',
 				type: 'string',
 				default: '',
-				description:
-					'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
+				description: 'Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)',
 			},
 		],
 	},
@@ -253,6 +251,7 @@ export const absenceFields: INodeProperties[] = [
 			{ name: 'API ID', value: 'api_id', description: 'Absence API ID' },
 			{ name: 'Code Export', value: 'code_export', description: 'Export code' },
 			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'Employee Number', value: 'matricule' },
 			{ name: 'End Date', value: 'end_date' },
 			{ name: 'Firstname', value: 'firstname', description: 'First name' },
 			{
@@ -264,7 +263,6 @@ export const absenceFields: INodeProperties[] = [
 			{ name: 'ID', value: 'id' },
 			{ name: 'Last Export', value: 'last_export' },
 			{ name: 'Lastname', value: 'lastname', description: 'Last name' },
-			{ name: 'Matricule', value: 'matricule', description: 'Employee number' },
 			{ name: 'Pseudo', value: 'pseudo' },
 			{ name: 'Start Date', value: 'start_date' },
 			{ name: 'Status', value: 'status' },
@@ -301,6 +299,7 @@ export const absenceFields: INodeProperties[] = [
 							{ name: 'API ID', value: 'api_id', description: 'Absence API ID' },
 							{ name: 'Code Export', value: 'code_export', description: 'Export code' },
 							{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+							{ name: 'Employee Number', value: 'matricule' },
 							{ name: 'End Date', value: 'end_date' },
 							{ name: 'Firstname', value: 'firstname', description: 'First name' },
 							{
@@ -311,7 +310,6 @@ export const absenceFields: INodeProperties[] = [
 							{ name: 'Hr Detail', value: 'hr_detail' },
 							{ name: 'ID', value: 'id' },
 							{ name: 'Lastname', value: 'lastname', description: 'Last name' },
-							{ name: 'Matricule', value: 'matricule', description: 'Employee number' },
 							{ name: 'Pseudo', value: 'pseudo' },
 							{ name: 'Start Date', value: 'start_date' },
 							{ name: 'Status', value: 'status' },
@@ -413,6 +411,7 @@ export const absenceFields: INodeProperties[] = [
 									{ name: 'API ID', value: 'api_id' },
 									{ name: 'Code Export', value: 'code_export' },
 									{ name: 'Created At', value: 'created_at' },
+									{ name: 'Employee Number', value: 'matricule' },
 									{ name: 'End Date', value: 'end_date' },
 									{ name: 'Firstname', value: 'firstname' },
 									{ name: 'Half Day', value: 'half_day' },
@@ -420,7 +419,6 @@ export const absenceFields: INodeProperties[] = [
 									{ name: 'ID', value: 'id' },
 									{ name: 'Last Export', value: 'last_export' },
 									{ name: 'Lastname', value: 'lastname' },
-									{ name: 'Matricule', value: 'matricule' },
 									{ name: 'Pseudo', value: 'pseudo' },
 									{ name: 'Start Date', value: 'start_date' },
 									{ name: 'Status', value: 'status' },

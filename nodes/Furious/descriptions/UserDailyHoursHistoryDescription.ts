@@ -16,14 +16,14 @@ export const userDailyHoursHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user daily hours history',
-				action: 'Create an user daily hours history',
+				description: 'Create a user daily hours history',
+				action: 'Create a user daily hours history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete an user daily hours history',
-				action: 'Delete an user daily hours history',
+				description: 'Delete a user daily hours history',
+				action: 'Delete a user daily hours history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userDailyHoursHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update an user daily hours history',
-				action: 'Update an user daily hours history',
+				description: 'Update a user daily hours history',
+				action: 'Update a user daily hours history',
 			},
 		],
 		default: 'create',
@@ -71,7 +71,7 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userDailyHoursHistory'], operation: ['create'] },
@@ -112,7 +112,7 @@ export const userDailyHoursHistoryFields: INodeProperties[] = [
 				name: 'date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Date. Format: 2026-07-29.',
 			},
 		],

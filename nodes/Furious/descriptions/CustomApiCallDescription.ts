@@ -47,7 +47,7 @@ export const customApiCallFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: '/api/v2/crm/',
+		placeholder: 'e.g. /api/v2/crm/',
 		description: 'Path relative to your instance URL, starting with a slash',
 		displayOptions: {
 			show: {

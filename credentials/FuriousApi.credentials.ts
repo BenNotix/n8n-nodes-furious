@@ -41,7 +41,7 @@ export class FuriousApi implements ICredentialType {
 			type: 'string',
 			required: true,
 			default: '',
-			placeholder: 'https://your-agency.furious-squad.com',
+			placeholder: 'e.g. https://your-agency.furious-squad.com',
 			description: 'Base URL of your Furious instance, without a trailing slash',
 		},
 		{

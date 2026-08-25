@@ -166,6 +166,8 @@ const ACRONYMS = new Set([
 	'siren',
 	'siret',
 	'cf',
+	'bc',
+	'rfa',
 	'ca',
 	'jf',
 	'ttc',
@@ -181,9 +183,79 @@ function pascalCase(kebab) {
 	return camel[0].toUpperCase() + camel.slice(1);
 }
 
-/** Field names whose direct Title Case rendering would stay French. */
+/**
+ * Field names whose Title Case rendering needs a hand-written English label
+ * (word order or meaning differs from a word-by-word translation). Labels
+ * only — the parameter `name` always stays the raw API field.
+ */
 const FIELD_DISPLAY_OVERRIDES = {
 	type_achat: 'Purchase Type',
+	id_facture: 'Invoice ID',
+	solde_cp: 'Paid Leave Balance',
+	solde_recup: 'Recovery Leave Balance',
+	solde_rtt: 'RTT Balance',
+	apply_date_rtt: 'RTT Application Date',
+	echeance: 'Payment Term',
+	echeance_date: 'Due Date',
+	echeance_fin_mois: 'End-of-Month Payment Term',
+	tva_intra: 'Intra-Community VAT Number',
+	date_valeur: 'Value Date',
+	localisation_office: 'Office Location',
+	adress_entity: 'Entity Address',
+	secteur_activite: 'Business Sector',
+	referents_projet: 'Project Referents',
+};
+
+/**
+ * Word-level English translations for French tokens inside field names
+ * (labels only; `exact` is the Exact accounting software, a proper noun).
+ */
+const WORD_OVERRIDES = {
+	libelle: 'Label',
+	statut: 'Status',
+	etat: 'State',
+	entite: 'Entity',
+	actif: 'Active',
+	sexe: 'Gender',
+	facturable: 'Billable',
+	facture: 'Invoice',
+	achat: 'Purchase',
+	projet: 'Project',
+	produit: 'Product',
+	comptable: 'Accounting',
+	paiement: 'Payment',
+	solde: 'Balance',
+	taux: 'Rate',
+	taxe: 'Tax',
+	valeur: 'Value',
+	secteur: 'Sector',
+	activite: 'Activity',
+	univers: 'Universe',
+	mtier: 'Profession',
+	recup: 'Recovery',
+	medicale: 'Medical',
+	planified: 'Planned',
+	informations: 'Information',
+	adress: 'Address',
+	campain: 'Campaign',
+	localisation: 'Location',
+	matricule: 'Employee Number',
+	prevenance: 'Notice Period',
+	reconduction: 'Renewal',
+	tacite: 'Tacit',
+	ponderations: 'Weightings',
+	ponderated: 'Weighted',
+	ndf: 'Expense Reports',
+	jf: 'Public Holidays',
+	rgpd: 'GDPR',
+	tva: 'VAT',
+	ttc: 'Incl. Tax',
+	ht: 'Excl. Tax',
+	mb: 'Gross Margin',
+	ca: 'Revenue',
+	interco: 'Intercompany',
+	nb: 'Number of',
+	mois: 'Month',
 };
 
 function fieldDisplayName(field) {
@@ -192,6 +264,8 @@ function fieldDisplayName(field) {
 	return field
 		.split('_')
 		.map((word) => {
+			const translated = WORD_OVERRIDES[word];
+			if (translated !== undefined) return translated;
 			if (ACRONYMS.has(word)) return word.toUpperCase();
 			if (word.length === 0) return word;
 			return word[0].toUpperCase() + word.slice(1);
@@ -240,9 +314,9 @@ function isObjectListType(type) {
 }
 
 const FORMAT_PLACEHOLDERS = {
-	'Y-m-d': 'YYYY-MM-DD',
-	'H:i': 'HH:MM',
-	'Y-m-d H:i:s': 'YYYY-MM-DD HH:MM:SS',
+	'Y-m-d': 'e.g. 2026-01-31',
+	'H:i': 'e.g. 17:30',
+	'Y-m-d H:i:s': 'e.g. 2026-01-31 17:30:00',
 };
 
 /** Placeholder for date/datetime types, derived from the documented format. */
@@ -303,7 +377,7 @@ function fieldProperty(module, resource, operation, field, { topLevel }) {
 	if (placeholder !== undefined) {
 		lines.push(`placeholder: ${s(placeholder)},`);
 	} else if (email) {
-		lines.push(`placeholder: 'name@email.com',`);
+		lines.push(`placeholder: 'e.g. name@email.com',`);
 	}
 	const descriptionParts = [];
 	if (description !== undefined && description.toLowerCase() !== displayName.toLowerCase()) {
@@ -355,9 +429,9 @@ ${options.join(',\n')}
 }`;
 }
 
-/** "a client" but "an invoice" */
+/** "a client" but "an invoice" — and "a user" (consonant sound). */
 function withArticle(noun) {
-	return `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`;
+	return `${/^[aeiou]/i.test(noun) && !/^user\b/i.test(noun) ? 'an' : 'a'} ${noun}`;
 }
 
 const OPERATION_META = {

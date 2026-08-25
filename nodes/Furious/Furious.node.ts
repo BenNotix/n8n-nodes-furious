@@ -24,13 +24,13 @@ import type { FuriousSearchFilter, FuriousSearchSort } from './GenericFunctions'
 import { FURIOUS_RESOURCES } from './resources';
 import type { FuriousWriteOpMeta } from './resources';
 
-const resourceOptions: INodePropertyOptions[] = [
-	...furiousResourceOptions,
-	{
-		name: 'Custom API Call',
-		value: 'custom',
-	},
-].sort((a, b) => a.name.localeCompare(b.name));
+const resourceOptions: INodePropertyOptions[] = [...furiousResourceOptions].sort((a, b) =>
+	a.name.localeCompare(b.name),
+);
+// Must stay LAST: n8n core appends its own non-functional 'Custom API Call'
+// stub to any resource options list that does not already end with one —
+// keeping our real implementation last prevents a duplicate entry.
+resourceOptions.push({ name: 'Custom API Call', value: 'custom' });
 
 /** Search filters the Furious API requires for specific resources. */
 const MANDATORY_SEARCH_FILTERS: { [resource: string]: string } = {

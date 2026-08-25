@@ -38,12 +38,11 @@ export const skillsOperations: INodeProperties[] = [
 
 export const skillsFields: INodeProperties[] = [
 	{
-		displayName: 'Libelle',
+		displayName: 'Label',
 		name: 'libelle',
 		type: 'string',
 		required: true,
 		default: '',
-		description: 'Label',
 		displayOptions: {
 			show: { resource: ['skills'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -114,11 +113,10 @@ export const skillsFields: INodeProperties[] = [
 				description: 'Average daily cost',
 			},
 			{
-				displayName: 'Libelle',
+				displayName: 'Label',
 				name: 'libelle',
 				type: 'string',
 				default: '',
-				description: 'Label',
 			},
 		],
 	},
@@ -136,7 +134,7 @@ export const skillsFields: INodeProperties[] = [
 			{ name: 'Daily Cost', value: 'daily_cost' },
 			{ name: 'ID', value: 'id' },
 			{ name: 'Is Visible', value: 'is_visible' },
-			{ name: 'Libelle', value: 'libelle', description: 'Label' },
+			{ name: 'Label', value: 'libelle' },
 			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 		],
 		default: [],
@@ -170,7 +168,7 @@ export const skillsFields: INodeProperties[] = [
 							{ name: 'Daily Cost', value: 'daily_cost' },
 							{ name: 'ID', value: 'id' },
 							{ name: 'Is Visible', value: 'is_visible' },
-							{ name: 'Libelle', value: 'libelle', description: 'Label' },
+							{ name: 'Label', value: 'libelle' },
 							{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
 						],
 						default: 'category_id',
@@ -269,7 +267,7 @@ export const skillsFields: INodeProperties[] = [
 									{ name: 'Daily Cost', value: 'daily_cost' },
 									{ name: 'ID', value: 'id' },
 									{ name: 'Is Visible', value: 'is_visible' },
-									{ name: 'Libelle', value: 'libelle' },
+									{ name: 'Label', value: 'libelle' },
 									{ name: 'Updated At', value: 'updated_at' },
 								],
 								default: 'category_id',

@@ -38,12 +38,11 @@ export const partialStandAloneInvoiceOperations: INodeProperties[] = [
 
 export const partialStandAloneInvoiceFields: INodeProperties[] = [
 	{
-		displayName: 'ID Facture',
+		displayName: 'Invoice ID',
 		name: 'id_facture',
 		type: 'number',
 		required: true,
 		default: 0,
-		description: 'Invoice ID',
 		displayOptions: {
 			show: { resource: ['partialStandAloneInvoice'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -78,7 +77,7 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		displayOptions: {
 			show: { resource: ['partialStandAloneInvoice'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -144,8 +143,12 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 			{ name: 'Detail', value: 'detail' },
 			{ name: 'Entity', value: 'entity' },
 			{ name: 'ID', value: 'id', description: 'Partial payment ID' },
-			{ name: 'ID Facture', value: 'id_facture', description: 'Invoice ID' },
-			{ name: 'Invoice TTC', value: 'invoice_ttc', description: 'Invoice amount including tax' },
+			{ name: 'Invoice ID', value: 'id_facture' },
+			{
+				name: 'Invoice Incl. Tax',
+				value: 'invoice_ttc',
+				description: 'Invoice amount including tax',
+			},
 			{ name: 'Reception Date', value: 'reception_date' },
 			{ name: 'Registration Author', value: 'registration_author' },
 			{ name: 'Registration Date', value: 'registration_date' },
@@ -181,9 +184,9 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 							{ name: 'Detail', value: 'detail' },
 							{ name: 'Entity', value: 'entity' },
 							{ name: 'ID', value: 'id', description: 'Partial payment ID' },
-							{ name: 'ID Facture', value: 'id_facture', description: 'Invoice ID' },
+							{ name: 'Invoice ID', value: 'id_facture' },
 							{
-								name: 'Invoice TTC',
+								name: 'Invoice Incl. Tax',
 								value: 'invoice_ttc',
 								description: 'Invoice amount including tax',
 							},
@@ -287,8 +290,8 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 									{ name: 'Detail', value: 'detail' },
 									{ name: 'Entity', value: 'entity' },
 									{ name: 'ID', value: 'id' },
-									{ name: 'ID Facture', value: 'id_facture' },
-									{ name: 'Invoice TTC', value: 'invoice_ttc' },
+									{ name: 'Invoice ID', value: 'id_facture' },
+									{ name: 'Invoice Incl. Tax', value: 'invoice_ttc' },
 									{ name: 'Reception Date', value: 'reception_date' },
 									{ name: 'Registration Author', value: 'registration_author' },
 									{ name: 'Registration Date', value: 'registration_date' },

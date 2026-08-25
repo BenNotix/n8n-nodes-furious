@@ -16,14 +16,14 @@ export const userTaxHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				description: 'Create an user tax history',
-				action: 'Create an user tax history',
+				description: 'Create a user tax history',
+				action: 'Create a user tax history',
 			},
 			{
 				name: 'Delete',
 				value: 'delete',
-				description: 'Delete an user tax history',
-				action: 'Delete an user tax history',
+				description: 'Delete a user tax history',
+				action: 'Delete a user tax history',
 			},
 			{
 				name: 'Get Many',
@@ -34,8 +34,8 @@ export const userTaxHistoryOperations: INodeProperties[] = [
 			{
 				name: 'Update',
 				value: 'update',
-				description: 'Update an user tax history',
-				action: 'Update an user tax history',
+				description: 'Update a user tax history',
+				action: 'Update a user tax history',
 			},
 		],
 		default: 'create',
@@ -72,7 +72,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		description: 'Date. Format: 2026-07-29.',
 		displayOptions: {
 			show: { resource: ['userTaxHistory'], operation: ['create'] },
@@ -107,7 +107,7 @@ export const userTaxHistoryFields: INodeProperties[] = [
 				name: 'date',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Date. Format: 2026-07-29.',
 			},
 			{

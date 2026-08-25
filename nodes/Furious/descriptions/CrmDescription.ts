@@ -134,8 +134,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'category',
 				type: 'string',
 				default: '',
-				description:
-					'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
+				description: 'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
 			},
 			{
 				displayName: 'City',
@@ -188,7 +187,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'date_creation',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date',
 			},
 			{
@@ -217,7 +216,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'email',
 				type: 'string',
 				default: '',
-				placeholder: 'name@email.com',
+				placeholder: 'e.g. name@email.com',
 			},
 			{
 				displayName: 'End Month Deadline',
@@ -254,6 +253,19 @@ export const crmFields: INodeProperties[] = [
 				description: 'Job title',
 			},
 			{
+				displayName: 'GDPR Validation Comment',
+				name: 'rgpd_validation_comment',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'GDPR Validation Date',
+				name: 'rgpd_validation_date',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-01-31',
+			},
+			{
 				displayName: 'Hubspot ID',
 				name: 'hubspot_id',
 				type: 'string',
@@ -286,7 +298,7 @@ export const crmFields: INodeProperties[] = [
 				default: '',
 			},
 			{
-				displayName: 'Paiement Mode',
+				displayName: 'Payment Mode',
 				name: 'paiement_mode',
 				type: 'string',
 				default: '',
@@ -314,21 +326,6 @@ export const crmFields: INodeProperties[] = [
 				description: 'Product code per entity. Comma-separated list or JSON array.',
 			},
 			{
-				displayName: 'RGPD Validation Comment',
-				name: 'rgpd_validation_comment',
-				type: 'string',
-				default: '',
-				description: 'GDPR validation comment',
-			},
-			{
-				displayName: 'RGPD Validation Date',
-				name: 'rgpd_validation_date',
-				type: 'string',
-				default: '',
-				placeholder: 'YYYY-MM-DD',
-				description: 'GDPR validation date',
-			},
-			{
 				displayName: 'Sales Code',
 				name: 'sales_code',
 				type: 'string',
@@ -347,8 +344,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'sector',
 				type: 'string',
 				default: '',
-				description:
-					'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description: 'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN',
@@ -404,11 +400,10 @@ export const crmFields: INodeProperties[] = [
 				description: 'Comma-separated list or JSON array',
 			},
 			{
-				displayName: 'TVA Number',
+				displayName: 'VAT Number',
 				name: 'tva_number',
 				type: 'string',
 				default: '',
-				description: 'VAT number',
 			},
 			{
 				displayName: 'Website',
@@ -511,8 +506,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'category',
 				type: 'string',
 				default: '',
-				description:
-					'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
+				description: 'Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)',
 			},
 			{
 				displayName: 'City',
@@ -577,7 +571,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'date_creation',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date',
 			},
 			{
@@ -606,7 +600,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'email',
 				type: 'string',
 				default: '',
-				placeholder: 'name@email.com',
+				placeholder: 'e.g. name@email.com',
 			},
 			{
 				displayName: 'End Month Deadline',
@@ -643,6 +637,19 @@ export const crmFields: INodeProperties[] = [
 				description: 'Job title',
 			},
 			{
+				displayName: 'GDPR Validation Comment',
+				name: 'rgpd_validation_comment',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'GDPR Validation Date',
+				name: 'rgpd_validation_date',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. 2026-01-31',
+			},
+			{
 				displayName: 'Hubspot ID',
 				name: 'hubspot_id',
 				type: 'string',
@@ -675,7 +682,7 @@ export const crmFields: INodeProperties[] = [
 				default: '',
 			},
 			{
-				displayName: 'Paiement Mode',
+				displayName: 'Payment Mode',
 				name: 'paiement_mode',
 				type: 'string',
 				default: '',
@@ -703,21 +710,6 @@ export const crmFields: INodeProperties[] = [
 				description: 'Product code per entity. Comma-separated list or JSON array.',
 			},
 			{
-				displayName: 'RGPD Validation Comment',
-				name: 'rgpd_validation_comment',
-				type: 'string',
-				default: '',
-				description: 'GDPR validation comment',
-			},
-			{
-				displayName: 'RGPD Validation Date',
-				name: 'rgpd_validation_date',
-				type: 'string',
-				default: '',
-				placeholder: 'YYYY-MM-DD',
-				description: 'GDPR validation date',
-			},
-			{
 				displayName: 'Sales Code',
 				name: 'sales_code',
 				type: 'string',
@@ -736,8 +728,7 @@ export const crmFields: INodeProperties[] = [
 				name: 'sector',
 				type: 'string',
 				default: '',
-				description:
-					'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description: 'Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
 			},
 			{
 				displayName: 'SIREN Suffixe',
@@ -787,11 +778,10 @@ export const crmFields: INodeProperties[] = [
 				description: 'Comma-separated list or JSON array',
 			},
 			{
-				displayName: 'TVA Number',
+				displayName: 'VAT Number',
 				name: 'tva_number',
 				type: 'string',
 				default: '',
-				description: 'VAT number',
 			},
 			{
 				displayName: 'Website',
@@ -827,10 +817,10 @@ export const crmFields: INodeProperties[] = [
 			{ name: 'Brand', value: 'brand', description: 'Brand name of the client' },
 			{ name: 'Category', value: 'category', description: 'Client category' },
 			{ name: 'CF Expertises', value: 'cf_expertises', description: 'Production type' },
-			{ name: 'CF Mtier', value: 'cf_mtier', description: 'Profession' },
+			{ name: 'CF Profession', value: 'cf_mtier', description: 'Profession' },
 			{ name: 'CF Source', value: 'cf_source', description: 'Source' },
 			{ name: 'CF Subsource', value: 'cf_subsource', description: 'Subsource' },
-			{ name: 'CF Univers', value: 'cf_univers', description: 'Universe' },
+			{ name: 'CF Universe', value: 'cf_univers', description: 'Universe' },
 			{ name: 'City', value: 'city', description: 'City of the client' },
 			{ name: 'Civility', value: 'civility', description: 'Civility (1: Mrs, 3: Mr)' },
 			{ name: 'Comment', value: 'comment' },
@@ -877,7 +867,7 @@ export const crmFields: INodeProperties[] = [
 			{ name: 'Lastname', value: 'lastname', description: 'Last name of the client' },
 			{ name: 'Linkedin', value: 'linkedin', description: 'LinkedIn URL of the client' },
 			{ name: 'Mobile', value: 'mobile', description: 'Mobile phone number of the client' },
-			{ name: 'Paiement Mode', value: 'paiement_mode', description: 'Payment method' },
+			{ name: 'Payment Mode', value: 'paiement_mode', description: 'Payment method' },
 			{ name: 'Phone', value: 'phone', description: 'Phone number of the client' },
 			{ name: 'Picture', value: 'picture' },
 			{
@@ -939,10 +929,10 @@ export const crmFields: INodeProperties[] = [
 							{ name: 'BIC', value: 'bic' },
 							{ name: 'Category', value: 'category', description: 'Client category' },
 							{ name: 'CF Expertises', value: 'cf_expertises', description: 'Production type' },
-							{ name: 'CF Mtier', value: 'cf_mtier', description: 'Profession' },
+							{ name: 'CF Profession', value: 'cf_mtier', description: 'Profession' },
 							{ name: 'CF Source', value: 'cf_source', description: 'Source' },
 							{ name: 'CF Subsource', value: 'cf_subsource', description: 'Subsource' },
-							{ name: 'CF Univers', value: 'cf_univers', description: 'Universe' },
+							{ name: 'CF Universe', value: 'cf_univers', description: 'Universe' },
 							{ name: 'Civility', value: 'civility', description: 'Civility (1: Mrs, 3: Mr)' },
 							{ name: 'Comment', value: 'comment' },
 							{ name: 'Company', value: 'company', description: 'Company name' },
@@ -986,7 +976,7 @@ export const crmFields: INodeProperties[] = [
 							},
 							{ name: 'Last Update At', value: 'last_update_at', description: 'Last update date' },
 							{ name: 'Lastname', value: 'lastname', description: 'Last name of the client' },
-							{ name: 'Paiement Mode', value: 'paiement_mode', description: 'Payment method' },
+							{ name: 'Payment Mode', value: 'paiement_mode', description: 'Payment method' },
 							{ name: 'Picture', value: 'picture' },
 							{
 								name: 'Product Code',
@@ -1104,10 +1094,10 @@ export const crmFields: INodeProperties[] = [
 									{ name: 'Brand', value: 'brand' },
 									{ name: 'Category', value: 'category' },
 									{ name: 'CF Expertises', value: 'cf_expertises' },
-									{ name: 'CF Mtier', value: 'cf_mtier' },
+									{ name: 'CF Profession', value: 'cf_mtier' },
 									{ name: 'CF Source', value: 'cf_source' },
 									{ name: 'CF Subsource', value: 'cf_subsource' },
-									{ name: 'CF Univers', value: 'cf_univers' },
+									{ name: 'CF Universe', value: 'cf_univers' },
 									{ name: 'City', value: 'city' },
 									{ name: 'Civility', value: 'civility' },
 									{ name: 'Comment', value: 'comment' },
@@ -1142,7 +1132,7 @@ export const crmFields: INodeProperties[] = [
 									{ name: 'Lastname', value: 'lastname' },
 									{ name: 'Linkedin', value: 'linkedin' },
 									{ name: 'Mobile', value: 'mobile' },
-									{ name: 'Paiement Mode', value: 'paiement_mode' },
+									{ name: 'Payment Mode', value: 'paiement_mode' },
 									{ name: 'Phone', value: 'phone' },
 									{ name: 'Picture', value: 'picture' },
 									{ name: 'Product Code', value: 'product_code' },

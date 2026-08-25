@@ -129,7 +129,7 @@ export const projectRateCardHistoryFields: INodeProperties[] = [
 				name: 'created_at',
 				type: 'string',
 				default: '',
-				placeholder: 'YYYY-MM-DD',
+				placeholder: 'e.g. 2026-01-31',
 				description: 'Creation date. Format: 2026-07-29.',
 			},
 			{
@@ -137,7 +137,7 @@ export const projectRateCardHistoryFields: INodeProperties[] = [
 				name: 'created_at_hour',
 				type: 'string',
 				default: '',
-				placeholder: 'HH:MM',
+				placeholder: 'e.g. 17:30',
 				description: 'Creation time. Format: 18:01.',
 			},
 		],

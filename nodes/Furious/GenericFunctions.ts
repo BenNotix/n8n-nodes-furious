@@ -357,7 +357,8 @@ export async function furiousWrite(
 				{ itemIndex },
 			);
 		}
-		return [response];
+		// n8n UX guideline: delete operations return [{ "deleted": true }]
+		return action === 'delete' ? [{ deleted: true }] : [response];
 	}
 
 	// Multi-batch: each element carries its own success flag in the results.

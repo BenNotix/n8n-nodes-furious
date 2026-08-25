@@ -60,7 +60,7 @@ export const projectAdvancementFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'YYYY-MM-DD',
+		placeholder: 'e.g. 2026-01-31',
 		displayOptions: {
 			show: { resource: ['projectAdvancement'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
