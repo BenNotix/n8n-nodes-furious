@@ -140,9 +140,13 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 			{
 				displayName: 'Relation Type',
 				name: 'relation_type',
-				type: 'string',
-				default: '',
-				description: 'Relation type (projet | devis)',
+				type: 'options',
+				options: [
+					{ name: 'Project', value: 'projet' },
+					{ name: 'Proposal', value: 'devis' },
+				],
+				default: 'projet',
+				description: 'Type of the linked record',
 			},
 			{
 				displayName: 'Start Hour',
@@ -229,9 +233,13 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 			{
 				displayName: 'Relation Type',
 				name: 'relation_type',
-				type: 'string',
-				default: '',
-				description: 'Relation type (projet | devis)',
+				type: 'options',
+				options: [
+					{ name: 'Project', value: 'projet' },
+					{ name: 'Proposal', value: 'devis' },
+				],
+				default: 'projet',
+				description: 'Type of the linked record',
 			},
 			{
 				displayName: 'Start Date',
@@ -285,7 +293,7 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 			{ name: 'ID', value: 'id' },
 			{ name: 'Quantity', value: 'quantity' },
 			{ name: 'Relation ID', value: 'relation_id' },
-			{ name: 'Relation Type', value: 'relation_type' },
+			{ name: 'Relation Type', value: 'relation_type', description: 'Type of the linked record' },
 			{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
 			{ name: 'Start Date', value: 'start_date' },
 			{ name: 'Title', value: 'title' },
@@ -330,7 +338,11 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 							{ name: 'ID', value: 'id' },
 							{ name: 'Quantity', value: 'quantity' },
 							{ name: 'Relation ID', value: 'relation_id' },
-							{ name: 'Relation Type', value: 'relation_type' },
+							{
+								name: 'Relation Type',
+								value: 'relation_type',
+								description: 'Type of the linked record',
+							},
 							{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
 							{ name: 'Start Date', value: 'start_date' },
 							{ name: 'Title', value: 'title' },
@@ -365,6 +377,18 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 						default: '',
 						description:
 							'For In / Not In, use a comma-separated list. For Is Null, use true or false.',
+						displayOptions: { hide: { field: ['relation_type'] } },
+					},
+					{
+						displayName: 'Value',
+						name: 'optionValue',
+						type: 'options',
+						options: [
+							{ name: 'Project', value: 'projet' },
+							{ name: 'Proposal', value: 'devis' },
+						],
+						default: 'projet',
+						displayOptions: { show: { field: ['relation_type'] } },
 					},
 				],
 			},

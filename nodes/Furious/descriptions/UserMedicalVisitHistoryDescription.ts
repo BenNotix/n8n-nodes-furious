@@ -45,10 +45,14 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 	{
 		displayName: 'Status',
 		name: 'status',
-		type: 'string',
+		type: 'options',
+		options: [
+			{ name: 'Accepted', value: 'accepté' },
+			{ name: 'Refused', value: 'refusé' },
+		],
 		required: true,
-		default: '',
-		description: 'Status (accepté (accepted) | refusé (refused))',
+		default: 'accepté',
+		description: 'Outcome of the medical visit',
 		displayOptions: {
 			show: { resource: ['userMedicalVisitHistory'], operation: ['create'] },
 			hide: { jsonParameters: [true] },
@@ -97,7 +101,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 		options: [
 			{ name: 'Date', value: 'date' },
 			{ name: 'ID', value: 'id' },
-			{ name: 'Status', value: 'status' },
+			{ name: 'Status', value: 'status', description: 'Outcome of the medical visit' },
 			{ name: 'User ID', value: 'user_id' },
 		],
 		default: [],
@@ -127,7 +131,7 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 						options: [
 							{ name: 'Date', value: 'date' },
 							{ name: 'ID', value: 'id' },
-							{ name: 'Status', value: 'status' },
+							{ name: 'Status', value: 'status', description: 'Outcome of the medical visit' },
 							{ name: 'User ID', value: 'user_id' },
 						],
 						default: 'date',
@@ -158,6 +162,18 @@ export const userMedicalVisitHistoryFields: INodeProperties[] = [
 						default: '',
 						description:
 							'For In / Not In, use a comma-separated list. For Is Null, use true or false.',
+						displayOptions: { hide: { field: ['status'] } },
+					},
+					{
+						displayName: 'Value',
+						name: 'optionValue',
+						type: 'options',
+						options: [
+							{ name: 'Accepted', value: 'accepté' },
+							{ name: 'Refused', value: 'refusé' },
+						],
+						default: 'accepté',
+						displayOptions: { show: { field: ['status'] } },
 					},
 				],
 			},
