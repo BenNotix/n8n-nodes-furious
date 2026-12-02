@@ -40,7 +40,7 @@ export const cashPlannerFields: INodeProperties[] = [
 				name: 'Type',
 				value: 'type',
 				description:
-					'Type: masse_salariale_en_débit (debits the loaded payroll) | paiement_tardif (pending purchase payments) | facture_de_vente (sales invoices awaiting payment past their due date)',
+					'Cash flow line type: payroll debits, late purchase payments, or sales invoices past their due date',
 			},
 		],
 		default: [],
@@ -75,7 +75,7 @@ export const cashPlannerFields: INodeProperties[] = [
 								name: 'Type',
 								value: 'type',
 								description:
-									'Type: masse_salariale_en_débit (debits the loaded payroll) | paiement_tardif (pending purchase payments) | facture_de_vente (sales invoices awaiting payment past their due date)',
+									'Cash flow line type: payroll debits, late purchase payments, or sales invoices past their due date',
 							},
 						],
 						default: 'entity',
@@ -106,6 +106,19 @@ export const cashPlannerFields: INodeProperties[] = [
 						default: '',
 						description:
 							'For In / Not In, use a comma-separated list. For Is Null, use true or false.',
+						displayOptions: { hide: { field: ['type'] } },
+					},
+					{
+						displayName: 'Value',
+						name: 'optionValue',
+						type: 'options',
+						options: [
+							{ name: 'Late Payment', value: 'paiement_tardif' },
+							{ name: 'Payroll Debits', value: 'masse_salariale_en_débit' },
+							{ name: 'Sales Invoice', value: 'facture_de_vente' },
+						],
+						default: 'paiement_tardif',
+						displayOptions: { show: { field: ['type'] } },
 					},
 				],
 			},

@@ -88,6 +88,16 @@ export class FuriousPollingTrigger implements INodeType {
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
+		builderHint: {
+			searchHint:
+				'Starts a workflow when Furious records are created or updated, by polling the search API on a schedule. Needs no configuration in Furious, so it is the default choice for reacting to Furious changes.',
+			relatedNodes: [
+				{
+					nodeType: 'n8n-nodes-furious.furious',
+					relationHint: 'Acts on the new or updated record',
+				},
+			],
+		},
 		credentials: [
 			{
 				name: 'furiousApi',

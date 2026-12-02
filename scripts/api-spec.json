@@ -88,13 +88,13 @@
       },
       {
        "name": "category",
-       "description": "Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)",
+       "description": "Category slug, as configured in your instance",
        "type": "string",
        "required": false
       },
       {
        "name": "sector",
-       "description": "Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)",
+       "description": "Sector tag, as configured in your instance",
        "type": "string",
        "required": false
       },
@@ -422,13 +422,13 @@
       },
       {
        "name": "category",
-       "description": "Category (the CRM categories configured on your instance, e.g. clients | leads_prospects | fournisseurs)",
+       "description": "Category slug, as configured in your instance",
        "type": "string",
        "required": false
       },
       {
        "name": "sector",
-       "description": "Sector (the sector tags configured on your instance, e.g. automobile | luxe | media)",
+       "description": "Sector tag, as configured in your instance",
        "type": "string",
        "required": false
       },
@@ -673,7 +673,7 @@
       },
       {
        "name": "category",
-       "description": "Client category",
+       "description": "Category slug, as configured in your instance",
        "type": "string",
        "example": "Category",
        "filterable": true
@@ -848,7 +848,7 @@
       },
       {
        "name": "sector",
-       "description": "Sector",
+       "description": "Sector tag, as configured in your instance",
        "type": "string",
        "example": "sector",
        "filterable": true
@@ -1651,9 +1651,31 @@
       },
       {
        "name": "type",
-       "description": "Type (emailing | web | physique | call | sms)",
+       "description": "Interaction type",
        "type": "string",
-       "required": true
+       "required": true,
+       "options": [
+        {
+         "name": "Call",
+         "value": "call"
+        },
+        {
+         "name": "Emailing",
+         "value": "emailing"
+        },
+        {
+         "name": "In Person",
+         "value": "physique"
+        },
+        {
+         "name": "SMS",
+         "value": "sms"
+        },
+        {
+         "name": "Web",
+         "value": "web"
+        }
+       ]
       },
       {
        "name": "content",
@@ -1699,10 +1721,32 @@
       },
       {
        "name": "type",
-       "description": "Type",
+       "description": "Interaction type",
        "type": "string",
        "example": "sms",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Call",
+         "value": "call"
+        },
+        {
+         "name": "Emailing",
+         "value": "emailing"
+        },
+        {
+         "name": "In Person",
+         "value": "physique"
+        },
+        {
+         "name": "SMS",
+         "value": "sms"
+        },
+        {
+         "name": "Web",
+         "value": "web"
+        }
+       ]
       },
       {
        "name": "content",
@@ -2505,7 +2549,7 @@
       },
       {
        "name": "secteur_activite",
-       "description": "Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)",
+       "description": "Business sector tag, as configured in your instance",
        "type": "string",
        "required": false
       },
@@ -2749,7 +2793,7 @@
       },
       {
        "name": "secteur_activite",
-       "description": "Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)",
+       "description": "Business sector tag, as configured in your instance",
        "type": "string",
        "required": false
       },
@@ -3031,7 +3075,7 @@
       },
       {
        "name": "secteur_activite",
-       "description": "Business sector",
+       "description": "Business sector tag, as configured in your instance",
        "type": "string",
        "example": "My secteur activite",
        "filterable": true
@@ -10605,7 +10649,7 @@
       },
       {
        "name": "type",
-       "description": "Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)",
+       "description": "Absence type slug, as configured in your instance",
        "type": "string",
        "required": true
       },
@@ -10669,7 +10713,7 @@
       },
       {
        "name": "type",
-       "description": "Absence type slug, as configured in your instance (e.g. home_office | ecole | maladie | recuperation | sans_solde | rtt | conges_payes)",
+       "description": "Absence type slug, as configured in your instance",
        "type": "string",
        "required": false
       },
@@ -10765,7 +10809,7 @@
       },
       {
        "name": "type",
-       "description": "Type",
+       "description": "Absence type slug, as configured in your instance",
        "type": "string",
        "example": "paid_vacation",
        "filterable": true
@@ -11872,9 +11916,19 @@
       },
       {
        "name": "status",
-       "description": "Status (accepté (accepted) | refusé (refused))",
+       "description": "Outcome of the medical visit",
        "type": "string",
-       "required": true
+       "required": true,
+       "options": [
+        {
+         "name": "Accepted",
+         "value": "accepté"
+        },
+        {
+         "name": "Refused",
+         "value": "refusé"
+        }
+       ]
       },
       {
        "name": "date",
@@ -11901,10 +11955,20 @@
       },
       {
        "name": "status",
-       "description": "Status",
+       "description": "Outcome of the medical visit",
        "type": "string",
        "example": "accepted",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Accepted",
+         "value": "accepté"
+        },
+        {
+         "name": "Refused",
+         "value": "refusé"
+        }
+       ]
       },
       {
        "name": "date",
@@ -12309,9 +12373,35 @@
       },
       {
        "name": "study_level",
-       "description": "Education level (bac | bac_2 | bac_3 | bac_4 | bac_5 | bac_8)",
+       "description": "Education level",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "High School Diploma",
+         "value": "bac"
+        },
+        {
+         "name": "2 Years of Higher Education",
+         "value": "bac_2"
+        },
+        {
+         "name": "Bachelor's Degree",
+         "value": "bac_3"
+        },
+        {
+         "name": "4 Years of Higher Education",
+         "value": "bac_4"
+        },
+        {
+         "name": "Master's Degree",
+         "value": "bac_5"
+        },
+        {
+         "name": "Doctorate",
+         "value": "bac_8"
+        }
+       ]
       },
       {
        "name": "end_trial_date",
@@ -12559,9 +12649,35 @@
       },
       {
        "name": "study_level",
-       "description": "Education level (bac | bac_2 | bac_3 | bac_4 | bac_5 | bac_8)",
+       "description": "Education level",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "High School Diploma",
+         "value": "bac"
+        },
+        {
+         "name": "2 Years of Higher Education",
+         "value": "bac_2"
+        },
+        {
+         "name": "Bachelor's Degree",
+         "value": "bac_3"
+        },
+        {
+         "name": "4 Years of Higher Education",
+         "value": "bac_4"
+        },
+        {
+         "name": "Master's Degree",
+         "value": "bac_5"
+        },
+        {
+         "name": "Doctorate",
+         "value": "bac_8"
+        }
+       ]
       },
       {
        "name": "end_trial_date",
@@ -12820,7 +12936,33 @@
        "description": "Education level",
        "type": "string",
        "example": "bac_5",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "High School Diploma",
+         "value": "bac"
+        },
+        {
+         "name": "2 Years of Higher Education",
+         "value": "bac_2"
+        },
+        {
+         "name": "Bachelor's Degree",
+         "value": "bac_3"
+        },
+        {
+         "name": "4 Years of Higher Education",
+         "value": "bac_4"
+        },
+        {
+         "name": "Master's Degree",
+         "value": "bac_5"
+        },
+        {
+         "name": "Doctorate",
+         "value": "bac_8"
+        }
+       ]
       },
       {
        "name": "end_trial_date",
@@ -13386,9 +13528,23 @@
       },
       {
        "name": "entity_type",
-       "description": "Entity type ( comment | projet | client )",
+       "description": "Type of the linked entity",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "Client",
+         "value": "client"
+        },
+        {
+         "name": "Comment",
+         "value": "comment"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        }
+       ]
       },
       {
        "name": "entity_id",
@@ -13438,9 +13594,23 @@
       },
       {
        "name": "entity_type",
-       "description": "Entity type ( comment | projet | client )",
+       "description": "Type of the linked entity",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "Client",
+         "value": "client"
+        },
+        {
+         "name": "Comment",
+         "value": "comment"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        }
+       ]
       },
       {
        "name": "entity_id",
@@ -13494,10 +13664,24 @@
       },
       {
        "name": "linked_table_name",
-       "description": "Linked entity type (comment | projet | client)",
+       "description": "Type of the linked entity",
        "type": "string",
        "example": "client",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Client",
+         "value": "client"
+        },
+        {
+         "name": "Comment",
+         "value": "comment"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        }
+       ]
       },
       {
        "name": "linked_item_id",
@@ -14426,9 +14610,35 @@
      "fields": [
       {
        "name": "type",
-       "description": "Post-it type (crm|projet|proposal|achat|apply|perso)",
+       "description": "Post-it type",
        "type": "string",
-       "required": true
+       "required": true,
+       "options": [
+        {
+         "name": "Apply",
+         "value": "apply"
+        },
+        {
+         "name": "CRM",
+         "value": "crm"
+        },
+        {
+         "name": "Personal",
+         "value": "perso"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "proposal"
+        },
+        {
+         "name": "Purchase",
+         "value": "achat"
+        }
+       ]
       },
       {
        "name": "libelle",
@@ -14496,9 +14706,35 @@
       },
       {
        "name": "type",
-       "description": "Post-it type (crm|projet|proposal|achat|apply|perso)",
+       "description": "Post-it type",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "Apply",
+         "value": "apply"
+        },
+        {
+         "name": "CRM",
+         "value": "crm"
+        },
+        {
+         "name": "Personal",
+         "value": "perso"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "proposal"
+        },
+        {
+         "name": "Purchase",
+         "value": "achat"
+        }
+       ]
       },
       {
        "name": "libelle",
@@ -14570,7 +14806,33 @@
        "description": "Post-it type",
        "type": "string",
        "example": "crm",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Apply",
+         "value": "apply"
+        },
+        {
+         "name": "CRM",
+         "value": "crm"
+        },
+        {
+         "name": "Personal",
+         "value": "perso"
+        },
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "proposal"
+        },
+        {
+         "name": "Purchase",
+         "value": "achat"
+        }
+       ]
       },
       {
        "name": "id_item",
@@ -14708,10 +14970,20 @@
       },
       {
        "name": "relation_type",
-       "description": "Relation type",
+       "description": "Type of the linked record",
        "type": "string",
        "example": "project",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "devis"
+        }
+       ]
       },
       {
        "name": "title",
@@ -14843,9 +15115,19 @@
       },
       {
        "name": "relation_type",
-       "description": "Relation type (projet | devis)",
+       "description": "Type of the linked record",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "devis"
+        }
+       ]
       },
       {
        "name": "assign_to",
@@ -14919,9 +15201,19 @@
       },
       {
        "name": "relation_type",
-       "description": "Relation type (projet | devis)",
+       "description": "Type of the linked record",
        "type": "string",
-       "required": false
+       "required": false,
+       "options": [
+        {
+         "name": "Project",
+         "value": "projet"
+        },
+        {
+         "name": "Proposal",
+         "value": "devis"
+        }
+       ]
       },
       {
        "name": "assign_to",
@@ -15068,10 +15360,24 @@
       },
       {
        "name": "type",
-       "description": "Type: masse_salariale_en_débit (debits the loaded payroll) | paiement_tardif (pending purchase payments) | facture_de_vente (sales invoices awaiting payment past their due date)",
+       "description": "Cash flow line type: payroll debits, late purchase payments, or sales invoices past their due date",
        "type": "string",
        "example": "payroll_in_debit",
-       "filterable": true
+       "filterable": true,
+       "options": [
+        {
+         "name": "Payroll Debits",
+         "value": "masse_salariale_en_débit"
+        },
+        {
+         "name": "Late Payment",
+         "value": "paiement_tardif"
+        },
+        {
+         "name": "Sales Invoice",
+         "value": "facture_de_vente"
+        }
+       ]
       },
       {
        "name": "from_date",

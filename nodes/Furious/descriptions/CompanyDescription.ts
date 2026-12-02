@@ -127,7 +127,7 @@ export const companyFields: INodeProperties[] = [
 				name: 'secteur_activite',
 				type: 'string',
 				default: '',
-				description: 'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description: 'Business sector tag, as configured in your instance',
 			},
 			{
 				displayName: 'City',
@@ -406,7 +406,7 @@ export const companyFields: INodeProperties[] = [
 				name: 'secteur_activite',
 				type: 'string',
 				default: '',
-				description: 'Business sector (the sector tags configured on your instance, e.g. automobile | luxe | media)',
+				description: 'Business sector tag, as configured in your instance',
 			},
 			{
 				displayName: 'Category',
@@ -649,7 +649,11 @@ export const companyFields: INodeProperties[] = [
 			{ name: 'Bank', value: 'bank' },
 			{ name: 'Bank By Entity', value: 'bank_by_entity', description: 'Bank per entity' },
 			{ name: 'BIC', value: 'bic' },
-			{ name: 'Business Sector', value: 'secteur_activite' },
+			{
+				name: 'Business Sector',
+				value: 'secteur_activite',
+				description: 'Business sector tag, as configured in your instance',
+			},
 			{ name: 'Category', value: 'category' },
 			{ name: 'CF Profession', value: 'cf_mtier', description: 'Profession (supplier)' },
 			{ name: 'City', value: 'city' },
@@ -736,7 +740,11 @@ export const companyFields: INodeProperties[] = [
 							{ name: 'Assign To', value: 'assign_to', description: 'Assigned to' },
 							{ name: 'Bank', value: 'bank' },
 							{ name: 'BIC', value: 'bic' },
-							{ name: 'Business Sector', value: 'secteur_activite' },
+							{
+								name: 'Business Sector',
+								value: 'secteur_activite',
+								description: 'Business sector tag, as configured in your instance',
+							},
 							{ name: 'Category', value: 'category' },
 							{ name: 'CF Profession', value: 'cf_mtier', description: 'Profession (supplier)' },
 							{ name: 'City', value: 'city' },

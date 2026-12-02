@@ -98,9 +98,14 @@ export const faqFields: INodeProperties[] = [
 			{
 				displayName: 'Entity Type',
 				name: 'entity_type',
-				type: 'string',
-				default: '',
-				description: 'Entity type ( comment | projet | client )',
+				type: 'options',
+				options: [
+					{ name: 'Client', value: 'client' },
+					{ name: 'Comment', value: 'comment' },
+					{ name: 'Project', value: 'projet' },
+				],
+				default: 'client',
+				description: 'Type of the linked entity',
 			},
 			{
 				displayName: 'Tags',
@@ -162,9 +167,14 @@ export const faqFields: INodeProperties[] = [
 			{
 				displayName: 'Entity Type',
 				name: 'entity_type',
-				type: 'string',
-				default: '',
-				description: 'Entity type ( comment | projet | client )',
+				type: 'options',
+				options: [
+					{ name: 'Client', value: 'client' },
+					{ name: 'Comment', value: 'comment' },
+					{ name: 'Project', value: 'projet' },
+				],
+				default: 'client',
+				description: 'Type of the linked entity',
 			},
 			{
 				displayName: 'Tags',
@@ -209,7 +219,7 @@ export const faqFields: INodeProperties[] = [
 			{
 				name: 'Linked Table Name',
 				value: 'linked_table_name',
-				description: 'Linked entity type (comment | projet | client)',
+				description: 'Type of the linked entity',
 			},
 			{ name: 'Title', value: 'title', description: 'Title of the FAQ' },
 		],
@@ -247,7 +257,7 @@ export const faqFields: INodeProperties[] = [
 							{
 								name: 'Linked Table Name',
 								value: 'linked_table_name',
-								description: 'Linked entity type (comment | projet | client)',
+								description: 'Type of the linked entity',
 							},
 							{ name: 'Title', value: 'title', description: 'Title of the FAQ' },
 						],
@@ -279,6 +289,19 @@ export const faqFields: INodeProperties[] = [
 						default: '',
 						description:
 							'For In / Not In, use a comma-separated list. For Is Null, use true or false.',
+						displayOptions: { hide: { field: ['linked_table_name'] } },
+					},
+					{
+						displayName: 'Value',
+						name: 'optionValue',
+						type: 'options',
+						options: [
+							{ name: 'Client', value: 'client' },
+							{ name: 'Comment', value: 'comment' },
+							{ name: 'Project', value: 'projet' },
+						],
+						default: 'client',
+						displayOptions: { show: { field: ['linked_table_name'] } },
 					},
 				],
 			},

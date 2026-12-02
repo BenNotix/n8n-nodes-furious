@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-furious",
-	"version": "1.2.2",
+	"version": "1.3.0",
 	"description": "n8n community node for Furious Squad — CRM, companies, proposals, projects, invoices, purchases, timesheets, HR and more, on your own Furious instance",
 	"keywords": [
 		"n8n-community-node-package",
@@ -50,10 +50,10 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "^0.44.5",
-		"eslint": "^9.39.4",
-		"prettier": "^3.8.3",
-		"release-it": "^20.2.0",
+		"@n8n/node-cli": "^1.5.1",
+		"eslint": "^9.39.5",
+		"prettier": "^3.10.1",
+		"release-it": "^21.1.3",
 		"typescript": "^5.9.3"
 	},
 	"peerDependencies": {

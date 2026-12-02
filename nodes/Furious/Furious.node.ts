@@ -76,6 +76,20 @@ export class Furious implements INodeType {
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
+		builderHint: {
+			searchHint:
+				'Reads and writes Furious Squad ERP data on a self-hosted instance: CRM clients and opportunities, proposals, projects, invoices, purchases, time entries and HR records. Use Get Many with Filters to look records up; Create and Update accept a single record or a batch.',
+			relatedNodes: [
+				{
+					nodeType: 'n8n-nodes-furious.furiousPollingTrigger',
+					relationHint: 'Starts a workflow when Furious records are created or updated',
+				},
+				{
+					nodeType: 'n8n-nodes-furious.furiousTrigger',
+					relationHint: 'Starts a workflow from a Furious webhook event',
+				},
+			],
+		},
 		credentials: [
 			{
 				name: 'furiousApi',
@@ -111,6 +125,7 @@ export class Furious implements INodeType {
 				displayName: 'Data (JSON)',
 				name: 'dataJson',
 				type: 'json',
+				required: true,
 				default: '{}',
 				description:
 					'The "data" payload of the request: one object, or an array of objects for multi-batch. For updates, each object must contain the ID field.',
@@ -205,13 +220,19 @@ export class Furious implements INodeType {
 						const fields = returnFields.length > 0 ? returnFields : searchMeta.fields;
 
 						const filtersCollection = this.getNodeParameter('filters', i, {}) as {
-							conditions?: Array<{ field: string; operator: string; value: string }>;
+							conditions?: Array<{
+								field: string;
+								operator: string;
+								value?: string;
+								optionValue?: string;
+							}>;
 						};
+						// Enum fields expose a dropdown (optionValue) instead of the free-text value
 						const filters: FuriousSearchFilter[] = (filtersCollection.conditions ?? []).map(
 							(condition) => ({
 								field: condition.field,
 								operator: condition.operator,
-								value: String(condition.value ?? ''),
+								value: String(condition.optionValue ?? condition.value ?? ''),
 							}),
 						);
 

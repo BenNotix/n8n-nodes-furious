@@ -43,6 +43,20 @@ export class FuriousTrigger implements INodeType {
 		},
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
+		builderHint: {
+			searchHint:
+				'Receives Furious webhook events. Furious has no webhook registration API, so the user must paste the production URL into the Furious event configuration by hand. Prefer the Furious Polling Trigger when no manual setup is wanted.',
+			relatedNodes: [
+				{
+					nodeType: 'n8n-nodes-furious.furiousPollingTrigger',
+					relationHint: 'Detects new or updated records without any setup in Furious',
+				},
+				{
+					nodeType: 'n8n-nodes-furious.furious',
+					relationHint: 'Reads or updates the record the event refers to',
+				},
+			],
+		},
 		credentials: [
 			{
 				name: 'furiousApi',

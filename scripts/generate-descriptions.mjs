@@ -351,7 +351,26 @@ function sortByDisplayName(fields) {
 	);
 }
 
+/** Option literals for a closed enum field, sorted by name (n8n lint). */
+function enumOptionLiterals(field) {
+	return [...field.options]
+		.sort((a, b) => a.name.localeCompare(b.name))
+		.map((option) => `{ name: ${s(option.name)}, value: ${s(option.value)} }`);
+}
+
+/** Default value of a closed enum field: the first option in display order. */
+function enumDefault(field) {
+	return [...field.options].sort((a, b) => a.name.localeCompare(b.name))[0].value;
+}
+
+function hasOptions(field) {
+	return Array.isArray(field.options) && field.options.length > 0;
+}
+
 function fieldProperty(module, resource, operation, field, { topLevel }) {
+	if (hasOptions(field)) {
+		return enumFieldProperty(resource, operation, field, { topLevel });
+	}
 	const lines = [];
 	const displayName = fieldDisplayName(field.name);
 	const description = cleanDescription(field.description);
@@ -393,6 +412,38 @@ function fieldProperty(module, resource, operation, field, { topLevel }) {
 	}
 	if (descriptionParts.length > 0) {
 		lines.push(`description: ${s(finishDescription(descriptionParts.join('. ')))},`);
+	}
+	if (topLevel) {
+		lines.push(`displayOptions: {`);
+		lines.push(`show: { resource: [${s(resource)}], operation: [${s(operation)}] },`);
+		if (operation === 'create' || operation === 'update') {
+			lines.push(`hide: { jsonParameters: [true] },`);
+		}
+		lines.push(`},`);
+	}
+	lines.push(`}`);
+	return lines.join('\n');
+}
+
+/**
+ * Closed enum: English labels in the UI, raw Furious values (sometimes
+ * French slugs) sent to the API.
+ */
+function enumFieldProperty(resource, operation, field, { topLevel }) {
+	const lines = [];
+	const displayName = fieldDisplayName(field.name);
+	const description = cleanDescription(field.description);
+	lines.push(`{`);
+	lines.push(`displayName: ${s(displayName)},`);
+	lines.push(`name: ${s(field.name)},`);
+	lines.push(`type: 'options',`);
+	lines.push(`options: [${enumOptionLiterals(field).join(', ')}],`);
+	if (topLevel && field.required === true) {
+		lines.push(`required: true,`);
+	}
+	lines.push(`default: ${s(enumDefault(field))},`);
+	if (description !== undefined && description.toLowerCase() !== displayName.toLowerCase()) {
+		lines.push(`description: ${s(finishDescription(description))},`);
 	}
 	if (topLevel) {
 		lines.push(`displayOptions: {`);
@@ -569,6 +620,22 @@ description: 'Fields to include in the results. Leave empty to return all docume
 			const filterFieldOptions = sortedFilterable.map((field) =>
 				fieldOptionLiteral(field, { withDescription: true }),
 			);
+			const enumFilterable = sortedFilterable.filter(hasOptions);
+			const stringValueDisplay =
+				enumFilterable.length === 0
+					? ''
+					: `displayOptions: { hide: { field: [${enumFilterable.map((field) => s(field.name)).join(', ')}] } },\n`;
+			const enumValueProperties = enumFilterable.map(
+				(field) => `,
+{
+displayName: 'Value',
+name: 'optionValue',
+type: 'options',
+options: [${enumOptionLiterals(field).join(', ')}],
+default: ${s(enumDefault(field))},
+displayOptions: { show: { field: [${s(field.name)}] } },
+}`,
+			);
 			const mandatoryFilter = MANDATORY_FILTERS[path];
 			const filtersDescription =
 				mandatoryFilter === undefined
@@ -624,7 +691,7 @@ name: 'value',
 type: 'string',
 default: '',
 description: 'For In / Not In, use a comma-separated list. For Is Null, use true or false.',
-},
+${stringValueDisplay}}${enumValueProperties.join('')},
 ],
 },
 ],
