@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Quotes Cutoff Pipeline module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const quotesCutoffPipelineOperations: INodeProperties[] = [
@@ -25,27 +25,6 @@ export const quotesCutoffPipelineOperations: INodeProperties[] = [
 ];
 
 export const quotesCutoffPipelineFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['quotesCutoffPipeline'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Amount', value: 'amount' },
-			{ name: 'Amount Weighted', value: 'amount_ponderated', description: 'Weighted amount' },
-			{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'Month', value: 'month' },
-			{ name: 'Number of Quotes', value: 'nb_quotes' },
-			{ name: 'Pipeline ID', value: 'pipeline_id' },
-			{ name: 'Pipeline Name', value: 'pipeline_name', description: 'Pipeline label' },
-			{ name: 'Year', value: 'year' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -146,12 +125,23 @@ export const quotesCutoffPipelineFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Amount', value: 'amount' },
+					{ name: 'Amount Weighted', value: 'amount_ponderated', description: 'Weighted amount' },
+					{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'Month', value: 'month' },
+					{ name: 'Number of Quotes', value: 'nb_quotes' },
+					{ name: 'Pipeline ID', value: 'pipeline_id' },
+					{ name: 'Pipeline Name', value: 'pipeline_name', description: 'Pipeline label' },
+					{ name: 'Year', value: 'year' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

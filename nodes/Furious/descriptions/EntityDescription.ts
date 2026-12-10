@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Entity module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const entityOperations: INodeProperties[] = [
@@ -25,49 +25,6 @@ export const entityOperations: INodeProperties[] = [
 ];
 
 export const entityFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['entity'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Allowed IP', value: 'allowed_ip', description: 'Authorized IP' },
-			{ name: 'APE', value: 'ape' },
-			{ name: 'BU', value: 'bu', description: 'Business unit' },
-			{ name: 'Capacity', value: 'capacity' },
-			{ name: 'City', value: 'city' },
-			{
-				name: 'Client Notif Email From Entity',
-				value: 'client_notif_email_from_entity',
-				description: 'Entity sender email',
-			},
-			{
-				name: 'Client Notif Email Name Entity',
-				value: 'client_notif_email_name_entity',
-				description: 'Entity sender name',
-			},
-			{ name: 'Country Public Holidays', value: 'country_jf', description: 'Country jf' },
-			{ name: 'Currency', value: 'currency' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'Entity Address', value: 'adress_entity' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Language', value: 'language' },
-			{ name: 'Legal Status', value: 'legal_status' },
-			{ name: 'Postal Code', value: 'postal_code' },
-			{ name: 'RCS', value: 'rcs' },
-			{ name: 'SIREN', value: 'siren' },
-			{ name: 'Social Capital', value: 'social_capital', description: 'Share capital' },
-			{ name: 'Start Fiscal Year', value: 'start_fiscal_year', description: 'Fiscal year start' },
-			{ name: 'Timezone', value: 'timezone' },
-			{ name: 'TJM Ratio', value: 'tjm_ratio', description: 'Average daily rate ratio' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'VAT', value: 'vat', description: 'VAT number' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -191,12 +148,49 @@ export const entityFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Allowed IP', value: 'allowed_ip', description: 'Authorized IP' },
+					{ name: 'APE', value: 'ape' },
+					{ name: 'BU', value: 'bu', description: 'Business unit' },
+					{ name: 'Capacity', value: 'capacity' },
+					{ name: 'City', value: 'city' },
+					{
+						name: 'Client Notif Email From Entity',
+						value: 'client_notif_email_from_entity',
+						description: 'Entity sender email',
+					},
+					{
+						name: 'Client Notif Email Name Entity',
+						value: 'client_notif_email_name_entity',
+						description: 'Entity sender name',
+					},
+					{ name: 'Country Public Holidays', value: 'country_jf', description: 'Country jf' },
+					{ name: 'Currency', value: 'currency' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'Entity Address', value: 'adress_entity' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Language', value: 'language' },
+					{ name: 'Legal Status', value: 'legal_status' },
+					{ name: 'Postal Code', value: 'postal_code' },
+					{ name: 'RCS', value: 'rcs' },
+					{ name: 'SIREN', value: 'siren' },
+					{ name: 'Social Capital', value: 'social_capital', description: 'Share capital' },
+					{
+						name: 'Start Fiscal Year',
+						value: 'start_fiscal_year',
+						description: 'Fiscal year start',
+					},
+					{ name: 'Timezone', value: 'timezone' },
+					{ name: 'TJM Ratio', value: 'tjm_ratio', description: 'Average daily rate ratio' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'VAT', value: 'vat', description: 'VAT number' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

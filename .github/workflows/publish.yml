@@ -1,5 +1,5 @@
 # Publishes the package to npm with a provenance attestation via npm
-# Trusted Publishing (OIDC) — no long-lived token. The trusted publisher
+# Trusted Publishing (OIDC) - no long-lived token. The trusted publisher
 # must be configured on npmjs.com for this repo + workflow filename.
 # `npm run release` (n8n-node release) runs lint + build and then
 # `npm publish` with provenance; the @n8n/node-cli prepublish guard only
@@ -40,7 +40,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG already exists — skipping"
+            echo "Release $TAG already exists - skipping"
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "v$TAG" --generate-notes
           fi

@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Project KPI module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const projectKpisOperations: INodeProperties[] = [
@@ -25,52 +25,6 @@ export const projectKpisOperations: INodeProperties[] = [
 ];
 
 export const projectKpisFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['projectKpis'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Budget', value: 'budget' },
-			{ name: 'Cost', value: 'cost' },
-			{ name: 'Gross Margin', value: 'gross_margin' },
-			{ name: 'Net Profitability', value: 'net_profitability' },
-			{ name: 'Production', value: 'production' },
-			{ name: 'Project ID', value: 'project_id' },
-			{
-				name: 'Time Planned Amount',
-				value: 'time_planified_amount',
-				description: 'Planned time amount',
-			},
-			{
-				name: 'Time Planned Days',
-				value: 'time_planified_days',
-				description: 'Planned time in days',
-			},
-			{
-				name: 'Time Sold Budget Days',
-				value: 'time_sold_budget_days',
-				description: 'Sold time budget in days',
-			},
-			{
-				name: 'Time Sold Proposal Days',
-				value: 'time_sold_proposal_days',
-				description: 'Sold time from the proposal in days',
-			},
-			{ name: 'Time Spent Amount', value: 'time_spent_amount' },
-			{ name: 'Time Spent Days', value: 'time_spent_days', description: 'Time spent in days' },
-			{
-				name: 'Time Spent End Project Amount',
-				value: 'time_spent_end_project_amount',
-				description: 'Time spent amount at end of project',
-			},
-			{ name: 'Turnover', value: 'turnover', description: 'Turnover (revenue)' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -158,12 +112,48 @@ export const projectKpisFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Budget', value: 'budget' },
+					{ name: 'Cost', value: 'cost' },
+					{ name: 'Gross Margin', value: 'gross_margin' },
+					{ name: 'Net Profitability', value: 'net_profitability' },
+					{ name: 'Production', value: 'production' },
+					{ name: 'Project ID', value: 'project_id' },
+					{
+						name: 'Time Planned Amount',
+						value: 'time_planified_amount',
+						description: 'Planned time amount',
+					},
+					{
+						name: 'Time Planned Days',
+						value: 'time_planified_days',
+						description: 'Planned time in days',
+					},
+					{
+						name: 'Time Sold Budget Days',
+						value: 'time_sold_budget_days',
+						description: 'Sold time budget in days',
+					},
+					{
+						name: 'Time Sold Proposal Days',
+						value: 'time_sold_proposal_days',
+						description: 'Sold time from the proposal in days',
+					},
+					{ name: 'Time Spent Amount', value: 'time_spent_amount' },
+					{ name: 'Time Spent Days', value: 'time_spent_days', description: 'Time spent in days' },
+					{
+						name: 'Time Spent End Project Amount',
+						value: 'time_spent_end_project_amount',
+						description: 'Time spent amount at end of project',
+					},
+					{ name: 'Turnover', value: 'turnover', description: 'Turnover (revenue)' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

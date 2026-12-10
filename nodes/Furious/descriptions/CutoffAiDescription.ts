@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Cutoff AI module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const cutoffAiOperations: INodeProperties[] = [
@@ -25,25 +25,6 @@ export const cutoffAiOperations: INodeProperties[] = [
 ];
 
 export const cutoffAiFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['cutoffAi'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Analysis', value: 'analysis' },
-			{ name: 'Cutoff Type', value: 'cutoff_type' },
-			{ name: 'Date', value: 'date' },
-			{ name: 'Date From', value: 'date_from', description: 'From date' },
-			{ name: 'Date To', value: 'date_to', description: 'To date' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'Lang', value: 'lang', description: 'Language' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -139,12 +120,21 @@ export const cutoffAiFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Analysis', value: 'analysis' },
+					{ name: 'Cutoff Type', value: 'cutoff_type' },
+					{ name: 'Date', value: 'date' },
+					{ name: 'Date From', value: 'date_from', description: 'From date' },
+					{ name: 'Date To', value: 'date_to', description: 'To date' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'Lang', value: 'lang', description: 'Language' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

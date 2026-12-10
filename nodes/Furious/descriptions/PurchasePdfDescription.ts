@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Purchase PDF module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const purchasePdfOperations: INodeProperties[] = [
@@ -25,25 +25,6 @@ export const purchasePdfOperations: INodeProperties[] = [
 ];
 
 export const purchasePdfFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['purchasePdf'], operation: ['search'] },
-		},
-		options: [
-			{
-				name: 'Attachments',
-				value: 'attachments',
-				description: 'Array of Base64-encoded attachments, to be converted back',
-			},
-			{ name: 'ID', value: 'id' },
-			{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -143,12 +124,21 @@ export const purchasePdfFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Attachments',
+						value: 'attachments',
+						description: 'Array of Base64-encoded attachments, to be converted back',
+					},
+					{ name: 'ID', value: 'id' },
+					{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

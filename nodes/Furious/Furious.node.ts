@@ -28,7 +28,7 @@ const resourceOptions: INodePropertyOptions[] = [...furiousResourceOptions].sort
 	a.name.localeCompare(b.name),
 );
 // Must stay LAST: n8n core appends its own non-functional 'Custom API Call'
-// stub to any resource options list that does not already end with one —
+// stub to any resource options list that does not already end with one -
 // keeping our real implementation last prevents a duplicate entry.
 resourceOptions.push({ name: 'Custom API Call', value: 'custom' });
 
@@ -42,7 +42,7 @@ function parseJsonParameter(
 	parameterName: string,
 	itemIndex: number,
 ): IDataObject | IDataObject[] {
-	const raw = this.getNodeParameter(parameterName, itemIndex);
+	const raw = this.getNodeParameter(parameterName, itemIndex, '');
 	if (typeof raw === 'object' && raw !== null) {
 		return raw as IDataObject | IDataObject[];
 	}
@@ -81,12 +81,9 @@ export class Furious implements INodeType {
 				'Reads and writes Furious Squad ERP data on a self-hosted instance: CRM clients and opportunities, proposals, projects, invoices, purchases, time entries and HR records. Use Get Many with Filters to look records up; Create and Update accept a single record or a batch.',
 			relatedNodes: [
 				{
-					nodeType: 'n8n-nodes-furious.furiousPollingTrigger',
-					relationHint: 'Starts a workflow when Furious records are created or updated',
-				},
-				{
 					nodeType: 'n8n-nodes-furious.furiousTrigger',
-					relationHint: 'Starts a workflow from a Furious webhook event',
+					relationHint:
+						'Starts a workflow when Furious records are created or updated, or from a Furious webhook event',
 				},
 			],
 		},
@@ -153,7 +150,10 @@ export class Furious implements INodeType {
 				if (resource === 'custom') {
 					const method = this.getNodeParameter('method', i) as IHttpRequestMethods;
 					const endpoint = this.getNodeParameter('endpoint', i) as string;
-					const qs = parseJsonParameter.call(this, 'queryParametersJson', i);
+					const qs =
+						method === 'GET'
+							? parseJsonParameter.call(this, 'queryParametersJson', i)
+							: parseJsonParameter.call(this, 'customOptions.queryParametersJson', i);
 					if (Array.isArray(qs)) {
 						throw new NodeOperationError(
 							this.getNode(),
@@ -216,9 +216,6 @@ export class Furious implements INodeType {
 							);
 						}
 
-						const returnFields = this.getNodeParameter('returnFields', i, []) as string[];
-						const fields = returnFields.length > 0 ? returnFields : searchMeta.fields;
-
 						const filtersCollection = this.getNodeParameter('filters', i, {}) as {
 							conditions?: Array<{
 								field: string;
@@ -243,15 +240,17 @@ export class Furious implements INodeType {
 						) {
 							throw new NodeOperationError(
 								this.getNode(),
-								`The Furious API requires a filter on "${mandatoryFilter}" for this resource — add it under Filters`,
+								`The Furious API requires a filter on "${mandatoryFilter}" for this resource - add it under Filters`,
 								{ itemIndex: i },
 							);
 						}
 
 						const searchOptions = this.getNodeParameter('searchOptions', i, {}) as {
-							offset?: number;
+							returnFields?: string[];
 							sort?: { rules?: Array<{ field: string; direction: 'asc' | 'desc' }> };
 						};
+						const returnFields = searchOptions.returnFields ?? [];
+						const fields = returnFields.length > 0 ? returnFields : searchMeta.fields;
 						const sort: FuriousSearchSort[] = (searchOptions.sort?.rules ?? []).map((rule) => ({
 							field: rule.field,
 							direction: rule.direction,
@@ -268,7 +267,6 @@ export class Furious implements INodeType {
 								fields,
 								filters,
 								sort,
-								offset: searchOptions.offset,
 							},
 							returnAll,
 							limit,
@@ -294,7 +292,7 @@ export class Furious implements INodeType {
 					continue;
 				}
 				// Errors reaching this point were already wrapped in NodeApiError /
-				// NodeOperationError by the layers below — rethrow as-is
+				// NodeOperationError by the layers below - rethrow as-is
 				const wrapped = error;
 				throw wrapped;
 			}

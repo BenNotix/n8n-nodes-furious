@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Post-It module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const postitOperations: INodeProperties[] = [
@@ -272,36 +272,6 @@ export const postitFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['postit'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Assigned To', value: 'assigned_to' },
-			{ name: 'Author', value: 'author' },
-			{
-				name: 'Company ID',
-				value: 'company_id',
-				description: 'Filter tasks by company ID through the related items',
-			},
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Date', value: 'date', description: 'Post-it date' },
-			{ name: 'ID', value: 'id', description: 'Post-it ID' },
-			{ name: 'ID Item', value: 'id_item', description: 'Item ID' },
-			{ name: 'Invoice System ID', value: 'invoice_system_id' },
-			{ name: 'Label', value: 'libelle', description: 'Post-it title' },
-			{ name: 'Opportunity ID', value: 'opportunity_id' },
-			{ name: 'Status', value: 'status', description: 'Post-it status' },
-			{ name: 'Tags', value: 'tags' },
-			{ name: 'Tagslist', value: 'tagslist', description: 'List of tags' },
-			{ name: 'Type', value: 'type', description: 'Post-it type' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -422,12 +392,32 @@ export const postitFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Assigned To', value: 'assigned_to' },
+					{ name: 'Author', value: 'author' },
+					{
+						name: 'Company ID',
+						value: 'company_id',
+						description: 'Filter tasks by company ID through the related items',
+					},
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Date', value: 'date', description: 'Post-it date' },
+					{ name: 'ID', value: 'id', description: 'Post-it ID' },
+					{ name: 'ID Item', value: 'id_item', description: 'Item ID' },
+					{ name: 'Invoice System ID', value: 'invoice_system_id' },
+					{ name: 'Label', value: 'libelle', description: 'Post-it title' },
+					{ name: 'Opportunity ID', value: 'opportunity_id' },
+					{ name: 'Status', value: 'status', description: 'Post-it status' },
+					{ name: 'Tags', value: 'tags' },
+					{ name: 'Tagslist', value: 'tagslist', description: 'List of tags' },
+					{ name: 'Type', value: 'type', description: 'Post-it type' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

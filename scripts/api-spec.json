@@ -1136,7 +1136,7 @@
      ]
     }
    },
-   "notes": "Multibatch supported (create/update/search). custom_fields: 'Possible fields: (mtier | expertises | univers | source | subsource)'; doc adds: 'For multiple-selection custom fields, you can pass a string or an array: \"ma_value\" | [ \"value1\", \"value2\" ]'. Sample body shows custom_fields as array of {name, value} objects. by_entity fields take arrays of {entity_slug: value} objects, e.g. [{\"my_entity\":\"sales code\"},{\"my_entity_2\":\"sales code\"}]. Enum slugs appear with accents dropped by PDF extraction (fournisseurs_socit, beaut, evnement) — kept verbatim. Update table has no Obligatoire (required) column: only id required; note update field list omits 'siren' (create has both siren and siret, update only siret/siren_suffixe). Search field 'country' row description was overlapped by page-break header; reconstructed as 'Pays' (Country) (type string, example FR, filterable yes). Create 'phone' row similarly overlapped, reconstructed as 'Tel' (Phone). Error response mentions id returned 'Only if the CRM already exists'."
+   "notes": "Multibatch supported (create/update/search). custom_fields: 'Possible fields: (mtier | expertises | univers | source | subsource)'; doc adds: 'For multiple-selection custom fields, you can pass a string or an array: \"ma_value\" | [ \"value1\", \"value2\" ]'. Sample body shows custom_fields as array of {name, value} objects. by_entity fields take arrays of {entity_slug: value} objects, e.g. [{\"my_entity\":\"sales code\"},{\"my_entity_2\":\"sales code\"}]. Enum slugs appear with accents dropped by PDF extraction (fournisseurs_socit, beaut, evnement) - kept verbatim. Update table has no Obligatoire (required) column: only id required; note update field list omits 'siren' (create has both siren and siret, update only siret/siren_suffixe). Search field 'country' row description was overlapped by page-break header; reconstructed as 'Pays' (Country) (type string, example FR, filterable yes). Create 'phone' row similarly overlapped, reconstructed as 'Tel' (Phone). Error response mentions id returned 'Only if the CRM already exists'."
   },
   {
    "title": "CRM HISTORIQUE API",
@@ -1451,7 +1451,7 @@
      ]
     }
    },
-   "notes": "No update operation documented. user_id create row was overlapped by a page-break header ('user_id / ID utilisateur / integer / Oui') — reconstructed; required=Oui confirmed by its position among required fields. Search 'content' row also overlapped ('content / Contenu / string / My content / Oui') — reconstructed. Multibatch supported."
+   "notes": "No update operation documented. user_id create row was overlapped by a page-break header ('user_id / ID utilisateur / integer / Oui') - reconstructed; required=Oui confirmed by its position among required fields. Search 'content' row also overlapped ('content / Contenu / string / My content / Oui') - reconstructed. Multibatch supported."
   },
   {
    "title": "CUTOFF PIPE CRM API",
@@ -7720,7 +7720,7 @@
      ]
     }
    },
-   "notes": "The search table spells the field 'projet_todo_id' (French spelling) while create/update use 'project_todo_id' — kept verbatim. is_done description reads 'fini ( O | 1 ) (default: 0)' in the doc (likely '0 | 1'); typed boolean on create/update but integer in search."
+   "notes": "The search table spells the field 'projet_todo_id' (French spelling) while create/update use 'project_todo_id' - kept verbatim. is_done description reads 'fini ( O | 1 ) (default: 0)' in the doc (likely '0 | 1'); typed boolean on create/update but integer in search."
   },
   {
    "title": "TODO COMMENTAIRE API",
@@ -8340,7 +8340,7 @@
      ]
     }
    },
-   "notes": "Endpoint /api/v2/sprint/. Also has a DELETE delete operation (field: id, 'Index of the element to delete, required', integer) — included under operations.delete. Multibatch supported. On update, tag array replaces all existing tags. project_rate_card_id on create: use -1 for 'not sold'. Update table has no Required column; only id is required."
+   "notes": "Endpoint /api/v2/sprint/. Also has a DELETE delete operation (field: id, 'Index of the element to delete, required', integer) - included under operations.delete. Multibatch supported. On update, tag array replaces all existing tags. project_rate_card_id on create: use -1 for 'not sold'. Update table has no Required column; only id is required."
   },
   {
    "title": "TEMPS EXTERNE API",
@@ -13717,7 +13717,7 @@
      ]
     }
    },
-   "notes": "Module has a DELETE delete operation (Method DELETE, Action delete, only field: id). The search table's 'Nom' row was not visible in the PDF extraction; searchEntity 'Faq' is inferred from the /api/v2/faq/ endpoint and Furious GraphQL naming (searchByFaq). Update/search/delete pages show endpoint printed as https://your-instance.furious-squad.com/api/faq/ (without v2) while create shows /api/v2/faq/ — likely a rendering truncation, path kept as faq."
+   "notes": "Module has a DELETE delete operation (Method DELETE, Action delete, only field: id). The search table's 'Nom' row was not visible in the PDF extraction; searchEntity 'Faq' is inferred from the /api/v2/faq/ endpoint and Furious GraphQL naming (searchByFaq). Update/search/delete pages show endpoint printed as https://your-instance.furious-squad.com/api/faq/ (without v2) while create shows /api/v2/faq/ - likely a rendering truncation, path kept as faq."
   },
   {
    "title": "BUSINESS UNIT API",
@@ -14931,7 +14931,7 @@
      ]
     }
    },
-   "notes": "This module also has a DELETE delete operation (Method: DELETE, Action: delete, single required field id) — included under operations.delete even though the requested schema only listed create/update/search. Update field table has no Obligatoire column; only id is required."
+   "notes": "This module also has a DELETE delete operation (Method: DELETE, Action: delete, single required field id) - included under operations.delete even though the requested schema only listed create/update/search. Update field table has no Obligatoire column; only id is required."
   },
   {
    "title": "RéSERVATION éQUIPEMENT/SALLE API",
@@ -15234,7 +15234,7 @@
      ]
     }
    },
-   "notes": "This module also has a DELETE delete operation (Method: DELETE, Action: delete, single required field id) — included under operations.delete. Update field table has no Obligatoire column; only id is required. The search field 'relation_type' row was overlapped with the table header in PDF extraction; name/type reconstructed conservatively (relation_type | Type relation | string | project | Oui). Request body samples use relation_type value \"project\" while the create/update description says ( projet | devis )."
+   "notes": "This module also has a DELETE delete operation (Method: DELETE, Action: delete, single required field id) - included under operations.delete. Update field table has no Obligatoire column; only id is required. The search field 'relation_type' row was overlapped with the table header in PDF extraction; name/type reconstructed conservatively (relation_type | Type relation | string | project | Oui). Request body samples use relation_type value \"project\" while the create/update description says ( projet | devis )."
   },
   {
    "title": "ÉQUIPEMENT, MATéRIEL & SALLES API",
@@ -15641,14 +15641,14 @@
       },
       {
        "name": "month",
-       "description": "Month (mutually exclusive with \"id\" — must be provided with \"year\" when \"id\" is absent)",
+       "description": "Month (mutually exclusive with \"id\" - must be provided with \"year\" when \"id\" is absent)",
        "type": "integer",
        "example": "7",
        "filterable": true
       },
       {
        "name": "year",
-       "description": "Year (mutually exclusive with \"id\" — must be provided with \"month\" when \"id\" is absent)",
+       "description": "Year (mutually exclusive with \"id\" - must be provided with \"month\" when \"id\" is absent)",
        "type": "integer",
        "example": "2026",
        "filterable": true
@@ -15886,7 +15886,7 @@
      ]
     }
    },
-   "notes": "The Filtrable cell for currency_from reads 'Oui Obligatoire' — currency_from is a mandatory filter for this search."
+   "notes": "The Filtrable cell for currency_from reads 'Oui Obligatoire' - currency_from is a mandatory filter for this search."
   },
   {
    "title": "TAXE API",

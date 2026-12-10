@@ -186,7 +186,7 @@ function pascalCase(kebab) {
 /**
  * Field names whose Title Case rendering needs a hand-written English label
  * (word order or meaning differs from a word-by-word translation). Labels
- * only — the parameter `name` always stays the raw API field.
+ * only - the parameter `name` always stays the raw API field.
  */
 const FIELD_DISPLAY_OVERRIDES = {
 	type_achat: 'Purchase Type',
@@ -289,16 +289,20 @@ function cleanDescription(text) {
 	return clean;
 }
 
-/** n8n lint: multi-sentence descriptions must end with a period. */
+/**
+ * n8n lint: multi-sentence descriptions must end with a period. Sentences are
+ * counted the way the lint rule counts them: split on ". " once "e.g." is removed.
+ */
 function finishDescription(description) {
-	if (/[.!?] /.test(description) && !/[.!?]$/.test(description)) {
+	const sentences = description.replace('e.g.', '').split('. ').length;
+	if (sentences > 1 && !/[.!?]$/.test(description)) {
 		return `${description}.`;
 	}
 	return description;
 }
 
 function isNumberType(type) {
-	// Booleans are documented as 0|1 in the request samples — expose them as
+	// Booleans are documented as 0|1 in the request samples - expose them as
 	// number properties so the API receives the documented unquoted values
 	return /^(integer|float|int|double|bool)/.test(String(type ?? '').trim());
 }
@@ -480,7 +484,7 @@ ${options.join(',\n')}
 }`;
 }
 
-/** "a client" but "an invoice" — and "a user" (consonant sound). */
+/** "a client" but "an invoice" - and "a user" (consonant sound). */
 function withArticle(noun) {
 	return `${/^[aeiou]/i.test(noun) && !/^user\b/i.test(noun) ? 'an' : 'a'} ${noun}`;
 }
@@ -601,19 +605,6 @@ default: ${s(availableOps[0])},
 		const returnFieldOptions = sortedFields.map((field) =>
 			fieldOptionLiteral(field, { withDescription: true }),
 		);
-		fieldProperties.push(`{
-displayName: 'Fields to Return',
-name: 'returnFields',
-type: 'multiOptions',
-displayOptions: {
-show: { resource: [${s(resource)}], operation: ['search'] },
-},
-options: [
-${returnFieldOptions.join(',\n')}
-],
-default: [],
-description: 'Fields to include in the results. Leave empty to return all documented fields.',
-}`);
 
 		const sortedFilterable = sortByDisplayName(filterable);
 		if (sortedFilterable.length > 0) {
@@ -734,12 +725,14 @@ show: { resource: [${s(resource)}], operation: ['search'] },
 },
 options: [
 {
-displayName: 'Offset',
-name: 'offset',
-type: 'number',
-typeOptions: { minValue: 0 },
-default: 0,
-description: 'Number of results to skip from the start',
+displayName: 'Fields to Return',
+name: 'returnFields',
+type: 'multiOptions',
+options: [
+${returnFieldOptions.join(',\n')}
+],
+default: [],
+description: 'Fields to include in the results. Leave empty to return all documented fields.',
 },
 {
 displayName: 'Sort',
@@ -788,7 +781,7 @@ default: 'asc',
 	const fieldsExport = `${resource}Fields`;
 	const banner = `// This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (${displayName} module).
-// Do not edit by hand — update the spec and re-run \`npm run generate\`.`;
+// Do not edit by hand - update the spec and re-run \`npm run generate\`.`;
 	const content = `${banner}
 import type { INodeProperties } from 'n8n-workflow';
 

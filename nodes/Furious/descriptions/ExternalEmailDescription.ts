@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (External Email module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const externalEmailOperations: INodeProperties[] = [
@@ -25,32 +25,6 @@ export const externalEmailOperations: INodeProperties[] = [
 ];
 
 export const externalEmailFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['externalEmail'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Attachment', value: 'attachment', description: 'PDF content encoded in Base64' },
-			{ name: 'Author', value: 'author' },
-			{ name: 'Content', value: 'content' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Recipient', value: 'recipient' },
-			{
-				name: 'Reference',
-				value: 'reference',
-				description: 'Reference (e.g. proposal ID or invoice system ID)',
-			},
-			{ name: 'Send Date', value: 'send_date', description: 'Date' },
-			{ name: 'Subject', value: 'subject' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'URL', value: 'url' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -151,12 +125,28 @@ export const externalEmailFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Attachment', value: 'attachment', description: 'PDF content encoded in Base64' },
+					{ name: 'Author', value: 'author' },
+					{ name: 'Content', value: 'content' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Recipient', value: 'recipient' },
+					{
+						name: 'Reference',
+						value: 'reference',
+						description: 'Reference (e.g. proposal ID or invoice system ID)',
+					},
+					{ name: 'Send Date', value: 'send_date', description: 'Date' },
+					{ name: 'Subject', value: 'subject' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'URL', value: 'url' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

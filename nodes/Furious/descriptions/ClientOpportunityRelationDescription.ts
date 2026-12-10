@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Opportunity Relation module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const clientOpportunityRelationOperations: INodeProperties[] = [
@@ -25,32 +25,6 @@ export const clientOpportunityRelationOperations: INodeProperties[] = [
 ];
 
 export const clientOpportunityRelationFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['clientOpportunityRelation'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Archived', value: 'archived', description: 'Archived (0 | 1)' },
-			{ name: 'Archived Tags', value: 'archived_tags' },
-			{ name: 'Budget', value: 'budget' },
-			{ name: 'Count On Total', value: 'count_on_total', description: 'Count in total (0 | 1)' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Daily Cost', value: 'daily_cost' },
-			{ name: 'Date End', value: 'date_end', description: 'End date' },
-			{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-			{ name: 'Opportunity ID', value: 'opportunity_id' },
-			{ name: 'Quantity', value: 'quantity' },
-			{ name: 'Relation ID', value: 'relation_id' },
-			{ name: 'Relation Type', value: 'relation_type' },
-			{ name: 'Skill Rate', value: 'skill_rate' },
-			{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -156,12 +130,32 @@ export const clientOpportunityRelationFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Archived', value: 'archived', description: 'Archived (0 | 1)' },
+					{ name: 'Archived Tags', value: 'archived_tags' },
+					{ name: 'Budget', value: 'budget' },
+					{
+						name: 'Count On Total',
+						value: 'count_on_total',
+						description: 'Count in total (0 | 1)',
+					},
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Daily Cost', value: 'daily_cost' },
+					{ name: 'Date End', value: 'date_end', description: 'End date' },
+					{ name: 'Date Start', value: 'date_start', description: 'Start date' },
+					{ name: 'Opportunity ID', value: 'opportunity_id' },
+					{ name: 'Quantity', value: 'quantity' },
+					{ name: 'Relation ID', value: 'relation_id' },
+					{ name: 'Relation Type', value: 'relation_type' },
+					{ name: 'Skill Rate', value: 'skill_rate' },
+					{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

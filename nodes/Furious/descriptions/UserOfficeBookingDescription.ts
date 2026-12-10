@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Desk Booking module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const userOfficeBookingOperations: INodeProperties[] = [
@@ -25,35 +25,6 @@ export const userOfficeBookingOperations: INodeProperties[] = [
 ];
 
 export const userOfficeBookingFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['userOfficeBooking'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
-			{ name: 'Date End', value: 'date_end', description: 'End date' },
-			{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-			{ name: 'Entity', value: 'entite' },
-			{
-				name: 'Half Day',
-				value: 'half_day',
-				description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
-			},
-			{ name: 'ID', value: 'id' },
-			{ name: 'Office', value: 'office' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'Updated By', value: 'updated_by', description: 'Updated by user ID' },
-			{ name: 'User ID', value: 'user_id' },
-			{ name: 'User Pseudo', value: 'user_pseudo' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -159,12 +130,31 @@ export const userOfficeBookingFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
+					{ name: 'Date End', value: 'date_end', description: 'End date' },
+					{ name: 'Date Start', value: 'date_start', description: 'Start date' },
+					{ name: 'Entity', value: 'entite' },
+					{
+						name: 'Half Day',
+						value: 'half_day',
+						description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
+					},
+					{ name: 'ID', value: 'id' },
+					{ name: 'Office', value: 'office' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'Updated By', value: 'updated_by', description: 'Updated by user ID' },
+					{ name: 'User ID', value: 'user_id' },
+					{ name: 'User Pseudo', value: 'user_pseudo' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

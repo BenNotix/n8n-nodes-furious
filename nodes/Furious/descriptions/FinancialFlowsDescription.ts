@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Financial Flow module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const financialFlowsOperations: INodeProperties[] = [
@@ -25,30 +25,6 @@ export const financialFlowsOperations: INodeProperties[] = [
 ];
 
 export const financialFlowsFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['financialFlows'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Author', value: 'author' },
-			{ name: 'Cost Type ID', value: 'cost_type_id' },
-			{ name: 'Credit', value: 'credit' },
-			{ name: 'Date Creation', value: 'date_creation', description: 'Creation date' },
-			{ name: 'Date End', value: 'date_end', description: 'End date' },
-			{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-			{ name: 'Debit', value: 'debit' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'Frequency', value: 'frequency' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Is Active', value: 'is_active' },
-			{ name: 'Label', value: 'label' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -149,12 +125,26 @@ export const financialFlowsFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Author', value: 'author' },
+					{ name: 'Cost Type ID', value: 'cost_type_id' },
+					{ name: 'Credit', value: 'credit' },
+					{ name: 'Date Creation', value: 'date_creation', description: 'Creation date' },
+					{ name: 'Date End', value: 'date_end', description: 'End date' },
+					{ name: 'Date Start', value: 'date_start', description: 'Start date' },
+					{ name: 'Debit', value: 'debit' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'Frequency', value: 'frequency' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Is Active', value: 'is_active' },
+					{ name: 'Label', value: 'label' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

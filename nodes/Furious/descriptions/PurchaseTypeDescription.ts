@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Purchase Type module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const purchaseTypeOperations: INodeProperties[] = [
@@ -25,68 +25,6 @@ export const purchaseTypeOperations: INodeProperties[] = [
 ];
 
 export const purchaseTypeFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['purchaseType'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Account Code', value: 'account_code', description: 'Accounting code' },
-			{ name: 'Account Code Eu', value: 'account_code_eu', description: 'EU accounting code' },
-			{
-				name: 'Account Code Inter',
-				value: 'account_code_inter',
-				description: 'Non-EU accounting code',
-			},
-			{
-				name: 'Accounting Code Suppliers Accounts',
-				value: 'accounting_code_suppliers_accounts',
-				description: 'Accounting code for supplier accounts',
-			},
-			{
-				name: 'Accounting Export Code Credit',
-				value: 'accounting_export_code_credit',
-				description: 'Accounting export tax code (credit)',
-			},
-			{
-				name: 'Accounting Export Code Debit',
-				value: 'accounting_export_code_debit',
-				description: 'Accounting export tax code (debit)',
-			},
-			{
-				name: 'Auxiliary Code Export Tax',
-				value: 'auxiliary_code_export_tax',
-				description: 'Auxiliary tax code (export)',
-			},
-			{ name: 'Category', value: 'category' },
-			{ name: 'Charge Rate', value: 'charge_rate', description: 'Charge rate to apply' },
-			{ name: 'Code', value: 'code', description: 'Purchase code' },
-			{
-				name: 'Disable',
-				value: 'disable',
-				description: 'Disable from the purchase creation list?',
-			},
-			{
-				name: 'Disable Expense Reports',
-				value: 'disable_ndf',
-				description: 'Disable for expense reports?',
-			},
-			{ name: 'Entity', value: 'entity', description: 'Legal entity' },
-			{
-				name: 'Exclude From Exports',
-				value: 'exclude_from_exports',
-				description: 'Exclude from exports?',
-			},
-			{ name: 'Name', value: 'name' },
-			{ name: 'Project ID', value: 'project_id', description: 'Associated project' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'VAT Rate', value: 'vat_rate', description: 'VAT (%)' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -228,12 +166,64 @@ export const purchaseTypeFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Account Code', value: 'account_code', description: 'Accounting code' },
+					{ name: 'Account Code Eu', value: 'account_code_eu', description: 'EU accounting code' },
+					{
+						name: 'Account Code Inter',
+						value: 'account_code_inter',
+						description: 'Non-EU accounting code',
+					},
+					{
+						name: 'Accounting Code Suppliers Accounts',
+						value: 'accounting_code_suppliers_accounts',
+						description: 'Accounting code for supplier accounts',
+					},
+					{
+						name: 'Accounting Export Code Credit',
+						value: 'accounting_export_code_credit',
+						description: 'Accounting export tax code (credit)',
+					},
+					{
+						name: 'Accounting Export Code Debit',
+						value: 'accounting_export_code_debit',
+						description: 'Accounting export tax code (debit)',
+					},
+					{
+						name: 'Auxiliary Code Export Tax',
+						value: 'auxiliary_code_export_tax',
+						description: 'Auxiliary tax code (export)',
+					},
+					{ name: 'Category', value: 'category' },
+					{ name: 'Charge Rate', value: 'charge_rate', description: 'Charge rate to apply' },
+					{ name: 'Code', value: 'code', description: 'Purchase code' },
+					{
+						name: 'Disable',
+						value: 'disable',
+						description: 'Disable from the purchase creation list?',
+					},
+					{
+						name: 'Disable Expense Reports',
+						value: 'disable_ndf',
+						description: 'Disable for expense reports?',
+					},
+					{ name: 'Entity', value: 'entity', description: 'Legal entity' },
+					{
+						name: 'Exclude From Exports',
+						value: 'exclude_from_exports',
+						description: 'Exclude from exports?',
+					},
+					{ name: 'Name', value: 'name' },
+					{ name: 'Project ID', value: 'project_id', description: 'Associated project' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'VAT Rate', value: 'vat_rate', description: 'VAT (%)' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

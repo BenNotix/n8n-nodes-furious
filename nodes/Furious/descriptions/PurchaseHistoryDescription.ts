@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Purchase History module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const purchaseHistoryOperations: INodeProperties[] = [
@@ -125,26 +125,6 @@ export const purchaseHistoryFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['purchaseHistory'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Author', value: 'author' },
-			{ name: 'Date', value: 'date' },
-			{ name: 'Detail', value: 'detail' },
-			{ name: 'Previous Cost', value: 'previous_cost' },
-			{ name: 'Project ID', value: 'project_id' },
-			{ name: 'Purchase ID', value: 'purchase_id' },
-			{ name: 'Related To', value: 'related_to' },
-			{ name: 'Type', value: 'type' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -240,12 +220,22 @@ export const purchaseHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Author', value: 'author' },
+					{ name: 'Date', value: 'date' },
+					{ name: 'Detail', value: 'detail' },
+					{ name: 'Previous Cost', value: 'previous_cost' },
+					{ name: 'Project ID', value: 'project_id' },
+					{ name: 'Purchase ID', value: 'purchase_id' },
+					{ name: 'Related To', value: 'related_to' },
+					{ name: 'Type', value: 'type' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

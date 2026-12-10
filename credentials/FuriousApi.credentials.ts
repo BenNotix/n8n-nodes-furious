@@ -7,6 +7,7 @@ import type {
 	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
+import { UserError } from 'n8n-workflow';
 
 export class FuriousApi implements ICredentialType {
 	name = 'furiousApi';
@@ -29,13 +30,6 @@ export class FuriousApi implements ICredentialType {
 			default: '',
 		},
 		{
-			displayName:
-				'Use a Furious API user. Its permissions determine which modules the node can read and write. The token is fetched and renewed automatically.',
-			name: 'notice',
-			type: 'notice',
-			default: '',
-		},
-		{
 			displayName: 'Instance URL',
 			name: 'baseUrl',
 			type: 'string',
@@ -50,7 +44,8 @@ export class FuriousApi implements ICredentialType {
 			type: 'string',
 			required: true,
 			default: '',
-			description: 'Username of the Furious API user',
+			description:
+				'Username of a Furious API user. Its permissions decide which modules the node can read and write.',
 		},
 		{
 			displayName: 'Password',
@@ -86,7 +81,7 @@ export class FuriousApi implements ICredentialType {
 			const message = Array.isArray(response.message)
 				? response.message.join(', ')
 				: (response.message ?? 'no token returned');
-			throw new Error(`Furious authentication failed: ${message}`);
+			throw new UserError(`Furious authentication failed: ${message}`);
 		}
 		return { sessionToken: response.token };
 	}

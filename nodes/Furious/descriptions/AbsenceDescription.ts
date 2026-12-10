@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Absence module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const absenceOperations: INodeProperties[] = [
@@ -241,44 +241,6 @@ export const absenceFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['absence'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'API ID', value: 'api_id', description: 'Absence API ID' },
-			{ name: 'Code Export', value: 'code_export', description: 'Export code' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Employee Number', value: 'matricule' },
-			{ name: 'End Date', value: 'end_date' },
-			{ name: 'Firstname', value: 'firstname', description: 'First name' },
-			{
-				name: 'Half Day',
-				value: 'half_day',
-				description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
-			},
-			{ name: 'Hr Detail', value: 'hr_detail' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Last Export', value: 'last_export' },
-			{ name: 'Lastname', value: 'lastname', description: 'Last name' },
-			{ name: 'Pseudo', value: 'pseudo' },
-			{ name: 'Start Date', value: 'start_date' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Time', value: 'time', description: 'Time (days)' },
-			{ name: 'Time In Hours', value: 'time_in_hours', description: 'Time (hours)' },
-			{
-				name: 'Type',
-				value: 'type',
-				description: 'Absence type slug, as configured in your instance',
-			},
-			{ name: 'User Status', value: 'user_status' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -391,12 +353,40 @@ export const absenceFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'API ID', value: 'api_id', description: 'Absence API ID' },
+					{ name: 'Code Export', value: 'code_export', description: 'Export code' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Employee Number', value: 'matricule' },
+					{ name: 'End Date', value: 'end_date' },
+					{ name: 'Firstname', value: 'firstname', description: 'First name' },
+					{
+						name: 'Half Day',
+						value: 'half_day',
+						description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
+					},
+					{ name: 'Hr Detail', value: 'hr_detail' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Last Export', value: 'last_export' },
+					{ name: 'Lastname', value: 'lastname', description: 'Last name' },
+					{ name: 'Pseudo', value: 'pseudo' },
+					{ name: 'Start Date', value: 'start_date' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Time', value: 'time', description: 'Time (days)' },
+					{ name: 'Time In Hours', value: 'time_in_hours', description: 'Time (hours)' },
+					{
+						name: 'Type',
+						value: 'type',
+						description: 'Absence type slug, as configured in your instance',
+					},
+					{ name: 'User Status', value: 'user_status' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

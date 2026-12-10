@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Project Rate Card module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const projectRateCardOperations: INodeProperties[] = [
@@ -381,52 +381,6 @@ export const projectRateCardFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['projectRateCard'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Advancement', value: 'advancement', description: 'Progress' },
-			{ name: 'Amount', value: 'amount' },
-			{ name: 'Assign To Skill', value: 'assign_to_skill', description: 'Assigned to skills' },
-			{ name: 'Assign To User', value: 'assign_to_user', description: 'Assigned to users' },
-			{ name: 'BU ID', value: 'bu_id', description: 'Business unit ID' },
-			{ name: 'Category', value: 'category' },
-			{ name: 'CJM', value: 'cjm', description: 'Average daily cost' },
-			{ name: 'Contact ID', value: 'contact_id' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Description', value: 'description' },
-			{ name: 'Discount', value: 'discount' },
-			{ name: 'End Date', value: 'end_date' },
-			{ name: 'Exclude From Purchase', value: 'exclude_from_purchase' },
-			{
-				name: 'Exclude From Sprint',
-				value: 'exclude_from_sprint',
-				description: 'Exclude from time entries',
-			},
-			{ name: 'ID', value: 'id' },
-			{ name: 'Last Update', value: 'last_update', description: 'Last update date' },
-			{ name: 'Project ID', value: 'project_id' },
-			{ name: 'Project Title', value: 'project_title' },
-			{
-				name: 'Proposal Rate Card ID',
-				value: 'proposal_rate_card_id',
-				description: 'ID of the original rate card on the proposal',
-			},
-			{ name: 'Quantity', value: 'quantity' },
-			{ name: 'Rate Card Row Label', value: 'rate_card_row_label', description: 'Rate card label' },
-			{ name: 'Start Date', value: 'start_date' },
-			{ name: 'Sub Category', value: 'sub_category', description: 'Subcategory' },
-			{ name: 'Tags', value: 'tags' },
-			{ name: 'Transfer Price', value: 'transfer_price' },
-			{ name: 'Unit Type', value: 'unit_type', description: 'Unit' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -556,12 +510,52 @@ export const projectRateCardFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Advancement', value: 'advancement', description: 'Progress' },
+					{ name: 'Amount', value: 'amount' },
+					{ name: 'Assign To Skill', value: 'assign_to_skill', description: 'Assigned to skills' },
+					{ name: 'Assign To User', value: 'assign_to_user', description: 'Assigned to users' },
+					{ name: 'BU ID', value: 'bu_id', description: 'Business unit ID' },
+					{ name: 'Category', value: 'category' },
+					{ name: 'CJM', value: 'cjm', description: 'Average daily cost' },
+					{ name: 'Contact ID', value: 'contact_id' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Description', value: 'description' },
+					{ name: 'Discount', value: 'discount' },
+					{ name: 'End Date', value: 'end_date' },
+					{ name: 'Exclude From Purchase', value: 'exclude_from_purchase' },
+					{
+						name: 'Exclude From Sprint',
+						value: 'exclude_from_sprint',
+						description: 'Exclude from time entries',
+					},
+					{ name: 'ID', value: 'id' },
+					{ name: 'Last Update', value: 'last_update', description: 'Last update date' },
+					{ name: 'Project ID', value: 'project_id' },
+					{ name: 'Project Title', value: 'project_title' },
+					{
+						name: 'Proposal Rate Card ID',
+						value: 'proposal_rate_card_id',
+						description: 'ID of the original rate card on the proposal',
+					},
+					{ name: 'Quantity', value: 'quantity' },
+					{
+						name: 'Rate Card Row Label',
+						value: 'rate_card_row_label',
+						description: 'Rate card label',
+					},
+					{ name: 'Start Date', value: 'start_date' },
+					{ name: 'Sub Category', value: 'sub_category', description: 'Subcategory' },
+					{ name: 'Tags', value: 'tags' },
+					{ name: 'Transfer Price', value: 'transfer_price' },
+					{ name: 'Unit Type', value: 'unit_type', description: 'Unit' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

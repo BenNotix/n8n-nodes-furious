@@ -59,12 +59,14 @@ export const customApiCallFields: INodeProperties[] = [
 		displayName: 'Query Parameters',
 		name: 'queryParametersJson',
 		type: 'json',
+		required: true,
 		default: '{}',
 		description:
 			'Query parameters as a JSON object, e.g. {"query": "{Clients(limit:5){lastname}}"}',
 		displayOptions: {
 			show: {
 				resource: ['custom'],
+				method: ['GET'],
 			},
 		},
 	},
@@ -72,6 +74,7 @@ export const customApiCallFields: INodeProperties[] = [
 		displayName: 'Body',
 		name: 'bodyJson',
 		type: 'json',
+		required: true,
 		default: '{}',
 		description:
 			'Request body as a JSON object, e.g. {"action": "create", "data": {"company": "ACME", "country": "FR"}}',
@@ -81,5 +84,27 @@ export const customApiCallFields: INodeProperties[] = [
 				method: ['DELETE', 'POST', 'PUT'],
 			},
 		},
+	},
+	{
+		displayName: 'Options',
+		name: 'customOptions',
+		type: 'collection',
+		placeholder: 'Add option',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['custom'],
+				method: ['DELETE', 'POST', 'PUT'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Query Parameters',
+				name: 'queryParametersJson',
+				type: 'json',
+				default: '{}',
+				description: 'Query parameters as a JSON object',
+			},
+		],
 	},
 ];

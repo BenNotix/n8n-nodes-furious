@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Cancelled Absence module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const absenceCancelledOperations: INodeProperties[] = [
@@ -25,32 +25,6 @@ export const absenceCancelledOperations: INodeProperties[] = [
 ];
 
 export const absenceCancelledFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['absenceCancelled'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Cancelled Author', value: 'cancelled_author', description: 'Author' },
-			{ name: 'Cancelled Date', value: 'cancelled_date', description: 'Cancellation date' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'End Date', value: 'end_date', description: 'End' },
-			{
-				name: 'Half Day',
-				value: 'half_day',
-				description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
-			},
-			{ name: 'ID', value: 'id' },
-			{ name: 'Pseudo', value: 'pseudo' },
-			{ name: 'Start Date', value: 'start_date', description: 'Start' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Type', value: 'type' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -153,12 +127,28 @@ export const absenceCancelledFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Cancelled Author', value: 'cancelled_author', description: 'Author' },
+					{ name: 'Cancelled Date', value: 'cancelled_date', description: 'Cancellation date' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'End Date', value: 'end_date', description: 'End' },
+					{
+						name: 'Half Day',
+						value: 'half_day',
+						description: 'Half-day (0 = Full day | 1 = Morning | 2 = Afternoon)',
+					},
+					{ name: 'ID', value: 'id' },
+					{ name: 'Pseudo', value: 'pseudo' },
+					{ name: 'Start Date', value: 'start_date', description: 'Start' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Type', value: 'type' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

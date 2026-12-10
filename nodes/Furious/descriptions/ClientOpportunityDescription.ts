@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Client Opportunity module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const clientOpportunityOperations: INodeProperties[] = [
@@ -317,38 +317,6 @@ export const clientOpportunityFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['clientOpportunity'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Assign To', value: 'assign_to', description: 'Assigned to' },
-			{ name: 'Budget', value: 'budget' },
-			{ name: 'Client ID', value: 'client_id' },
-			{ name: 'Company ID', value: 'company_id' },
-			{ name: 'Country', value: 'country', description: 'Entity' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Currency', value: 'currency' },
-			{ name: 'Description', value: 'description' },
-			{ name: 'Due Date', value: 'due_date' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Importance', value: 'importance' },
-			{ name: 'Is Archived', value: 'is_archived' },
-			{ name: 'Margin', value: 'margin' },
-			{ name: 'Proposal ID', value: 'proposal_id' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Status Name', value: 'status_name' },
-			{ name: 'Tags', value: 'tags' },
-			{ name: 'Tagslist', value: 'tagslist', description: 'List of tags' },
-			{ name: 'Title', value: 'title' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -454,12 +422,34 @@ export const clientOpportunityFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Assign To', value: 'assign_to', description: 'Assigned to' },
+					{ name: 'Budget', value: 'budget' },
+					{ name: 'Client ID', value: 'client_id' },
+					{ name: 'Company ID', value: 'company_id' },
+					{ name: 'Country', value: 'country', description: 'Entity' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Currency', value: 'currency' },
+					{ name: 'Description', value: 'description' },
+					{ name: 'Due Date', value: 'due_date' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Importance', value: 'importance' },
+					{ name: 'Is Archived', value: 'is_archived' },
+					{ name: 'Margin', value: 'margin' },
+					{ name: 'Proposal ID', value: 'proposal_id' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Status Name', value: 'status_name' },
+					{ name: 'Tags', value: 'tags' },
+					{ name: 'Tagslist', value: 'tagslist', description: 'List of tags' },
+					{ name: 'Title', value: 'title' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

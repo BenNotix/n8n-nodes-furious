@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (TJM History module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const tjmHistoryOperations: INodeProperties[] = [
@@ -25,23 +25,6 @@ export const tjmHistoryOperations: INodeProperties[] = [
 ];
 
 export const tjmHistoryFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['tjmHistory'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'BU ID', value: 'bu_id' },
-			{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
-			{ name: 'Daily Rate', value: 'daily_rate' },
-			{ name: 'Date', value: 'date' },
-			{ name: 'ID', value: 'id' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -135,12 +118,19 @@ export const tjmHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'BU ID', value: 'bu_id' },
+					{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
+					{ name: 'Daily Rate', value: 'daily_rate' },
+					{ name: 'Date', value: 'date' },
+					{ name: 'ID', value: 'id' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

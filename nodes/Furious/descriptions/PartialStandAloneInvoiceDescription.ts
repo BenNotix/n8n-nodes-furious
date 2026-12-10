@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Partial Invoice module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const partialStandAloneInvoiceOperations: INodeProperties[] = [
@@ -132,33 +132,6 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['partialStandAloneInvoice'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Bank ID', value: 'bank_id', description: 'Bank' },
-			{ name: 'Detail', value: 'detail' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'ID', value: 'id', description: 'Partial payment ID' },
-			{ name: 'Invoice ID', value: 'id_facture' },
-			{
-				name: 'Invoice Incl. Tax',
-				value: 'invoice_ttc',
-				description: 'Invoice amount including tax',
-			},
-			{ name: 'Reception Date', value: 'reception_date' },
-			{ name: 'Registration Author', value: 'registration_author' },
-			{ name: 'Registration Date', value: 'registration_date' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -261,12 +234,29 @@ export const partialStandAloneInvoiceFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Bank ID', value: 'bank_id', description: 'Bank' },
+					{ name: 'Detail', value: 'detail' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'ID', value: 'id', description: 'Partial payment ID' },
+					{ name: 'Invoice ID', value: 'id_facture' },
+					{
+						name: 'Invoice Incl. Tax',
+						value: 'invoice_ttc',
+						description: 'Invoice amount including tax',
+					},
+					{ name: 'Reception Date', value: 'reception_date' },
+					{ name: 'Registration Author', value: 'registration_author' },
+					{ name: 'Registration Date', value: 'registration_date' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

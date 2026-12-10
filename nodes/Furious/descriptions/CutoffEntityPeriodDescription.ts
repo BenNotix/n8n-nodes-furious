@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Cutoff Entity Period module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const cutoffEntityPeriodOperations: INodeProperties[] = [
@@ -25,71 +25,6 @@ export const cutoffEntityPeriodOperations: INodeProperties[] = [
 ];
 
 export const cutoffEntityPeriodFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['cutoffEntityPeriod'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Business Pipe', value: 'business_pipe', description: 'Business pipeline' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'From Date', value: 'from_date' },
-			{
-				name: 'Gross Margin Budget',
-				value: 'gross_margin_budget',
-				description: 'Budgeted gross margin',
-			},
-			{
-				name: 'Gross Margin Firmed',
-				value: 'gross_margin_firmed',
-				description: 'Signed gross margin',
-			},
-			{
-				name: 'Gross Margin Invoiced',
-				value: 'gross_margin_invoiced',
-				description: 'Invoiced gross margin',
-			},
-			{
-				name: 'Gross Margin Not Invoiced',
-				value: 'gross_margin_not_invoiced',
-				description: 'Non-invoiced gross margin',
-			},
-			{
-				name: 'Gross Margin Percent',
-				value: 'gross_margin_percent',
-				description: 'Gross margin percentage',
-			},
-			{ name: 'Invoiced', value: 'invoiced' },
-			{ name: 'Invoiced Paid', value: 'invoiced_paid', description: 'Invoiced and paid' },
-			{
-				name: 'Operative Profitability',
-				value: 'operative_profitability',
-				description: 'Operating profitability',
-			},
-			{
-				name: 'Operative Profitability Percent',
-				value: 'operative_profitability_percent',
-				description: 'Operating profitability percentage',
-			},
-			{ name: 'Production', value: 'production' },
-			{ name: 'Purchase Budget', value: 'purchase_budget', description: 'Budgeted purchases' },
-			{ name: 'Purchase Firmed', value: 'purchase_firmed', description: 'Signed purchases' },
-			{ name: 'Purchase Internal', value: 'purchase_internal', description: 'Internal purchases' },
-			{ name: 'Purchase Paid', value: 'purchase_paid', description: 'Paid purchases' },
-			{ name: 'To Date', value: 'to_date' },
-			{ name: 'Turnover Budget', value: 'turnover_budget', description: 'Budgeted revenue' },
-			{ name: 'Turnover Firmed', value: 'turnover_firmed', description: 'Signed revenue' },
-			{
-				name: 'Turnover Production',
-				value: 'turnover_production',
-				description: 'Produced revenue',
-			},
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -181,12 +116,71 @@ export const cutoffEntityPeriodFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Business Pipe', value: 'business_pipe', description: 'Business pipeline' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'From Date', value: 'from_date' },
+					{
+						name: 'Gross Margin Budget',
+						value: 'gross_margin_budget',
+						description: 'Budgeted gross margin',
+					},
+					{
+						name: 'Gross Margin Firmed',
+						value: 'gross_margin_firmed',
+						description: 'Signed gross margin',
+					},
+					{
+						name: 'Gross Margin Invoiced',
+						value: 'gross_margin_invoiced',
+						description: 'Invoiced gross margin',
+					},
+					{
+						name: 'Gross Margin Not Invoiced',
+						value: 'gross_margin_not_invoiced',
+						description: 'Non-invoiced gross margin',
+					},
+					{
+						name: 'Gross Margin Percent',
+						value: 'gross_margin_percent',
+						description: 'Gross margin percentage',
+					},
+					{ name: 'Invoiced', value: 'invoiced' },
+					{ name: 'Invoiced Paid', value: 'invoiced_paid', description: 'Invoiced and paid' },
+					{
+						name: 'Operative Profitability',
+						value: 'operative_profitability',
+						description: 'Operating profitability',
+					},
+					{
+						name: 'Operative Profitability Percent',
+						value: 'operative_profitability_percent',
+						description: 'Operating profitability percentage',
+					},
+					{ name: 'Production', value: 'production' },
+					{ name: 'Purchase Budget', value: 'purchase_budget', description: 'Budgeted purchases' },
+					{ name: 'Purchase Firmed', value: 'purchase_firmed', description: 'Signed purchases' },
+					{
+						name: 'Purchase Internal',
+						value: 'purchase_internal',
+						description: 'Internal purchases',
+					},
+					{ name: 'Purchase Paid', value: 'purchase_paid', description: 'Paid purchases' },
+					{ name: 'To Date', value: 'to_date' },
+					{ name: 'Turnover Budget', value: 'turnover_budget', description: 'Budgeted revenue' },
+					{ name: 'Turnover Firmed', value: 'turnover_firmed', description: 'Signed revenue' },
+					{
+						name: 'Turnover Production',
+						value: 'turnover_production',
+						description: 'Produced revenue',
+					},
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

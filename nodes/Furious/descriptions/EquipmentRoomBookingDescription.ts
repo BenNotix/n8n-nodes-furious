@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Equipment Room Booking module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const equipmentRoomBookingOperations: INodeProperties[] = [
@@ -277,33 +277,6 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['equipmentRoomBooking'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Assign To', value: 'assign_to', description: 'Assigned to' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
-			{ name: 'Description', value: 'description' },
-			{ name: 'End Date', value: 'end_date' },
-			{ name: 'Equipment Room ID', value: 'equipment_room_id', description: 'Equipment/room ID' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Quantity', value: 'quantity' },
-			{ name: 'Relation ID', value: 'relation_id' },
-			{ name: 'Relation Type', value: 'relation_type', description: 'Type of the linked record' },
-			{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
-			{ name: 'Start Date', value: 'start_date' },
-			{ name: 'Title', value: 'title' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'Updated By', value: 'updated_by', description: 'Updated by user ID' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -426,12 +399,37 @@ export const equipmentRoomBookingFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Assign To', value: 'assign_to', description: 'Assigned to' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Created By', value: 'created_by', description: 'Created by user ID' },
+					{ name: 'Description', value: 'description' },
+					{ name: 'End Date', value: 'end_date' },
+					{
+						name: 'Equipment Room ID',
+						value: 'equipment_room_id',
+						description: 'Equipment/room ID',
+					},
+					{ name: 'ID', value: 'id' },
+					{ name: 'Quantity', value: 'quantity' },
+					{ name: 'Relation ID', value: 'relation_id' },
+					{
+						name: 'Relation Type',
+						value: 'relation_type',
+						description: 'Type of the linked record',
+					},
+					{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry ID' },
+					{ name: 'Start Date', value: 'start_date' },
+					{ name: 'Title', value: 'title' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'Updated By', value: 'updated_by', description: 'Updated by user ID' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

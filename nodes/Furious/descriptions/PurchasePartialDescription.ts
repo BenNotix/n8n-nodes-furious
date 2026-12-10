@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Partial Purchase module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const purchasePartialOperations: INodeProperties[] = [
@@ -218,28 +218,6 @@ export const purchasePartialFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['purchasePartial'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'BC Number', value: 'bc_number', description: 'BC number (purchase order)' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Detail', value: 'detail' },
-			{ name: 'Due Date', value: 'echeance_date' },
-			{ name: 'External Reference', value: 'external_reference' },
-			{ name: 'ID', value: 'id', description: 'Partial purchase ID' },
-			{ name: 'Invoice Excl. Tax', value: 'invoice_ht', description: 'Amount excluding tax' },
-			{ name: 'Invoice Number', value: 'invoice_number' },
-			{ name: 'Reception Date', value: 'reception_date' },
-			{ name: 'Status', value: 'status' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -341,12 +319,24 @@ export const purchasePartialFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'BC Number', value: 'bc_number', description: 'BC number (purchase order)' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Detail', value: 'detail' },
+					{ name: 'Due Date', value: 'echeance_date' },
+					{ name: 'External Reference', value: 'external_reference' },
+					{ name: 'ID', value: 'id', description: 'Partial purchase ID' },
+					{ name: 'Invoice Excl. Tax', value: 'invoice_ht', description: 'Amount excluding tax' },
+					{ name: 'Invoice Number', value: 'invoice_number' },
+					{ name: 'Reception Date', value: 'reception_date' },
+					{ name: 'Status', value: 'status' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Proposal Addon module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const proposalAddonOperations: INodeProperties[] = [
@@ -144,39 +144,6 @@ export const proposalAddonFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['proposalAddon'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Amount', value: 'amount', description: 'Proposal amount' },
-			{ name: 'Author', value: 'author', description: 'Author ID' },
-			{ name: 'Contact ID', value: 'contact_id' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Date', value: 'date', description: 'Proposal date' },
-			{ name: 'Discount', value: 'discount' },
-			{ name: 'ID', value: 'id', description: 'Proposal ID' },
-			{ name: 'ID System', value: 'id_system', description: 'System ID' },
-			{ name: 'Invoice Date', value: 'invoice_date' },
-			{ name: 'Modality', value: 'modality', description: 'Terms' },
-			{ name: 'Probability', value: 'probability' },
-			{ name: 'Project ID', value: 'project_id' },
-			{ name: 'Signature Date', value: 'signature_date' },
-			{
-				name: 'Status',
-				value: 'status',
-				description:
-					'Status (0: pending validation | 1: integrated into invoicing | 2: addon validated)',
-			},
-			{ name: 'Title', value: 'title', description: 'Proposal title' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -285,12 +252,35 @@ export const proposalAddonFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Amount', value: 'amount', description: 'Proposal amount' },
+					{ name: 'Author', value: 'author', description: 'Author ID' },
+					{ name: 'Contact ID', value: 'contact_id' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Date', value: 'date', description: 'Proposal date' },
+					{ name: 'Discount', value: 'discount' },
+					{ name: 'ID', value: 'id', description: 'Proposal ID' },
+					{ name: 'ID System', value: 'id_system', description: 'System ID' },
+					{ name: 'Invoice Date', value: 'invoice_date' },
+					{ name: 'Modality', value: 'modality', description: 'Terms' },
+					{ name: 'Probability', value: 'probability' },
+					{ name: 'Project ID', value: 'project_id' },
+					{ name: 'Signature Date', value: 'signature_date' },
+					{
+						name: 'Status',
+						value: 'status',
+						description:
+							'Status (0: pending validation | 1: integrated into invoicing | 2: addon validated)',
+					},
+					{ name: 'Title', value: 'title', description: 'Proposal title' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Opportunity History module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const clientOpportunityHistoryOperations: INodeProperties[] = [
@@ -25,30 +25,6 @@ export const clientOpportunityHistoryOperations: INodeProperties[] = [
 ];
 
 export const clientOpportunityHistoryFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['clientOpportunityHistory'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Client ID', value: 'client_id' },
-			{ name: 'Client Name', value: 'client_name' },
-			{ name: 'Client Opportunity ID', value: 'client_opportunity_id' },
-			{
-				name: 'Client Opportunity Title',
-				value: 'client_opportunity_title',
-				description: 'Title of the opportunity',
-			},
-			{ name: 'Content', value: 'content' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'Updated By', value: 'updated_by' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -147,12 +123,26 @@ export const clientOpportunityHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Client ID', value: 'client_id' },
+					{ name: 'Client Name', value: 'client_name' },
+					{ name: 'Client Opportunity ID', value: 'client_opportunity_id' },
+					{
+						name: 'Client Opportunity Title',
+						value: 'client_opportunity_title',
+						description: 'Title of the opportunity',
+					},
+					{ name: 'Content', value: 'content' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'Updated By', value: 'updated_by' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

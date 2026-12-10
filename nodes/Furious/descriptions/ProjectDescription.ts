@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Project module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const projectOperations: INodeProperties[] = [
@@ -719,164 +719,6 @@ export const projectFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['project'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Account Type Code', value: 'account_type_code' },
-			{ name: 'Active', value: 'actif', description: 'Active project' },
-			{
-				name: 'Advancement',
-				value: 'advancement',
-				description: 'Advancement (invoice | load | manual | planning | unit | ponderation | cost)',
-			},
-			{ name: 'Billing Contact', value: 'billing_contact' },
-			{
-				name: 'Billing Contact Company ID',
-				value: 'billing_contact_company_id',
-				description: 'Billing company ID',
-			},
-			{ name: 'BU IDS', value: 'bu_ids', description: 'Business unit IDs' },
-			{
-				name: 'Budget 1',
-				value: 'budget_1',
-				description:
-					'Budget for the business unit with ID 1 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 10',
-				value: 'budget_10',
-				description:
-					'Budget for the business unit with ID 10 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 11',
-				value: 'budget_11',
-				description:
-					'Budget for the business unit with ID 11 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 2',
-				value: 'budget_2',
-				description:
-					'Budget for the business unit with ID 2 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 3',
-				value: 'budget_3',
-				description:
-					'Budget for the business unit with ID 3 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 4',
-				value: 'budget_4',
-				description:
-					'Budget for the business unit with ID 4 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 5',
-				value: 'budget_5',
-				description:
-					'Budget for the business unit with ID 5 (business units are configured per instance)',
-			},
-			{
-				name: 'Budget 7',
-				value: 'budget_7',
-				description:
-					'Budget for the business unit with ID 7 (business units are configured per instance)',
-			},
-			{ name: 'Business Account', value: 'business_account', description: 'Business referent(s)' },
-			{ name: 'Campaign ID', value: 'campaign_id' },
-			{ name: 'Campaign Name', value: 'campaign_name' },
-			{ name: 'Campaigns', value: 'campaigns' },
-			{
-				name: 'Client Configuration',
-				value: 'client_configuration',
-				description: 'Client configuration (1: acquisition | 2: growth | 0: management)',
-			},
-			{
-				name: 'Closing All Date',
-				value: 'closing_all_date',
-				description: 'List of project closing dates',
-			},
-			{
-				name: 'Closing Ask Date',
-				value: 'closing_ask_date',
-				description: 'Requested closing date',
-			},
-			{ name: 'Closing Date', value: 'closing_date' },
-			{ name: 'Company Name', value: 'company_name' },
-			{
-				name: 'Contact Company ID',
-				value: 'contact_company_id',
-				description: 'Operational contact ID',
-			},
-			{ name: 'Contact ID', value: 'contact_id' },
-			{ name: 'Contact1', value: 'contact1', description: 'Contact 1' },
-			{ name: 'Created At', value: 'created_at', description: 'Project creation date' },
-			{ name: 'Currency', value: 'currency' },
-			{ name: 'End Date', value: 'end_date' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Is Internal', value: 'is_internal', description: 'Internal' },
-			{
-				name: 'Is Load Advancement',
-				value: 'is_load_advancement',
-				description: 'Base advancement on days spent rather than on the selling price',
-			},
-			{
-				name: 'Is Rate Card Project',
-				value: 'is_rate_card_project',
-				description: 'Rate card project?',
-			},
-			{
-				name: 'Is Rc Advancement',
-				value: 'is_rc_advancement',
-				description: 'Rate card advancement',
-			},
-			{
-				name: 'Last Updated At',
-				value: 'last_updated_at',
-				description: 'Project last update date',
-			},
-			{ name: 'Legal Entity', value: 'legal_entity' },
-			{ name: 'Margin', value: 'margin' },
-			{ name: 'My Team', value: 'my_team' },
-			{
-				name: 'Planned End Date',
-				value: 'planned_end_date',
-				description: 'End date of the last time entry',
-			},
-			{ name: 'Progress', value: 'progress', description: 'Project progress' },
-			{ name: 'Project Manager', value: 'project_manager' },
-			{ name: 'Project Pipe', value: 'project_pipe', description: 'Project pipe ID' },
-			{ name: 'Project Pipe Name', value: 'project_pipe_name' },
-			{
-				name: 'Project Pipe Updated At',
-				value: 'projet_pipe_updated_at',
-				description: 'Project pipe last update date',
-			},
-			{ name: 'Project Todo Pipe ID', value: 'project_todo_pipe_id' },
-			{ name: 'Project Todo Pipe Name', value: 'project_todo_pipe_name' },
-			{ name: 'Proposal ID', value: 'proposal_id' },
-			{ name: 'Restricted Time Users', value: 'restricted_time_users' },
-			{ name: 'Start Date', value: 'start_date' },
-			{ name: 'Tacit Renewal', value: 'tacite_reconduction' },
-			{ name: 'Tags', value: 'tags', description: 'Project type codes' },
-			{ name: 'Title', value: 'title' },
-			{ name: 'Total Amount', value: 'total_amount' },
-			{ name: 'Total Cost', value: 'total_cost' },
-			{ name: 'Total Gross Margin Distributed', value: 'total_gross_margin_distributed' },
-			{ name: 'Type', value: 'type', description: 'Project type' },
-			{ name: 'Type Label', value: 'type_label', description: 'Project type labels' },
-			{ name: 'Weightings', value: 'ponderations' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -1111,12 +953,165 @@ export const projectFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Account Type Code', value: 'account_type_code' },
+					{ name: 'Active', value: 'actif', description: 'Active project' },
+					{
+						name: 'Advancement',
+						value: 'advancement',
+						description:
+							'Advancement (invoice | load | manual | planning | unit | ponderation | cost)',
+					},
+					{ name: 'Billing Contact', value: 'billing_contact' },
+					{
+						name: 'Billing Contact Company ID',
+						value: 'billing_contact_company_id',
+						description: 'Billing company ID',
+					},
+					{ name: 'BU IDS', value: 'bu_ids', description: 'Business unit IDs' },
+					{
+						name: 'Budget 1',
+						value: 'budget_1',
+						description:
+							'Budget for the business unit with ID 1 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 10',
+						value: 'budget_10',
+						description:
+							'Budget for the business unit with ID 10 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 11',
+						value: 'budget_11',
+						description:
+							'Budget for the business unit with ID 11 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 2',
+						value: 'budget_2',
+						description:
+							'Budget for the business unit with ID 2 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 3',
+						value: 'budget_3',
+						description:
+							'Budget for the business unit with ID 3 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 4',
+						value: 'budget_4',
+						description:
+							'Budget for the business unit with ID 4 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 5',
+						value: 'budget_5',
+						description:
+							'Budget for the business unit with ID 5 (business units are configured per instance)',
+					},
+					{
+						name: 'Budget 7',
+						value: 'budget_7',
+						description:
+							'Budget for the business unit with ID 7 (business units are configured per instance)',
+					},
+					{
+						name: 'Business Account',
+						value: 'business_account',
+						description: 'Business referent(s)',
+					},
+					{ name: 'Campaign ID', value: 'campaign_id' },
+					{ name: 'Campaign Name', value: 'campaign_name' },
+					{ name: 'Campaigns', value: 'campaigns' },
+					{
+						name: 'Client Configuration',
+						value: 'client_configuration',
+						description: 'Client configuration (1: acquisition | 2: growth | 0: management)',
+					},
+					{
+						name: 'Closing All Date',
+						value: 'closing_all_date',
+						description: 'List of project closing dates',
+					},
+					{
+						name: 'Closing Ask Date',
+						value: 'closing_ask_date',
+						description: 'Requested closing date',
+					},
+					{ name: 'Closing Date', value: 'closing_date' },
+					{ name: 'Company Name', value: 'company_name' },
+					{
+						name: 'Contact Company ID',
+						value: 'contact_company_id',
+						description: 'Operational contact ID',
+					},
+					{ name: 'Contact ID', value: 'contact_id' },
+					{ name: 'Contact1', value: 'contact1', description: 'Contact 1' },
+					{ name: 'Created At', value: 'created_at', description: 'Project creation date' },
+					{ name: 'Currency', value: 'currency' },
+					{ name: 'End Date', value: 'end_date' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Is Internal', value: 'is_internal', description: 'Internal' },
+					{
+						name: 'Is Load Advancement',
+						value: 'is_load_advancement',
+						description: 'Base advancement on days spent rather than on the selling price',
+					},
+					{
+						name: 'Is Rate Card Project',
+						value: 'is_rate_card_project',
+						description: 'Rate card project?',
+					},
+					{
+						name: 'Is Rc Advancement',
+						value: 'is_rc_advancement',
+						description: 'Rate card advancement',
+					},
+					{
+						name: 'Last Updated At',
+						value: 'last_updated_at',
+						description: 'Project last update date',
+					},
+					{ name: 'Legal Entity', value: 'legal_entity' },
+					{ name: 'Margin', value: 'margin' },
+					{ name: 'My Team', value: 'my_team' },
+					{
+						name: 'Planned End Date',
+						value: 'planned_end_date',
+						description: 'End date of the last time entry',
+					},
+					{ name: 'Progress', value: 'progress', description: 'Project progress' },
+					{ name: 'Project Manager', value: 'project_manager' },
+					{ name: 'Project Pipe', value: 'project_pipe', description: 'Project pipe ID' },
+					{ name: 'Project Pipe Name', value: 'project_pipe_name' },
+					{
+						name: 'Project Pipe Updated At',
+						value: 'projet_pipe_updated_at',
+						description: 'Project pipe last update date',
+					},
+					{ name: 'Project Todo Pipe ID', value: 'project_todo_pipe_id' },
+					{ name: 'Project Todo Pipe Name', value: 'project_todo_pipe_name' },
+					{ name: 'Proposal ID', value: 'proposal_id' },
+					{ name: 'Restricted Time Users', value: 'restricted_time_users' },
+					{ name: 'Start Date', value: 'start_date' },
+					{ name: 'Tacit Renewal', value: 'tacite_reconduction' },
+					{ name: 'Tags', value: 'tags', description: 'Project type codes' },
+					{ name: 'Title', value: 'title' },
+					{ name: 'Total Amount', value: 'total_amount' },
+					{ name: 'Total Cost', value: 'total_cost' },
+					{ name: 'Total Gross Margin Distributed', value: 'total_gross_margin_distributed' },
+					{ name: 'Type', value: 'type', description: 'Project type' },
+					{ name: 'Type Label', value: 'type_label', description: 'Project type labels' },
+					{ name: 'Weightings', value: 'ponderations' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Tax module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const taxOperations: INodeProperties[] = [
@@ -25,51 +25,6 @@ export const taxOperations: INodeProperties[] = [
 ];
 
 export const taxFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['tax'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Account Code', value: 'account_code', description: 'Accounting code' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'Invoice Label', value: 'invoice_label' },
-			{ name: 'Is Default', value: 'is_default', description: 'Default' },
-			{
-				name: 'Is VAT Reverse Charge',
-				value: 'is_vat_reverse_charge',
-				description: 'Reverse-charge VAT',
-			},
-			{ name: 'Name', value: 'name' },
-			{ name: 'Rate', value: 'taux' },
-			{ name: 'Type', value: 'type' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{
-				name: 'VAT Reverse Charge Code',
-				value: 'vat_reverse_charge_code',
-				description: 'Reverse-charge VAT accounting code',
-			},
-			{
-				name: 'VAT Reverse Charge Code Eu',
-				value: 'vat_reverse_charge_code_eu',
-				description: 'Reverse-charge VAT accounting code (EU)',
-			},
-			{
-				name: 'VAT Reverse Charge Code Inter',
-				value: 'vat_reverse_charge_code_inter',
-				description: 'Reverse-charge VAT accounting code (non-EU)',
-			},
-			{
-				name: 'VAT Reverse Charge Rate',
-				value: 'vat_reverse_charge_rate',
-				description: 'Reverse-charge rate',
-			},
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -191,12 +146,47 @@ export const taxFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Account Code', value: 'account_code', description: 'Accounting code' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'Invoice Label', value: 'invoice_label' },
+					{ name: 'Is Default', value: 'is_default', description: 'Default' },
+					{
+						name: 'Is VAT Reverse Charge',
+						value: 'is_vat_reverse_charge',
+						description: 'Reverse-charge VAT',
+					},
+					{ name: 'Name', value: 'name' },
+					{ name: 'Rate', value: 'taux' },
+					{ name: 'Type', value: 'type' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{
+						name: 'VAT Reverse Charge Code',
+						value: 'vat_reverse_charge_code',
+						description: 'Reverse-charge VAT accounting code',
+					},
+					{
+						name: 'VAT Reverse Charge Code Eu',
+						value: 'vat_reverse_charge_code_eu',
+						description: 'Reverse-charge VAT accounting code (EU)',
+					},
+					{
+						name: 'VAT Reverse Charge Code Inter',
+						value: 'vat_reverse_charge_code_inter',
+						description: 'Reverse-charge VAT accounting code (non-EU)',
+					},
+					{
+						name: 'VAT Reverse Charge Rate',
+						value: 'vat_reverse_charge_rate',
+						description: 'Reverse-charge rate',
+					},
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

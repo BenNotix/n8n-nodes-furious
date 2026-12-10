@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Todo module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const todoOperations: INodeProperties[] = [
@@ -344,47 +344,6 @@ export const todoFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['todo'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Assigned To', value: 'assigned_to' },
-			{
-				name: 'Assigned To Pseudo',
-				value: 'assigned_to_pseudo',
-				description: 'Assigned to (pseudo)',
-			},
-			{ name: 'Category ID', value: 'category_id' },
-			{ name: 'Category Name', value: 'category_name' },
-			{ name: 'Client Company ID', value: 'client_company_id', description: 'Company ID' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'Description', value: 'description' },
-			{ name: 'Due Date', value: 'due_date' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Pipe Name', value: 'pipe_name' },
-			{ name: 'Priority', value: 'priority' },
-			{ name: 'Progress', value: 'progress' },
-			{ name: 'Project ID', value: 'project_id' },
-			{ name: 'Proposal ID', value: 'proposal_id' },
-			{ name: 'Sold Time', value: 'sold_time', description: 'Sold time (proposal)' },
-			{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry IDs' },
-			{ name: 'Start Date', value: 'start_date' },
-			{ name: 'Status', value: 'status' },
-			{ name: 'Status Name', value: 'status_name' },
-			{ name: 'Tag IDS', value: 'tag_ids' },
-			{ name: 'Tags', value: 'tags' },
-			{ name: 'Time', value: 'time', description: 'Estimated time' },
-			{ name: 'Title', value: 'title' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-			{ name: 'Watchers', value: 'watchers' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -499,12 +458,43 @@ export const todoFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Assigned To', value: 'assigned_to' },
+					{
+						name: 'Assigned To Pseudo',
+						value: 'assigned_to_pseudo',
+						description: 'Assigned to (pseudo)',
+					},
+					{ name: 'Category ID', value: 'category_id' },
+					{ name: 'Category Name', value: 'category_name' },
+					{ name: 'Client Company ID', value: 'client_company_id', description: 'Company ID' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'Description', value: 'description' },
+					{ name: 'Due Date', value: 'due_date' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Pipe Name', value: 'pipe_name' },
+					{ name: 'Priority', value: 'priority' },
+					{ name: 'Progress', value: 'progress' },
+					{ name: 'Project ID', value: 'project_id' },
+					{ name: 'Proposal ID', value: 'proposal_id' },
+					{ name: 'Sold Time', value: 'sold_time', description: 'Sold time (proposal)' },
+					{ name: 'Sprint ID', value: 'sprint_id', description: 'Time entry IDs' },
+					{ name: 'Start Date', value: 'start_date' },
+					{ name: 'Status', value: 'status' },
+					{ name: 'Status Name', value: 'status_name' },
+					{ name: 'Tag IDS', value: 'tag_ids' },
+					{ name: 'Tags', value: 'tags' },
+					{ name: 'Time', value: 'time', description: 'Estimated time' },
+					{ name: 'Title', value: 'title' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+					{ name: 'Watchers', value: 'watchers' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

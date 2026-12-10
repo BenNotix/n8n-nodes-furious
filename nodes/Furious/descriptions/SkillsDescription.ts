@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Skill module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const skillsOperations: INodeProperties[] = [
@@ -121,26 +121,6 @@ export const skillsFields: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['skills'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Category ID', value: 'category_id' },
-			{ name: 'Category Name', value: 'category_name' },
-			{ name: 'Code', value: 'code' },
-			{ name: 'Daily Cost', value: 'daily_cost' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Is Visible', value: 'is_visible' },
-			{ name: 'Label', value: 'libelle' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -236,12 +216,22 @@ export const skillsFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Category ID', value: 'category_id' },
+					{ name: 'Category Name', value: 'category_name' },
+					{ name: 'Code', value: 'code' },
+					{ name: 'Daily Cost', value: 'daily_cost' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Is Visible', value: 'is_visible' },
+					{ name: 'Label', value: 'libelle' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

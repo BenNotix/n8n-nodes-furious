@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Accounting Split module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const splitComptableOperations: INodeProperties[] = [
@@ -78,24 +78,6 @@ export const splitComptableFields: INodeProperties[] = [
 				default: '',
 			},
 		],
-	},
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['splitComptable'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Customer Account Accounting Code', value: 'customer_account_accounting_code' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Label', value: 'libelle' },
-			{ name: 'Product Account Accounting Code', value: 'product_account_accounting_code' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
 	},
 	{
 		displayName: 'Filters',
@@ -194,12 +176,20 @@ export const splitComptableFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Customer Account Accounting Code', value: 'customer_account_accounting_code' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Label', value: 'libelle' },
+					{ name: 'Product Account Accounting Code', value: 'product_account_accounting_code' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

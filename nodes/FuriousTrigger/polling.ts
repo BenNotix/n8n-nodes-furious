@@ -1,12 +1,11 @@
 import type {
 	IDataObject,
 	INodeExecutionData,
+	INodeProperties,
 	INodePropertyOptions,
-	INodeType,
-	INodeTypeDescription,
 	IPollFunctions,
 } from 'n8n-workflow';
-import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import { NodeOperationError } from 'n8n-workflow';
 
 import { furiousSearch, furiousSearchPaginated } from '../Furious/GenericFunctions';
 import type { FuriousResourceMeta } from '../Furious/resources';
@@ -15,7 +14,7 @@ import { FURIOUS_RESOURCES } from '../Furious/resources';
 /** Update-date fields used as the watermark for the Updated Item event. */
 const UPDATE_FIELD_CANDIDATES = ['updated_at', 'last_update_at', 'last_updated_at'];
 
-/** One request per poll run — never page with offsets inside a single call. */
+/** One request per poll run - never page with offsets inside a single call. */
 const POLL_PAGE_MAX = 250;
 
 /** How many boundary records to capture when initializing the update watermark. */
@@ -68,180 +67,138 @@ function maxNumericId(items: IDataObject[], fallback: number): number {
 	return items.reduce((max, item) => Math.max(max, Number(item.id) || 0), fallback);
 }
 
-// Trigger nodes cannot be used as AI tools and `usableAsTool` only accepts `true`,
-// so the property is intentionally absent here.
-
-export class FuriousPollingTrigger implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Furious Polling Trigger',
-		name: 'furiousPollingTrigger',
-		icon: { light: 'file:../../icons/furious.svg', dark: 'file:../../icons/furious.dark.svg' },
-		group: ['trigger'],
-		version: 1,
-		polling: true,
-		subtitle:
-			'={{($parameter["event"] === "updatedItem" ? "Updated: " : "New: ") + $parameter["watchResource"]}}',
-		description:
-			'Starts a workflow when records are created or updated in Furious, by polling the search API',
-		defaults: {
-			name: 'Furious Polling Trigger',
-		},
-		inputs: [],
-		outputs: [NodeConnectionTypes.Main],
-		builderHint: {
-			searchHint:
-				'Starts a workflow when Furious records are created or updated, by polling the search API on a schedule. Needs no configuration in Furious, so it is the default choice for reacting to Furious changes.',
-			relatedNodes: [
-				{
-					nodeType: 'n8n-nodes-furious.furious',
-					relationHint: 'Acts on the new or updated record',
-				},
-			],
-		},
-		credentials: [
+/** Parameters of the polling event source. */
+export const pollingProperties: INodeProperties[] = [
+	{
+		displayName: 'Event',
+		name: 'event',
+		type: 'options',
+		noDataExpression: true,
+		options: [
 			{
-				name: 'furiousApi',
-				required: true,
-			},
-		],
-		properties: [
-			{
-				displayName:
-					'Polls the Furious search API on the schedule below and emits only what changed since the previous poll. No webhook configuration is needed in Furious, and every workflow can have its own polling trigger.',
-				name: 'notice',
-				type: 'notice',
-				default: '',
+				name: 'New Item',
+				value: 'newItem',
+				description: 'Trigger on newly created records, tracked by ID',
 			},
 			{
-				displayName: 'Event',
-				name: 'event',
-				type: 'options',
-				options: [
-					{
-						name: 'New Item',
-						value: 'newItem',
-						description: 'Trigger on newly created records, tracked by ID',
-					},
-					{
-						name: 'Updated Item',
-						value: 'updatedItem',
-						description:
-							'Trigger on updated records, tracked by the update date field. On modules where that field has day precision, an item fires at most once per distinct update date.',
-					},
-				],
-				default: 'newItem',
-			},
-			{
-				displayName: 'Resource',
-				name: 'watchResource',
-				type: 'options',
-				noDataExpression: true,
-				options: newItemResourceOptions,
-				default: 'crm',
-				description: 'Resource to watch. All documented fields of the record are returned.',
-				displayOptions: {
-					show: { event: ['newItem'] },
-				},
-			},
-			{
-				displayName: 'Resource',
-				name: 'watchResource',
-				type: 'options',
-				noDataExpression: true,
-				options: updatedItemResourceOptions,
-				default: 'crm',
+				name: 'Updated Item',
+				value: 'updatedItem',
 				description:
-					'Resource to watch (only resources with an update date field). All documented fields of the record are returned.',
-				displayOptions: {
-					show: { event: ['updatedItem'] },
-				},
-			},
-			{
-				displayName: 'Options',
-				name: 'options',
-				type: 'collection',
-				placeholder: 'Add option',
-				default: {},
-				options: [
-					{
-						displayName: 'Max Items',
-						name: 'maxItems',
-						type: 'number',
-						typeOptions: { minValue: 1, maxValue: 250 },
-						default: 250,
-						description:
-							'Maximum number of records fetched per poll run (up to 250, the API page size). Any backlog is picked up by the following runs.',
-					},
-				],
+					'Trigger on updated records, tracked by the update date field. On modules where that field has day precision, an item fires at most once per distinct update date.',
 			},
 		],
-	};
+		default: 'newItem',
+	},
+	{
+		displayName: 'Resource',
+		name: 'watchResource',
+		type: 'options',
+		noDataExpression: true,
+		options: newItemResourceOptions,
+		default: 'crm',
+		description: 'Resource to watch. All documented fields of the record are returned.',
+		displayOptions: {
+			show: { event: ['newItem'] },
+		},
+	},
+	{
+		displayName: 'Resource',
+		name: 'watchResource',
+		type: 'options',
+		noDataExpression: true,
+		options: updatedItemResourceOptions,
+		default: 'crm',
+		description:
+			'Resource to watch (only resources with an update date field). All documented fields of the record are returned.',
+		displayOptions: {
+			show: { event: ['updatedItem'] },
+		},
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add option',
+		default: {},
+		options: [
+			{
+				displayName: 'Max Items',
+				name: 'maxItems',
+				type: 'number',
+				typeOptions: { minValue: 1, maxValue: 250 },
+				default: 250,
+				description:
+					'Maximum number of records fetched per poll run (up to 250, the API page size). Any backlog is picked up by the following runs.',
+			},
+		],
+	},
+];
 
-	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
-		const event = this.getNodeParameter('event') as string;
-		const resource = this.getNodeParameter('watchResource') as string;
-		const options = this.getNodeParameter('options', {}) as { maxItems?: number };
-		const maxItems = Math.min(Math.max(options.maxItems ?? POLL_PAGE_MAX, 1), POLL_PAGE_MAX);
+/** Emits the records created or updated since the previous poll. */
+export async function runPoll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
+	const event = this.getNodeParameter('event') as string;
+	const resource = this.getNodeParameter('watchResource') as string;
+	const options = this.getNodeParameter('options', {}) as { maxItems?: number };
+	const maxItems = Math.min(Math.max(options.maxItems ?? POLL_PAGE_MAX, 1), POLL_PAGE_MAX);
 
-		const meta = FURIOUS_RESOURCES[resource];
-		if (meta?.entity == null || meta.operations.search === undefined) {
-			throw new NodeOperationError(
-				this.getNode(),
-				`The resource "${resource}" cannot be polled — it has no search operation`,
-			);
-		}
-		const fields = meta.operations.search.fields;
-
-		const updateField = updateFieldFor(meta);
-		if (event === 'updatedItem' && updateField === undefined) {
-			throw new NodeOperationError(
-				this.getNode(),
-				`The resource "${meta.displayName}" has no update date field — use the New Item event instead`,
-			);
-		}
-
-		// Sample run from the editor: return the latest records, do not touch state
-		if (this.getMode() === 'manual') {
-			const sortField = event === 'updatedItem' ? (updateField as string) : 'id';
-			const { items } = await furiousSearch.call(this, meta.path, meta.entity, {
-				fields,
-				sort: [{ field: sortField, direction: 'desc' }],
-				limit: 10,
-			});
-			if (items.length === 0) {
-				return null;
-			}
-			return [this.helpers.returnJsonArray(items)];
-		}
-
-		// Reset the watermark when the node is repointed at another resource/event
-		const staticData = this.getWorkflowStaticData('node');
-		const stateKey = `${resource}:${event}`;
-		if (staticData.stateKey !== stateKey) {
-			delete staticData.lastId;
-			delete staticData.watermark;
-			delete staticData.seen;
-			delete staticData.drainCursor;
-			delete staticData.watermarkExclusive;
-			staticData.stateKey = stateKey;
-		}
-
-		if (event === 'newItem') {
-			return await pollNewItems.call(this, meta, fields, maxItems, staticData);
-		}
-		return await pollUpdatedItems.call(
-			this,
-			meta,
-			fields,
-			updateField as string,
-			maxItems,
-			staticData,
+	const meta = FURIOUS_RESOURCES[resource];
+	if (meta?.entity == null || meta.operations.search === undefined) {
+		throw new NodeOperationError(
+			this.getNode(),
+			`The resource "${resource}" cannot be polled - it has no search operation`,
 		);
 	}
+	const fields = meta.operations.search.fields;
+
+	const updateField = updateFieldFor(meta);
+	if (event === 'updatedItem' && updateField === undefined) {
+		throw new NodeOperationError(
+			this.getNode(),
+			`The resource "${meta.displayName}" has no update date field - use the New Item event instead`,
+		);
+	}
+
+	// Sample run from the editor: return the latest records, do not touch state
+	if (this.getMode() === 'manual') {
+		const sortField = event === 'updatedItem' ? (updateField as string) : 'id';
+		const { items } = await furiousSearch.call(this, meta.path, meta.entity, {
+			fields,
+			sort: [{ field: sortField, direction: 'desc' }],
+			limit: 10,
+		});
+		if (items.length === 0) {
+			return null;
+		}
+		return [this.helpers.returnJsonArray(items)];
+	}
+
+	// Reset the watermark when the node is repointed at another resource/event
+	const staticData = this.getWorkflowStaticData('node');
+	const stateKey = `${resource}:${event}`;
+	if (staticData.stateKey !== stateKey) {
+		delete staticData.lastId;
+		delete staticData.watermark;
+		delete staticData.seen;
+		delete staticData.drainCursor;
+		delete staticData.watermarkExclusive;
+		staticData.stateKey = stateKey;
+	}
+
+	if (event === 'newItem') {
+		return await pollNewItems.call(this, meta, fields, maxItems, staticData);
+	}
+	return await pollUpdatedItems.call(
+		this,
+		meta,
+		fields,
+		updateField as string,
+		maxItems,
+		staticData,
+	);
 }
 
 /**
- * New Item: strictly-increasing ID watermark — no duplicates, and no gaps as
+ * New Item: strictly-increasing ID watermark - no duplicates, and no gaps as
  * long as the API exposes IDs in creation order.
  */
 async function pollNewItems(
@@ -339,7 +296,7 @@ async function pollUpdatedItems(
 		if (page.length === maxItems) {
 			staticData.drainCursor = maxNumericId(page, drainCursor);
 		} else {
-			// Boundary drained — the next poll runs a fresh offset-0 sweep
+			// Boundary drained - the next poll runs a fresh offset-0 sweep
 			delete staticData.drainCursor;
 		}
 		staticData.seen = seen;
@@ -385,7 +342,7 @@ async function pollUpdatedItems(
 	}
 
 	if (fetched.length === maxItems && newWatermark === watermark) {
-		// One boundary value fills the whole page — switch to the cursor drain
+		// One boundary value fills the whole page - switch to the cursor drain
 		staticData.drainCursor = maxNumericId(fetched, 0);
 	}
 
@@ -424,13 +381,13 @@ async function initializeUpdatedWatermark(
 		limit: 1,
 	});
 	if (items.length === 0) {
-		// Empty module — retry initialization on the next poll
+		// Empty module - retry initialization on the next poll
 		return null;
 	}
 
 	let watermark = String(items[0][updateField] ?? '');
 	if (!isValidWatermarkValue(watermark, watermarkHorizon())) {
-		// Malformed or far-future newest value — anchor on today instead
+		// Malformed or far-future newest value - anchor on today instead
 		watermark = new Date().toISOString().slice(0, 10);
 	}
 
@@ -461,7 +418,7 @@ async function initializeUpdatedWatermark(
 		}
 		cursor = maxNumericId(page, cursor);
 		if (Object.keys(initialSeen).length >= INIT_SEEN_LIMIT) {
-			// Boundary too large to snapshot — start strictly after it instead
+			// Boundary too large to snapshot - start strictly after it instead
 			// of re-emitting pre-activation records as spurious updates
 			overflow = true;
 			break;

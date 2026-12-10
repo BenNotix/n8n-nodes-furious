@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Cutoff BU Period module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const cutoffBuPeriodOperations: INodeProperties[] = [
@@ -25,35 +25,6 @@ export const cutoffBuPeriodOperations: INodeProperties[] = [
 ];
 
 export const cutoffBuPeriodFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['cutoffBuPeriod'], operation: ['search'] },
-		},
-		options: [
-			{
-				name: 'Amount',
-				value: 'amount',
-				description:
-					'Cutoff amount for the requested type (turnover or margin, produced or invoiced)',
-			},
-			{ name: 'BU ID', value: 'bu_id' },
-			{ name: 'Entity', value: 'entity' },
-			{ name: 'From Date', value: 'from_date' },
-			{ name: 'Project ID', value: 'project_id' },
-			{ name: 'To Date', value: 'to_date' },
-			{
-				name: 'Type',
-				value: 'type',
-				description:
-					'Type (prod_gross_margin | prod_turnover | invoiced_gross_margin | invoiced_turnover)',
-			},
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -153,12 +124,31 @@ export const cutoffBuPeriodFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{
+						name: 'Amount',
+						value: 'amount',
+						description:
+							'Cutoff amount for the requested type (turnover or margin, produced or invoiced)',
+					},
+					{ name: 'BU ID', value: 'bu_id' },
+					{ name: 'Entity', value: 'entity' },
+					{ name: 'From Date', value: 'from_date' },
+					{ name: 'Project ID', value: 'project_id' },
+					{ name: 'To Date', value: 'to_date' },
+					{
+						name: 'Type',
+						value: 'type',
+						description:
+							'Type (prod_gross_margin | prod_turnover | invoiced_gross_margin | invoiced_turnover)',
+					},
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

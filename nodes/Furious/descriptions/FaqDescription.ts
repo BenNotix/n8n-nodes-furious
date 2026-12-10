@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Knowledge Base module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const faqOperations: INodeProperties[] = [
@@ -203,30 +203,6 @@ export const faqFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['faq'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Author ID', value: 'author_id', description: 'Filter by author ID' },
-			{ name: 'Client ID', value: 'client_id', description: 'Linked client ID' },
-			{ name: 'Content', value: 'content', description: 'Content of the FAQ' },
-			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-			{ name: 'ID', value: 'id', description: 'Unique identifier of the FAQ' },
-			{ name: 'Linked Item ID', value: 'linked_item_id', description: 'Linked entity ID' },
-			{
-				name: 'Linked Table Name',
-				value: 'linked_table_name',
-				description: 'Type of the linked entity',
-			},
-			{ name: 'Title', value: 'title', description: 'Title of the FAQ' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -339,12 +315,26 @@ export const faqFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Author ID', value: 'author_id', description: 'Filter by author ID' },
+					{ name: 'Client ID', value: 'client_id', description: 'Linked client ID' },
+					{ name: 'Content', value: 'content', description: 'Content of the FAQ' },
+					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+					{ name: 'ID', value: 'id', description: 'Unique identifier of the FAQ' },
+					{ name: 'Linked Item ID', value: 'linked_item_id', description: 'Linked entity ID' },
+					{
+						name: 'Linked Table Name',
+						value: 'linked_table_name',
+						description: 'Type of the linked entity',
+					},
+					{ name: 'Title', value: 'title', description: 'Title of the FAQ' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

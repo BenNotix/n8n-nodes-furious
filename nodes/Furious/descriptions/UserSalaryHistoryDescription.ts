@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (User Salary History module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const userSalaryHistoryOperations: INodeProperties[] = [
@@ -149,22 +149,6 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['userSalaryHistory'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Date', value: 'date' },
-			{ name: 'ID', value: 'id' },
-			{ name: 'Salary', value: 'salary' },
-			{ name: 'User ID', value: 'user_id' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
-	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -256,12 +240,18 @@ export const userSalaryHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Date', value: 'date' },
+					{ name: 'ID', value: 'id' },
+					{ name: 'Salary', value: 'salary' },
+					{ name: 'User ID', value: 'user_id' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',

@@ -10,7 +10,7 @@ import type {
 	IWebhookFunctions,
 	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError, NodeOperationError } from 'n8n-workflow';
+import { jsonParse, NodeApiError, NodeOperationError } from 'n8n-workflow';
 
 export type FuriousContext =
 	IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions | IPollFunctions | IWebhookFunctions;
@@ -99,7 +99,7 @@ export async function furiousApiRequest(
 		return (response ?? {}) as IDataObject;
 	} catch (error) {
 		if (error instanceof NodeApiError) {
-			// Already wrapped by a lower layer — rethrow as-is
+			// Already wrapped by a lower layer - rethrow as-is
 			const wrapped = error;
 			throw wrapped;
 		}
@@ -210,7 +210,7 @@ export function buildSearchQuery(node: INode, entity: string, params: FuriousSea
 				// server-side.
 				throw new NodeOperationError(
 					node,
-					`Two filter conditions use the same field and operator (${filter.field} / ${filter.operator}) — the Furious query language cannot express this`,
+					`Two filter conditions use the same field and operator (${filter.field} / ${filter.operator}) - the Furious query language cannot express this`,
 				);
 			}
 			seenOperators.add(operatorKey);
@@ -308,7 +308,7 @@ export async function furiousSearchPaginated(
 		if (items.length === 0) {
 			break;
 		}
-		// The server may clamp the requested page size — trust its reported
+		// The server may clamp the requested page size - trust its reported
 		// effective limit (meta.limit) over the requested one when deciding
 		// whether this page was the last one.
 		const effectiveLimit = typeof meta.limit === 'number' ? meta.limit : pageSize;
@@ -448,7 +448,7 @@ export function coerceFieldValue(
 		}
 		if (text.startsWith('[') || text.startsWith('{')) {
 			try {
-				const parsed: unknown = JSON.parse(text);
+				const parsed = jsonParse<unknown>(text);
 				return Array.isArray(parsed) ? parsed : [parsed];
 			} catch {
 				throw new NodeOperationError(

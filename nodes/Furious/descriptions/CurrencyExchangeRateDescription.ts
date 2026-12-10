@@ -1,6 +1,6 @@
 // This file is generated from scripts/api-spec.json by scripts/generate-descriptions.mjs.
 // Source: official Furious API documentation (Currency Exchange Rate module).
-// Do not edit by hand — update the spec and re-run `npm run generate`.
+// Do not edit by hand - update the spec and re-run `npm run generate`.
 import type { INodeProperties } from 'n8n-workflow';
 
 export const currencyExchangeRateOperations: INodeProperties[] = [
@@ -25,23 +25,6 @@ export const currencyExchangeRateOperations: INodeProperties[] = [
 ];
 
 export const currencyExchangeRateFields: INodeProperties[] = [
-	{
-		displayName: 'Fields to Return',
-		name: 'returnFields',
-		type: 'multiOptions',
-		displayOptions: {
-			show: { resource: ['currencyExchangeRate'], operation: ['search'] },
-		},
-		options: [
-			{ name: 'Change Value', value: 'change_value', description: 'Value' },
-			{ name: 'Currency From', value: 'currency_from', description: 'Source currency' },
-			{ name: 'Currency To', value: 'currency_to', description: 'Target currency' },
-			{ name: 'Date', value: 'date' },
-			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-		],
-		default: [],
-		description: 'Fields to include in the results. Leave empty to return all documented fields.',
-	},
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -134,12 +117,19 @@ export const currencyExchangeRateFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Offset',
-				name: 'offset',
-				type: 'number',
-				typeOptions: { minValue: 0 },
-				default: 0,
-				description: 'Number of results to skip from the start',
+				displayName: 'Fields to Return',
+				name: 'returnFields',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Change Value', value: 'change_value', description: 'Value' },
+					{ name: 'Currency From', value: 'currency_from', description: 'Source currency' },
+					{ name: 'Currency To', value: 'currency_to', description: 'Target currency' },
+					{ name: 'Date', value: 'date' },
+					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+				],
+				default: [],
+				description:
+					'Fields to include in the results. Leave empty to return all documented fields.',
 			},
 			{
 				displayName: 'Sort',
