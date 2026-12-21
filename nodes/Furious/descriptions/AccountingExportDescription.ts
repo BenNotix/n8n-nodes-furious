@@ -26,6 +26,54 @@ export const accountingExportOperations: INodeProperties[] = [
 
 export const accountingExportFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['accountingExport'], operation: ['search'] },
+		},
+		options: [
+			{
+				name: 'Account',
+				value: 'account',
+				description:
+					'Unique account ID (must be provided with "year" and "month", and optionally "day")',
+			},
+			{ name: 'Day', value: 'day', description: 'Day (must be provided with "year" and "month")' },
+			{ name: 'Entity', value: 'entity' },
+			{
+				name: 'ID',
+				value: 'id',
+				description:
+					'Unique document ID. Mutually exclusive with "month" and "year": provide either "ID" or the pair ("month" AND "year"). Meaning depends on "type": for "invoice" and "invoice_payment" it is an invoice ID; for "purchase" and "purchase_payment" it is a purchase order ID.',
+			},
+			{
+				name: 'Month',
+				value: 'month',
+				description:
+					'Month (mutually exclusive with "ID" - must be provided with "year" when "ID" is absent)',
+			},
+			{
+				name: 'PDF',
+				value: 'pdf',
+				description: 'Return the PDF as Base64 (1 or 0, default 0; invoices only)',
+			},
+			{
+				name: 'Type',
+				value: 'type',
+				description: 'Type ( invoice, purchase, invoice_payment, purchase_payment )',
+			},
+			{
+				name: 'Year',
+				value: 'year',
+				description:
+					'Year (mutually exclusive with "ID" - must be provided with "month" when "ID" is absent)',
+			},
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -153,54 +201,12 @@ export const accountingExportFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{
-						name: 'Account',
-						value: 'account',
-						description:
-							'Unique account ID (must be provided with "year" and "month", and optionally "day")',
-					},
-					{
-						name: 'Day',
-						value: 'day',
-						description: 'Day (must be provided with "year" and "month")',
-					},
-					{ name: 'Entity', value: 'entity' },
-					{
-						name: 'ID',
-						value: 'id',
-						description:
-							'Unique document ID. Mutually exclusive with "month" and "year": provide either "ID" or the pair ("month" AND "year"). Meaning depends on "type": for "invoice" and "invoice_payment" it is an invoice ID; for "purchase" and "purchase_payment" it is a purchase order ID.',
-					},
-					{
-						name: 'Month',
-						value: 'month',
-						description:
-							'Month (mutually exclusive with "ID" - must be provided with "year" when "ID" is absent)',
-					},
-					{
-						name: 'PDF',
-						value: 'pdf',
-						description: 'Return the PDF as Base64 (1 or 0, default 0; invoices only)',
-					},
-					{
-						name: 'Type',
-						value: 'type',
-						description: 'Type ( invoice, purchase, invoice_payment, purchase_payment )',
-					},
-					{
-						name: 'Year',
-						value: 'year',
-						description:
-							'Year (mutually exclusive with "ID" - must be provided with "month" when "ID" is absent)',
-					},
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

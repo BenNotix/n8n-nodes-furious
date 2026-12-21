@@ -80,6 +80,24 @@ export const splitComptableFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['splitComptable'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Customer Account Accounting Code', value: 'customer_account_accounting_code' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Label', value: 'libelle' },
+			{ name: 'Product Account Accounting Code', value: 'product_account_accounting_code' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -176,20 +194,12 @@ export const splitComptableFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Customer Account Accounting Code', value: 'customer_account_accounting_code' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Label', value: 'libelle' },
-					{ name: 'Product Account Accounting Code', value: 'product_account_accounting_code' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

@@ -99,6 +99,27 @@ export const userContractFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['userContract'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Content', value: 'content' },
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'Date Limit', value: 'date_limit', description: 'Deadline' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Name', value: 'name' },
+			{ name: 'Notice Period', value: 'prevenance' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+			{ name: 'User ID', value: 'user_id' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -195,23 +216,12 @@ export const userContractFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Content', value: 'content' },
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'Date Limit', value: 'date_limit', description: 'Deadline' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Name', value: 'name' },
-					{ name: 'Notice Period', value: 'prevenance' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-					{ name: 'User ID', value: 'user_id' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

@@ -172,6 +172,26 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['projectGanttPhases'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Category ID', value: 'category_id' },
+			{ name: 'Color', value: 'color' },
+			{ name: 'End Date', value: 'end_date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Name', value: 'name' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Start Date', value: 'start_date' },
+			{ name: 'Type', value: 'type' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -267,22 +287,12 @@ export const projectGanttPhasesFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Category ID', value: 'category_id' },
-					{ name: 'Color', value: 'color' },
-					{ name: 'End Date', value: 'end_date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Name', value: 'name' },
-					{ name: 'Project ID', value: 'project_id' },
-					{ name: 'Start Date', value: 'start_date' },
-					{ name: 'Type', value: 'type' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

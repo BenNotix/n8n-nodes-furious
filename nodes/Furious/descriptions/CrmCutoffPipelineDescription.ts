@@ -26,6 +26,25 @@ export const crmCutoffPipelineOperations: INodeProperties[] = [
 
 export const crmCutoffPipelineFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['crmCutoffPipeline'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Amount', value: 'amount' },
+			{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'Month', value: 'month' },
+			{ name: 'Number of Lead', value: 'nb_lead', description: 'Number of leads' },
+			{ name: 'Pipeline ID', value: 'pipeline_id' },
+			{ name: 'Year', value: 'year' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -120,21 +139,12 @@ export const crmCutoffPipelineFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Amount', value: 'amount' },
-					{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'Month', value: 'month' },
-					{ name: 'Number of Lead', value: 'nb_lead', description: 'Number of leads' },
-					{ name: 'Pipeline ID', value: 'pipeline_id' },
-					{ name: 'Year', value: 'year' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

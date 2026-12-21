@@ -605,6 +605,19 @@ default: ${s(availableOps[0])},
 		const returnFieldOptions = sortedFields.map((field) =>
 			fieldOptionLiteral(field, { withDescription: true }),
 		);
+		fieldProperties.push(`{
+displayName: 'Fields to Return',
+name: 'returnFields',
+type: 'multiOptions',
+displayOptions: {
+show: { resource: [${s(resource)}], operation: ['search'] },
+},
+options: [
+${returnFieldOptions.join(',\n')}
+],
+default: [],
+description: 'Fields to include in the results. Leave empty to return all documented fields.',
+}`);
 
 		const sortedFilterable = sortByDisplayName(filterable);
 		if (sortedFilterable.length > 0) {
@@ -725,14 +738,12 @@ show: { resource: [${s(resource)}], operation: ['search'] },
 },
 options: [
 {
-displayName: 'Fields to Return',
-name: 'returnFields',
-type: 'multiOptions',
-options: [
-${returnFieldOptions.join(',\n')}
-],
-default: [],
-description: 'Fields to include in the results. Leave empty to return all documented fields.',
+displayName: 'Offset',
+name: 'offset',
+type: 'number',
+typeOptions: { minValue: 0 },
+default: 0,
+description: 'Number of results to skip from the start',
 },
 {
 displayName: 'Sort',

@@ -26,6 +26,28 @@ export const globalDisponibilityKpiOperations: INodeProperties[] = [
 
 export const globalDisponibilityKpiFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['globalDisponibilityKpi'], operation: ['search'] },
+		},
+		options: [
+			{
+				name: 'BU ID',
+				value: 'bu_id',
+				description: 'Business unit ID (enter "all" for all business units)',
+			},
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'From Date', value: 'from_date' },
+			{ name: 'Skill Code', value: 'skill_code' },
+			{ name: 'To Date', value: 'to_date' },
+			{ name: 'User Pseudo', value: 'user_pseudo' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -123,24 +145,12 @@ export const globalDisponibilityKpiFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{
-						name: 'BU ID',
-						value: 'bu_id',
-						description: 'Business unit ID (enter "all" for all business units)',
-					},
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'From Date', value: 'from_date' },
-					{ name: 'Skill Code', value: 'skill_code' },
-					{ name: 'To Date', value: 'to_date' },
-					{ name: 'User Pseudo', value: 'user_pseudo' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

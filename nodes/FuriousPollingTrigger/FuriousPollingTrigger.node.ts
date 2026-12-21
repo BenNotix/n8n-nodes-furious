@@ -1,11 +1,12 @@
 import type {
 	IDataObject,
 	INodeExecutionData,
-	INodeProperties,
 	INodePropertyOptions,
+	INodeType,
+	INodeTypeDescription,
 	IPollFunctions,
 } from 'n8n-workflow';
-import { NodeOperationError } from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 import { furiousSearch, furiousSearchPaginated } from '../Furious/GenericFunctions';
 import type { FuriousResourceMeta } from '../Furious/resources';
@@ -67,134 +68,178 @@ function maxNumericId(items: IDataObject[], fallback: number): number {
 	return items.reduce((max, item) => Math.max(max, Number(item.id) || 0), fallback);
 }
 
-/** Parameters of the polling event source. */
-export const pollingProperties: INodeProperties[] = [
-	{
-		displayName: 'Event',
-		name: 'event',
-		type: 'options',
-		noDataExpression: true,
-		options: [
-			{
-				name: 'New Item',
-				value: 'newItem',
-				description: 'Trigger on newly created records, tracked by ID',
-			},
-			{
-				name: 'Updated Item',
-				value: 'updatedItem',
-				description:
-					'Trigger on updated records, tracked by the update date field. On modules where that field has day precision, an item fires at most once per distinct update date.',
-			},
-		],
-		default: 'newItem',
-	},
-	{
-		displayName: 'Resource',
-		name: 'watchResource',
-		type: 'options',
-		noDataExpression: true,
-		options: newItemResourceOptions,
-		default: 'crm',
-		description: 'Resource to watch. All documented fields of the record are returned.',
-		displayOptions: {
-			show: { event: ['newItem'] },
-		},
-	},
-	{
-		displayName: 'Resource',
-		name: 'watchResource',
-		type: 'options',
-		noDataExpression: true,
-		options: updatedItemResourceOptions,
-		default: 'crm',
+// Trigger nodes cannot be used as AI tools and `usableAsTool` only accepts `true`,
+// so the property is intentionally absent here.
+
+export class FuriousPollingTrigger implements INodeType {
+	description: INodeTypeDescription = {
+		displayName: 'Furious Polling Trigger',
+		name: 'furiousPollingTrigger',
+		icon: { light: 'file:../../icons/furious.svg', dark: 'file:../../icons/furious.dark.svg' },
+		group: ['trigger'],
+		version: 1,
+		polling: true,
+		subtitle:
+			'={{($parameter["event"] === "updatedItem" ? "Updated: " : "New: ") + $parameter["watchResource"]}}',
 		description:
-			'Resource to watch (only resources with an update date field). All documented fields of the record are returned.',
-		displayOptions: {
-			show: { event: ['updatedItem'] },
+			'Starts a workflow when records are created or updated in Furious, by polling the search API',
+		defaults: {
+			name: 'Furious Polling Trigger',
 		},
-	},
-	{
-		displayName: 'Options',
-		name: 'options',
-		type: 'collection',
-		placeholder: 'Add option',
-		default: {},
-		options: [
+		inputs: [],
+		outputs: [NodeConnectionTypes.Main],
+		builderHint: {
+			searchHint:
+				'Starts a workflow when Furious records are created or updated, by polling the search API on a schedule. Needs no configuration in Furious, so it is the default choice for reacting to Furious changes.',
+			relatedNodes: [
+				{
+					nodeType: 'n8n-nodes-furious.furious',
+					relationHint: 'Acts on the new or updated record',
+				},
+			],
+		},
+		credentials: [
 			{
-				displayName: 'Max Items',
-				name: 'maxItems',
-				type: 'number',
-				typeOptions: { minValue: 1, maxValue: 250 },
-				default: 250,
-				description:
-					'Maximum number of records fetched per poll run (up to 250, the API page size). Any backlog is picked up by the following runs.',
+				name: 'furiousApi',
+				required: true,
 			},
 		],
-	},
-];
+		properties: [
+			{
+				displayName:
+					'Polls the Furious search API on the schedule below and emits only what changed since the previous poll. No webhook configuration is needed in Furious, and every workflow can have its own polling trigger.',
+				name: 'notice',
+				type: 'notice',
+				default: '',
+			},
+			{
+				displayName: 'Event',
+				name: 'event',
+				type: 'options',
+				options: [
+					{
+						name: 'New Item',
+						value: 'newItem',
+						description: 'Trigger on newly created records, tracked by ID',
+					},
+					{
+						name: 'Updated Item',
+						value: 'updatedItem',
+						description:
+							'Trigger on updated records, tracked by the update date field. On modules where that field has day precision, an item fires at most once per distinct update date.',
+					},
+				],
+				default: 'newItem',
+			},
+			{
+				displayName: 'Resource',
+				name: 'watchResource',
+				type: 'options',
+				required: true,
+				noDataExpression: true,
+				options: newItemResourceOptions,
+				default: 'crm',
+				description: 'Resource to watch. All documented fields of the record are returned.',
+				displayOptions: {
+					show: { event: ['newItem'] },
+				},
+			},
+			{
+				displayName: 'Resource',
+				name: 'watchResource',
+				type: 'options',
+				required: true,
+				noDataExpression: true,
+				options: updatedItemResourceOptions,
+				default: 'crm',
+				description:
+					'Resource to watch (only resources with an update date field). All documented fields of the record are returned.',
+				displayOptions: {
+					show: { event: ['updatedItem'] },
+				},
+			},
+			{
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add option',
+				default: {},
+				options: [
+					{
+						displayName: 'Max Items',
+						name: 'maxItems',
+						type: 'number',
+						typeOptions: { minValue: 1, maxValue: 250 },
+						default: 250,
+						description:
+							'Maximum number of records fetched per poll run (up to 250, the API page size). Any backlog is picked up by the following runs.',
+					},
+				],
+			},
+		],
+	};
 
-/** Emits the records created or updated since the previous poll. */
-export async function runPoll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
-	const event = this.getNodeParameter('event') as string;
-	const resource = this.getNodeParameter('watchResource') as string;
-	const options = this.getNodeParameter('options', {}) as { maxItems?: number };
-	const maxItems = Math.min(Math.max(options.maxItems ?? POLL_PAGE_MAX, 1), POLL_PAGE_MAX);
+	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
+		const event = this.getNodeParameter('event') as string;
+		const resource = this.getNodeParameter('watchResource') as string;
+		const options = this.getNodeParameter('options', {}) as { maxItems?: number };
+		const maxItems = Math.min(Math.max(options.maxItems ?? POLL_PAGE_MAX, 1), POLL_PAGE_MAX);
 
-	const meta = FURIOUS_RESOURCES[resource];
-	if (meta?.entity == null || meta.operations.search === undefined) {
-		throw new NodeOperationError(
-			this.getNode(),
-			`The resource "${resource}" cannot be polled - it has no search operation`,
-		);
-	}
-	const fields = meta.operations.search.fields;
-
-	const updateField = updateFieldFor(meta);
-	if (event === 'updatedItem' && updateField === undefined) {
-		throw new NodeOperationError(
-			this.getNode(),
-			`The resource "${meta.displayName}" has no update date field - use the New Item event instead`,
-		);
-	}
-
-	// Sample run from the editor: return the latest records, do not touch state
-	if (this.getMode() === 'manual') {
-		const sortField = event === 'updatedItem' ? (updateField as string) : 'id';
-		const { items } = await furiousSearch.call(this, meta.path, meta.entity, {
-			fields,
-			sort: [{ field: sortField, direction: 'desc' }],
-			limit: 10,
-		});
-		if (items.length === 0) {
-			return null;
+		const meta = FURIOUS_RESOURCES[resource];
+		if (meta?.entity == null || meta.operations.search === undefined) {
+			throw new NodeOperationError(
+				this.getNode(),
+				`The resource "${resource}" cannot be polled - it has no search operation`,
+			);
 		}
-		return [this.helpers.returnJsonArray(items)];
-	}
+		const fields = meta.operations.search.fields;
 
-	// Reset the watermark when the node is repointed at another resource/event
-	const staticData = this.getWorkflowStaticData('node');
-	const stateKey = `${resource}:${event}`;
-	if (staticData.stateKey !== stateKey) {
-		delete staticData.lastId;
-		delete staticData.watermark;
-		delete staticData.seen;
-		delete staticData.drainCursor;
-		delete staticData.watermarkExclusive;
-		staticData.stateKey = stateKey;
-	}
+		const updateField = updateFieldFor(meta);
+		if (event === 'updatedItem' && updateField === undefined) {
+			throw new NodeOperationError(
+				this.getNode(),
+				`The resource "${meta.displayName}" has no update date field - use the New Item event instead`,
+			);
+		}
 
-	if (event === 'newItem') {
-		return await pollNewItems.call(this, meta, fields, maxItems, staticData);
+		// Sample run from the editor: return the latest records, do not touch state
+		if (this.getMode() === 'manual') {
+			const sortField = event === 'updatedItem' ? (updateField as string) : 'id';
+			const { items } = await furiousSearch.call(this, meta.path, meta.entity, {
+				fields,
+				sort: [{ field: sortField, direction: 'desc' }],
+				limit: 10,
+			});
+			if (items.length === 0) {
+				return null;
+			}
+			return [this.helpers.returnJsonArray(items)];
+		}
+
+		// Reset the watermark when the node is repointed at another resource/event
+		const staticData = this.getWorkflowStaticData('node');
+		const stateKey = `${resource}:${event}`;
+		if (staticData.stateKey !== stateKey) {
+			delete staticData.lastId;
+			delete staticData.watermark;
+			delete staticData.seen;
+			delete staticData.drainCursor;
+			delete staticData.watermarkExclusive;
+			staticData.stateKey = stateKey;
+		}
+
+		if (event === 'newItem') {
+			return await pollNewItems.call(this, meta, fields, maxItems, staticData);
+		}
+		return await pollUpdatedItems.call(
+			this,
+			meta,
+			fields,
+			updateField as string,
+			maxItems,
+			staticData,
+		);
 	}
-	return await pollUpdatedItems.call(
-		this,
-		meta,
-		fields,
-		updateField as string,
-		maxItems,
-		staticData,
-	);
 }
 
 /**

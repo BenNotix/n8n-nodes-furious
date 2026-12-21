@@ -178,6 +178,27 @@ export const todoTaskFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['todoTask'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'Due Date', value: 'due_date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Is Done', value: 'is_done', description: 'Task done' },
+			{ name: 'Label', value: 'label', description: 'Title' },
+			{ name: 'Project Todo ID', value: 'projet_todo_id' },
+			{ name: 'Task Order', value: 'task_order' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+			{ name: 'User ID', value: 'user_id' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -274,23 +295,12 @@ export const todoTaskFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'Due Date', value: 'due_date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Is Done', value: 'is_done', description: 'Task done' },
-					{ name: 'Label', value: 'label', description: 'Title' },
-					{ name: 'Project Todo ID', value: 'projet_todo_id' },
-					{ name: 'Task Order', value: 'task_order' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-					{ name: 'User ID', value: 'user_id' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

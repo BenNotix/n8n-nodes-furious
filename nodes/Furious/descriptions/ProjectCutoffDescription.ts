@@ -118,6 +118,31 @@ export const projectCutoffFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['projectCutoff'], operation: ['search'] },
+		},
+		options: [
+			{
+				name: 'Budget Distributed',
+				value: 'budget_distributed',
+				description: 'Distributed budget',
+			},
+			{ name: 'Cost', value: 'cost' },
+			{ name: 'Cutoff Date End', value: 'cutoff_date_end', description: 'Cutoff date' },
+			{ name: 'Gross Margin', value: 'gross_margin' },
+			{ name: 'Month', value: 'month' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Revenue', value: 'ca' },
+			{ name: 'State', value: 'etat', description: 'Project status (1 = open | 0 = closed)' },
+			{ name: 'Year', value: 'year' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -208,27 +233,12 @@ export const projectCutoffFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{
-						name: 'Budget Distributed',
-						value: 'budget_distributed',
-						description: 'Distributed budget',
-					},
-					{ name: 'Cost', value: 'cost' },
-					{ name: 'Cutoff Date End', value: 'cutoff_date_end', description: 'Cutoff date' },
-					{ name: 'Gross Margin', value: 'gross_margin' },
-					{ name: 'Month', value: 'month' },
-					{ name: 'Project ID', value: 'project_id' },
-					{ name: 'Revenue', value: 'ca' },
-					{ name: 'State', value: 'etat', description: 'Project status (1 = open | 0 = closed)' },
-					{ name: 'Year', value: 'year' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

@@ -26,6 +26,17 @@ export const kpiInvoiceNotPaidOverviewOperations: INodeProperties[] = [
 
 export const kpiInvoiceNotPaidOverviewFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['kpiInvoiceNotPaidOverview'], operation: ['search'] },
+		},
+		options: [{ name: 'Entity', value: 'entity' }],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -112,13 +123,12 @@ export const kpiInvoiceNotPaidOverviewFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [{ name: 'Entity', value: 'entity' }],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

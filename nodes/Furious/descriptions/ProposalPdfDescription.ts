@@ -26,6 +26,20 @@ export const proposalPdfOperations: INodeProperties[] = [
 
 export const proposalPdfFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['proposalPdf'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'ID', value: 'id', description: 'Proposal ID' },
+			{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -119,16 +133,12 @@ export const proposalPdfFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'ID', value: 'id', description: 'Proposal ID' },
-					{ name: 'PDF Base64', value: 'pdf_base64', description: 'PDF content encoded in Base64' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',
