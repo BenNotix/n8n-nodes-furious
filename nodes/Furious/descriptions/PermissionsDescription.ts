@@ -97,6 +97,26 @@ export const permissionsFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['permissions'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Available Authorizations', value: 'available_authorizations' },
+			{ name: 'Available Users', value: 'available_users' },
+			{ name: 'Code', value: 'code' },
+			{ name: 'Excluded Users', value: 'excluded_users' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Included Users', value: 'included_users' },
+			{ name: 'Permission Type', value: 'permission_type' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -192,22 +212,12 @@ export const permissionsFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Available Authorizations', value: 'available_authorizations' },
-					{ name: 'Available Users', value: 'available_users' },
-					{ name: 'Code', value: 'code' },
-					{ name: 'Excluded Users', value: 'excluded_users' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Included Users', value: 'included_users' },
-					{ name: 'Permission Type', value: 'permission_type' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

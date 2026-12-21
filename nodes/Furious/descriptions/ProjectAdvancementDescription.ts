@@ -67,6 +67,22 @@ export const projectAdvancementFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['projectAdvancement'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Advancement', value: 'advancement', description: 'Progress' },
+			{ name: 'Date', value: 'date' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Project Status', value: 'project_status', description: '0 = closed, 1 = open' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -161,18 +177,12 @@ export const projectAdvancementFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Advancement', value: 'advancement', description: 'Progress' },
-					{ name: 'Date', value: 'date' },
-					{ name: 'Project ID', value: 'project_id' },
-					{ name: 'Project Status', value: 'project_status', description: '0 = closed, 1 = open' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

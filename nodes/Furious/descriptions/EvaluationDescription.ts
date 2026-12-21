@@ -26,6 +26,31 @@ export const evaluationOperations: INodeProperties[] = [
 
 export const evaluationFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['evaluation'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Author ID', value: 'author_id' },
+			{ name: 'Concerned User ID', value: 'concerned_user_id' },
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Name', value: 'name' },
+			{ name: 'Responses', value: 'responses', description: 'Form responses' },
+			{
+				name: 'Type',
+				value: 'type',
+				description:
+					'Type (collaborator | internal_project | rh_apply | external_rh_apply | external_project | external | supplier | purchase)',
+			},
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -125,27 +150,12 @@ export const evaluationFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Author ID', value: 'author_id' },
-					{ name: 'Concerned User ID', value: 'concerned_user_id' },
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Name', value: 'name' },
-					{ name: 'Responses', value: 'responses', description: 'Form responses' },
-					{
-						name: 'Type',
-						value: 'type',
-						description:
-							'Type (collaborator | internal_project | rh_apply | external_rh_apply | external_project | external | supplier | purchase)',
-					},
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

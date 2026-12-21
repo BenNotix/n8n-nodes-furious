@@ -26,6 +26,27 @@ export const cashPlannerOperations: INodeProperties[] = [
 
 export const cashPlannerFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['cashPlanner'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'From Date', value: 'from_date' },
+			{ name: 'Predictive', value: 'predictive', description: 'Predictive (0|1)' },
+			{
+				name: 'Type',
+				value: 'type',
+				description:
+					'Cash flow line type: payroll debits, late purchase payments, or sales invoices past their due date',
+			},
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -135,23 +156,12 @@ export const cashPlannerFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'From Date', value: 'from_date' },
-					{ name: 'Predictive', value: 'predictive', description: 'Predictive (0|1)' },
-					{
-						name: 'Type',
-						value: 'type',
-						description:
-							'Cash flow line type: payroll debits, late purchase payments, or sales invoices past their due date',
-					},
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

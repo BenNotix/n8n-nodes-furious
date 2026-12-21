@@ -26,6 +26,24 @@ export const quotesCutoffOperations: INodeProperties[] = [
 
 export const quotesCutoffFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['quotesCutoff'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'Gross Margin', value: 'gross_margin' },
+			{ name: 'Month', value: 'month' },
+			{ name: 'Quantity', value: 'quantity' },
+			{ name: 'Turnover', value: 'turnover', description: 'Turnover (revenue)' },
+			{ name: 'Year', value: 'year' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -119,20 +137,12 @@ export const quotesCutoffFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'Gross Margin', value: 'gross_margin' },
-					{ name: 'Month', value: 'month' },
-					{ name: 'Quantity', value: 'quantity' },
-					{ name: 'Turnover', value: 'turnover', description: 'Turnover (revenue)' },
-					{ name: 'Year', value: 'year' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

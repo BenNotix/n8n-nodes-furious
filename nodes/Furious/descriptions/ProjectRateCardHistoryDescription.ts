@@ -194,6 +194,28 @@ export const projectRateCardHistoryFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['projectRateCardHistory'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Advancement', value: 'advancement', description: 'Progress' },
+			{ name: 'Amount', value: 'amount' },
+			{ name: 'BU ID', value: 'bu_id', description: 'Business unit ID' },
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Project Rate Card ID', value: 'project_rate_card_id', description: 'Rate card ID' },
+			{ name: 'Quantity', value: 'quantity' },
+			{ name: 'Unit Type', value: 'unit_type', description: 'Unit' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -295,28 +317,12 @@ export const projectRateCardHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Advancement', value: 'advancement', description: 'Progress' },
-					{ name: 'Amount', value: 'amount' },
-					{ name: 'BU ID', value: 'bu_id', description: 'Business unit ID' },
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Project ID', value: 'project_id' },
-					{
-						name: 'Project Rate Card ID',
-						value: 'project_rate_card_id',
-						description: 'Rate card ID',
-					},
-					{ name: 'Quantity', value: 'quantity' },
-					{ name: 'Unit Type', value: 'unit_type', description: 'Unit' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

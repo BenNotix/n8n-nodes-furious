@@ -116,6 +116,26 @@ export const todoCategoryFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['todoCategory'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Project ID', value: 'project_id' },
+			{ name: 'Proposal ID', value: 'proposal_id' },
+			{ name: 'Status', value: 'status' },
+			{ name: 'Status Name', value: 'status_name' },
+			{ name: 'Title', value: 'title' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -211,22 +231,12 @@ export const todoCategoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Project ID', value: 'project_id' },
-					{ name: 'Proposal ID', value: 'proposal_id' },
-					{ name: 'Status', value: 'status' },
-					{ name: 'Status Name', value: 'status_name' },
-					{ name: 'Title', value: 'title' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

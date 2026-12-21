@@ -26,6 +26,27 @@ export const quotesCutoffPipelineOperations: INodeProperties[] = [
 
 export const quotesCutoffPipelineFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['quotesCutoffPipeline'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Amount', value: 'amount' },
+			{ name: 'Amount Weighted', value: 'amount_ponderated', description: 'Weighted amount' },
+			{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'Month', value: 'month' },
+			{ name: 'Number of Quotes', value: 'nb_quotes' },
+			{ name: 'Pipeline ID', value: 'pipeline_id' },
+			{ name: 'Pipeline Name', value: 'pipeline_name', description: 'Pipeline label' },
+			{ name: 'Year', value: 'year' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -125,23 +146,12 @@ export const quotesCutoffPipelineFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Amount', value: 'amount' },
-					{ name: 'Amount Weighted', value: 'amount_ponderated', description: 'Weighted amount' },
-					{ name: 'Average Day', value: 'average_day', description: 'Average number of days' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'Month', value: 'month' },
-					{ name: 'Number of Quotes', value: 'nb_quotes' },
-					{ name: 'Pipeline ID', value: 'pipeline_id' },
-					{ name: 'Pipeline Name', value: 'pipeline_name', description: 'Pipeline label' },
-					{ name: 'Year', value: 'year' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

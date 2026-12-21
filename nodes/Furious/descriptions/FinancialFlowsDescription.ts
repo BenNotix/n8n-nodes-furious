@@ -26,6 +26,30 @@ export const financialFlowsOperations: INodeProperties[] = [
 
 export const financialFlowsFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['financialFlows'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Author', value: 'author' },
+			{ name: 'Cost Type ID', value: 'cost_type_id' },
+			{ name: 'Credit', value: 'credit' },
+			{ name: 'Date Creation', value: 'date_creation', description: 'Creation date' },
+			{ name: 'Date End', value: 'date_end', description: 'End date' },
+			{ name: 'Date Start', value: 'date_start', description: 'Start date' },
+			{ name: 'Debit', value: 'debit' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'Frequency', value: 'frequency' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Is Active', value: 'is_active' },
+			{ name: 'Label', value: 'label' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -125,26 +149,12 @@ export const financialFlowsFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Author', value: 'author' },
-					{ name: 'Cost Type ID', value: 'cost_type_id' },
-					{ name: 'Credit', value: 'credit' },
-					{ name: 'Date Creation', value: 'date_creation', description: 'Creation date' },
-					{ name: 'Date End', value: 'date_end', description: 'End date' },
-					{ name: 'Date Start', value: 'date_start', description: 'Start date' },
-					{ name: 'Debit', value: 'debit' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'Frequency', value: 'frequency' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Is Active', value: 'is_active' },
-					{ name: 'Label', value: 'label' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

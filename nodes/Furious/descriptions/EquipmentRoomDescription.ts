@@ -26,6 +26,24 @@ export const equipmentRoomOperations: INodeProperties[] = [
 
 export const equipmentRoomFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['equipmentRoom'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'Description', value: 'description' },
+			{ name: 'Entity', value: 'entity' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Label', value: 'label' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -119,20 +137,12 @@ export const equipmentRoomFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'Description', value: 'description' },
-					{ name: 'Entity', value: 'entity' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Label', value: 'label' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

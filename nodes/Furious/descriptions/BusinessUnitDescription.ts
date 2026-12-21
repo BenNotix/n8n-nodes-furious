@@ -26,6 +26,33 @@ export const businessUnitOperations: INodeProperties[] = [
 
 export const businessUnitFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['businessUnit'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Account BU Code', value: 'account_bu_code' },
+			{
+				name: 'Add Gross Margin On BU',
+				value: 'add_mb_on_bu',
+				description: 'Add a gross margin to the BU',
+			},
+			{ name: 'Description', value: 'description' },
+			{ name: 'Display Order', value: 'display_order' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Name', value: 'name' },
+			{ name: 'Short Name', value: 'short_name' },
+			{ name: 'Show On Planning', value: 'show_on_planning' },
+			{ name: 'TJM Cost', value: 'tjm_cost', description: 'Average daily cost' },
+			{ name: 'TJM Sales', value: 'tjm_sales', description: 'Average daily rate' },
+			{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -128,29 +155,12 @@ export const businessUnitFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Account BU Code', value: 'account_bu_code' },
-					{
-						name: 'Add Gross Margin On BU',
-						value: 'add_mb_on_bu',
-						description: 'Add a gross margin to the BU',
-					},
-					{ name: 'Description', value: 'description' },
-					{ name: 'Display Order', value: 'display_order' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Name', value: 'name' },
-					{ name: 'Short Name', value: 'short_name' },
-					{ name: 'Show On Planning', value: 'show_on_planning' },
-					{ name: 'TJM Cost', value: 'tjm_cost', description: 'Average daily cost' },
-					{ name: 'TJM Sales', value: 'tjm_sales', description: 'Average daily rate' },
-					{ name: 'Updated At', value: 'updated_at', description: 'Last update date' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

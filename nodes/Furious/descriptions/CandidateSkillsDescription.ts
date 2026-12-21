@@ -157,6 +157,27 @@ export const candidateSkillsFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['candidateSkills'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Candidate ID', value: 'candidate_id' },
+			{ name: 'CJM', value: 'cjm', description: 'Average daily cost' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Rate', value: 'rate', description: 'Line' },
+			{ name: 'Skill Category', value: 'skill_category', description: 'Skill categories' },
+			{ name: 'Skill ID', value: 'skill_id' },
+			{ name: 'Skill Label', value: 'skill_libelle' },
+			{ name: 'Skill Name', value: 'skill_name' },
+			{ name: 'Staffing', value: 'staffing', description: 'Time detail' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -253,23 +274,12 @@ export const candidateSkillsFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Candidate ID', value: 'candidate_id' },
-					{ name: 'CJM', value: 'cjm', description: 'Average daily cost' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Rate', value: 'rate', description: 'Line' },
-					{ name: 'Skill Category', value: 'skill_category', description: 'Skill categories' },
-					{ name: 'Skill ID', value: 'skill_id' },
-					{ name: 'Skill Label', value: 'skill_libelle' },
-					{ name: 'Skill Name', value: 'skill_name' },
-					{ name: 'Staffing', value: 'staffing', description: 'Time detail' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

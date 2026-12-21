@@ -136,6 +136,24 @@ export const todoCommentFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['todoComment'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Author ID', value: 'author_id' },
+			{ name: 'Comment', value: 'comment' },
+			{ name: 'Created At', value: 'created_at', description: 'Creation date' },
+			{ name: 'ID', value: 'id' },
+			{ name: 'Spent Time', value: 'spent_time', description: 'Time spent' },
+			{ name: 'Todo ID', value: 'todo_id' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -229,20 +247,12 @@ export const todoCommentFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Author ID', value: 'author_id' },
-					{ name: 'Comment', value: 'comment' },
-					{ name: 'Created At', value: 'created_at', description: 'Creation date' },
-					{ name: 'ID', value: 'id' },
-					{ name: 'Spent Time', value: 'spent_time', description: 'Time spent' },
-					{ name: 'Todo ID', value: 'todo_id' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

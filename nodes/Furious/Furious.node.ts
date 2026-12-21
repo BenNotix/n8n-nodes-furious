@@ -81,9 +81,12 @@ export class Furious implements INodeType {
 				'Reads and writes Furious Squad ERP data on a self-hosted instance: CRM clients and opportunities, proposals, projects, invoices, purchases, time entries and HR records. Use Get Many with Filters to look records up; Create and Update accept a single record or a batch.',
 			relatedNodes: [
 				{
+					nodeType: 'n8n-nodes-furious.furiousPollingTrigger',
+					relationHint: 'Starts a workflow when Furious records are created or updated',
+				},
+				{
 					nodeType: 'n8n-nodes-furious.furiousTrigger',
-					relationHint:
-						'Starts a workflow when Furious records are created or updated, or from a Furious webhook event',
+					relationHint: 'Starts a workflow from a Furious webhook event',
 				},
 			],
 		},
@@ -109,6 +112,7 @@ export class Furious implements INodeType {
 				displayName: 'JSON Parameters',
 				name: 'jsonParameters',
 				type: 'boolean',
+				required: true,
 				default: false,
 				description:
 					'Whether to pass the data as raw JSON instead of using the fields below. Accepts a single object or an array of up to 10 objects (multi-batch); larger arrays are sent in chunks of 10.',
@@ -150,10 +154,7 @@ export class Furious implements INodeType {
 				if (resource === 'custom') {
 					const method = this.getNodeParameter('method', i) as IHttpRequestMethods;
 					const endpoint = this.getNodeParameter('endpoint', i) as string;
-					const qs =
-						method === 'GET'
-							? parseJsonParameter.call(this, 'queryParametersJson', i)
-							: parseJsonParameter.call(this, 'customOptions.queryParametersJson', i);
+					const qs = parseJsonParameter.call(this, 'queryParametersJson', i);
 					if (Array.isArray(qs)) {
 						throw new NodeOperationError(
 							this.getNode(),
@@ -216,6 +217,9 @@ export class Furious implements INodeType {
 							);
 						}
 
+						const returnFields = this.getNodeParameter('returnFields', i, []) as string[];
+						const fields = returnFields.length > 0 ? returnFields : searchMeta.fields;
+
 						const filtersCollection = this.getNodeParameter('filters', i, {}) as {
 							conditions?: Array<{
 								field: string;
@@ -246,11 +250,9 @@ export class Furious implements INodeType {
 						}
 
 						const searchOptions = this.getNodeParameter('searchOptions', i, {}) as {
-							returnFields?: string[];
+							offset?: number;
 							sort?: { rules?: Array<{ field: string; direction: 'asc' | 'desc' }> };
 						};
-						const returnFields = searchOptions.returnFields ?? [];
-						const fields = returnFields.length > 0 ? returnFields : searchMeta.fields;
 						const sort: FuriousSearchSort[] = (searchOptions.sort?.rules ?? []).map((rule) => ({
 							field: rule.field,
 							direction: rule.direction,
@@ -267,6 +269,7 @@ export class Furious implements INodeType {
 								fields,
 								filters,
 								sort,
+								offset: searchOptions.offset,
 							},
 							returnAll,
 							limit,

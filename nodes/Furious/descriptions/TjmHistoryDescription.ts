@@ -26,6 +26,23 @@ export const tjmHistoryOperations: INodeProperties[] = [
 
 export const tjmHistoryFields: INodeProperties[] = [
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['tjmHistory'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'BU ID', value: 'bu_id' },
+			{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
+			{ name: 'Daily Rate', value: 'daily_rate' },
+			{ name: 'Date', value: 'date' },
+			{ name: 'ID', value: 'id' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -118,19 +135,12 @@ export const tjmHistoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'BU ID', value: 'bu_id' },
-					{ name: 'BU Name', value: 'bu_name', description: 'Business unit name' },
-					{ name: 'Daily Rate', value: 'daily_rate' },
-					{ name: 'Date', value: 'date' },
-					{ name: 'ID', value: 'id' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',

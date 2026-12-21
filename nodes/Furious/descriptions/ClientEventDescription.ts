@@ -107,6 +107,29 @@ export const clientEventFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Fields to Return',
+		name: 'returnFields',
+		type: 'multiOptions',
+		displayOptions: {
+			show: { resource: ['clientEvent'], operation: ['search'] },
+		},
+		options: [
+			{ name: 'Author', value: 'author' },
+			{ name: 'Client ID', value: 'client_id' },
+			{ name: 'Content', value: 'content' },
+			{ name: 'Date', value: 'date' },
+			{ name: 'ID', value: 'id' },
+			{
+				name: 'Result',
+				value: 'result',
+				description: 'Result (0: contact not reached | 1: contact reached | 2: not defined)',
+			},
+			{ name: 'Type', value: 'type', description: 'Interaction type' },
+		],
+		default: [],
+		description: 'Fields to include in the results. Leave empty to return all documented fields.',
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'fixedCollection',
@@ -221,25 +244,12 @@ export const clientEventFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Fields to Return',
-				name: 'returnFields',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Author', value: 'author' },
-					{ name: 'Client ID', value: 'client_id' },
-					{ name: 'Content', value: 'content' },
-					{ name: 'Date', value: 'date' },
-					{ name: 'ID', value: 'id' },
-					{
-						name: 'Result',
-						value: 'result',
-						description: 'Result (0: contact not reached | 1: contact reached | 2: not defined)',
-					},
-					{ name: 'Type', value: 'type', description: 'Interaction type' },
-				],
-				default: [],
-				description:
-					'Fields to include in the results. Leave empty to return all documented fields.',
+				displayName: 'Offset',
+				name: 'offset',
+				type: 'number',
+				typeOptions: { minValue: 0 },
+				default: 0,
+				description: 'Number of results to skip from the start',
 			},
 			{
 				displayName: 'Sort',
